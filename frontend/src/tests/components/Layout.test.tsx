@@ -36,6 +36,13 @@ describe('Layout', () => {
     expect(menu.getByText('La tua squadra')).not.toHaveAttribute('aria-current')
   })
 
+  it('non si blocca cambiando pagina', async () => {
+    apri()
+    await userEvent.click(screen.getByText('Artisti'))
+    expect(screen.getByText('Artisti')).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByText('Contenuto')).toBeInTheDocument()
+  })
+
   it('cambia tema e lo ricorda', async () => {
     apri()
     await userEvent.click(screen.getByLabelText('Passa al tema scuro'))

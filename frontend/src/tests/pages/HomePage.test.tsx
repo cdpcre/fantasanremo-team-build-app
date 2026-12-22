@@ -28,6 +28,11 @@ describe('HomePage', () => {
     expect(link[1]).toHaveAttribute('href', '/storico/2')
   })
 
+  it('anche il nome sul gradino porta alla pagina', async () => {
+    await apri()
+    expect(screen.getByText('Annalisa').closest('a')?.getAttribute('href')).toMatch(/^\/storico\//)
+  })
+
   it('25 artisti riempiono esattamente cinque gradini', () => {
     const venticinque = Array.from({ length: 25 }, (_, i) => i)
     expect(gradini(venticinque, [1, 3, 5, 7, 9]).map(r => r.length)).toEqual([1, 3, 5, 7, 9])

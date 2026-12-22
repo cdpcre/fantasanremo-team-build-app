@@ -54,16 +54,18 @@ export default function Scalinata({ artisti }: { artisti: ArtistaWithPredizione[
               </li>
             ))}
           </ol>
-          {/* i nomi stanno sull'alzata del gradino, come una targa */}
+          {/* i nomi stanno sull'alzata del gradino, come una targa: cliccabili, ma da tastiera basta il link sopra */}
           <div aria-hidden="true" className={`flex justify-center border-t-4 border-mimosa px-1 sm:px-2 ${pietra[Math.min(n, pietra.length - 1)]}`}>
             {riga.map(artista => (
-              <span
+              <Link
                 key={artista.id}
+                to={`/storico/${artista.id}`}
+                tabIndex={-1}
                 className="grid min-h-11 min-w-0 flex-1 place-items-center px-0.5 text-center text-xs font-bold leading-tight text-white sm:text-[0.8rem]"
                 style={{ maxWidth: `${100 / colonne}cqw` }}
               >
                 {artista.nome}
-              </span>
+              </Link>
             ))}
           </div>
         </li>
