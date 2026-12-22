@@ -20,7 +20,7 @@ except ImportError as exc:  # pragma: no cover
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.ml.genre_features import normalize_genre  # noqa: E402
+from backend.utils.genre import normalize_genre  # noqa: E402
 from backend.utils.name_normalization import normalize_artist_name  # noqa: E402
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"

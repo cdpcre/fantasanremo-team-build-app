@@ -34,33 +34,27 @@ fi
 TEST_TYPE=""
 COVERAGE=false
 VERBOSE=false
-DIAGNOSTICS=false
 
 while [[ "$#" -gt 0 ]]; do
     case $1 in
         --api) TEST_TYPE="tests/test_api.py" ;;
         --models) TEST_TYPE="tests/test_models.py" ;;
-        --ml) TEST_TYPE="tests/test_ml.py" ;;
         --coverage) COVERAGE=true ;;
         --verbose) VERBOSE=true ;;
-        --diagnostics) DIAGNOSTICS=true ;;
         --help)
             echo "Usage: ./run_tests.sh [OPTIONS]"
             echo ""
             echo "Options:"
             echo "  --api       Run only API tests"
             echo "  --models    Run only model tests"
-            echo "  --ml        Run only ML tests"
             echo "  --coverage  Generate coverage report"
             echo "  --verbose   Show detailed output"
-            echo "  --diagnostics  Run ML diagnostics after tests"
             echo "  --help      Show this help message"
             echo ""
             echo "Examples:"
             echo "  ./run_tests.sh                 # Run all tests"
             echo "  ./run_tests.sh --api           # Run API tests only"
             echo "  ./run_tests.sh --coverage      # Run with coverage report"
-            echo "  ./run_tests.sh --ml --diagnostics  # Run ML tests + diagnostics"
             exit 0
             ;;
         *)
@@ -109,37 +103,10 @@ else
     echo -e "${RED}✗ Some tests failed${NC}"
 fi
 
-DIAG_EXIT_CODE=0
-if [ "$DIAGNOSTICS" = true ]; then
-    echo ""
-    echo -e "${YELLOW}Running ML diagnostics...${NC}"
-    echo ""
-
-    uv run python ml/diagnostics/report_unified_format.py
-    DIAG_EXIT_CODE=$?
-
-    uv run python ml/diagnostics/check_full_pipeline.py
-    if [ $? -ne 0 ]; then
-        DIAG_EXIT_CODE=1
-    fi
-
-    echo ""
-    if [ $DIAG_EXIT_CODE -eq 0 ]; then
-        echo -e "${GREEN}✓ ML diagnostics passed${NC}"
-    else
-        echo -e "${RED}✗ ML diagnostics failed${NC}"
-    fi
-fi
-
 if [ "$COVERAGE" = true ]; then
     echo ""
     echo -e "${YELLOW}Coverage report generated in htmlcov/${NC}"
     echo "Open htmlcov/index.html in your browser to view"
 fi
 
-FINAL_EXIT_CODE=$TEST_EXIT_CODE
-if [ "$DIAGNOSTICS" = true ] && [ $DIAG_EXIT_CODE -ne 0 ]; then
-    FINAL_EXIT_CODE=$DIAG_EXIT_CODE
-fi
-
-exit $FINAL_EXIT_CODE
+exit $TEST_EXIT_CODE

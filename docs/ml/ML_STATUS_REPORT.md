@@ -1,3 +1,5 @@
+> Documento storico: descrive il modello 2026, rimosso. Situazione attuale in `docs/EDIZIONE_2027.md`.
+
 # ML Pipeline Status Report
 
 **Data:** 11 Febbraio 2026  

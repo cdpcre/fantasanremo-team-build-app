@@ -135,5 +135,3 @@ Step by step: `docs/EDIZIONE_2027.md`.
 - `docs/operations/DEPLOYMENT.md`
 - `docs/frontend/TESTING.md`
 - `docs/frontend/DESIGN_SYSTEM.md`
-- `docs/ml/ML_STATUS_REPORT.md`
-- `docs/ml/notebooks/README.md`

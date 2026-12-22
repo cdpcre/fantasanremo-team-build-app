@@ -63,11 +63,11 @@ Il modello precedente (50+ feature, 5 modelli), sui risultati reali 2026, aveva 
 errore medio di 125,5 punti contro 126,8 di una costante. Causa: 96 target su 108 erano stimati dalla
 posizione al Festival e le feature statiche esistevano solo per il roster 2026.
 
-## Codice rimasto e non piu' usato dall'app
+## Codice precedente
 
-`backend/ml/` tranne `modello.py`, `backend/data_pipeline/`, `scripts/run_pipeline.py`,
-`scripts/ml_benchmark.py`, `data/*2026*.json`, `data/voti_stampa.json` e
-`frontend/public/data/artist_images/` (foto degli artisti 2026). Si possono eliminare.
+Il vecchio modello e' stato rimosso; resta nella storia git (commit `951fa80`). L'app non usa nemmeno
+`backend/data_pipeline/`, `scripts/run_pipeline.py`, `data/*2026*.json`, `data/voti_stampa.json` e
+`frontend/public/data/artist_images/` (foto degli artisti 2026), ancora presenti.
 
 ## Problemi noti
 
