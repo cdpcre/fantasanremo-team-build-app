@@ -1,200 +1,233 @@
 {
-  "generated_at": "2026-02-23T14:00:35.099239+00:00",
+  "generated_at": "2026-12-22T15:23:25.340729+00:00",
   "source_db": "fantasanremo.db",
+  "edizione": {
+    "anno": 2027,
+    "festival": {
+      "inizio": "2027-02-16",
+      "fine": "2027-02-20",
+      "conduzione": "Stefano De Martino"
+    },
+    "numero_artisti": 25,
+    "budget": null,
+    "quotazioni_pubblicate": false,
+    "squadra": {
+      "titolari": 5,
+      "riserve": 2,
+      "cambi_giornalieri": true,
+      "moltiplicatore_capitano": 2,
+      "nota": "5+2 e cambi giornalieri annunciati per il 2027; capitano x2 e riserve senza punti serali sono le regole 2026, da confermare."
+    },
+    "modello": {
+      "righe_training": 168,
+      "variabili": [
+        "storico",
+        "gruppo"
+      ],
+      "validazione": {
+        "metodo": "un'edizione esclusa alla volta",
+        "metrica": "correlazione di rango (Spearman)",
+        "modello": {
+          "2022": 0.162,
+          "2023": 0.01,
+          "2024": 0.367,
+          "2025": 0.226,
+          "2026": 0.281
+        },
+        "modello_media": 0.209,
+        "quotazione": {
+          "2024": 0.15,
+          "2025": -0.062,
+          "2026": 0.23
+        },
+        "quotazione_media": 0.106,
+        "modello_media_stessi_anni": 0.291
+      }
+    },
+    "albo": [
+      {
+        "anno": 2026,
+        "squadre": 4021544,
+        "vincitore": "LDA & Aka 7even",
+        "punteggio": 780
+      },
+      {
+        "anno": 2025,
+        "squadre": 5096123,
+        "vincitore": "Olly",
+        "punteggio": 475
+      },
+      {
+        "anno": 2024,
+        "squadre": 4201022,
+        "vincitore": "La Sad",
+        "punteggio": 486
+      },
+      {
+        "anno": 2023,
+        "squadre": 4212694,
+        "vincitore": "Marco Mengoni",
+        "punteggio": 670
+      },
+      {
+        "anno": 2022,
+        "squadre": 500012,
+        "vincitore": "Emma",
+        "punteggio": 525
+      },
+      {
+        "anno": 2021,
+        "squadre": 46962,
+        "vincitore": "Måneskin",
+        "punteggio": 315
+      }
+    ]
+  },
   "artisti": [
     {
+      "id": 1,
+      "nome": "22simba",
+      "quotazione": null,
+      "brano": "Il vento",
+      "profilo": "Rapper",
+      "anno_nascita": 2002,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 1,
+        "artista_id": 1,
+        "punteggio_predetto": 287.5,
+        "interval_lower": 146.7,
+        "interval_upper": 435.1,
+        "prob_top10": 0.38,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": []
+    },
+    {
+      "id": 2,
+      "nome": "Achille Lauro",
+      "quotazione": null,
+      "brano": "Finché esistono le stelle",
+      "profilo": "Solista",
+      "anno_nascita": 1990,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 2,
+        "artista_id": 2,
+        "punteggio_predetto": 291.7,
+        "interval_lower": 150.9,
+        "interval_upper": 439.3,
+        "prob_top10": 0.4,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": [
+        {
+          "id": 1,
+          "artista_id": 2,
+          "anno": 2022,
+          "punteggio_finale": 325,
+          "posizione": 9,
+          "quotazione_baudi": 32
+        },
+        {
+          "id": 2,
+          "artista_id": 2,
+          "anno": 2025,
+          "punteggio_finale": 257,
+          "posizione": 11,
+          "quotazione_baudi": 18
+        }
+      ]
+    },
+    {
       "id": 3,
-      "nome": "Arisa",
-      "quotazione_2026": 16,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1982,
-      "prima_partecipazione": 2021,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/3.png",
-      "predizione_2026": {
+      "nome": "Alfa",
+      "quotazione": null,
+      "brano": "Milleuno",
+      "profilo": "Solista",
+      "anno_nascita": 2000,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
         "id": 3,
         "artista_id": 3,
-        "punteggio_predetto": 294.51,
-        "confidence": 0.85,
+        "punteggio_predetto": 291.2,
+        "interval_lower": 150.4,
+        "interval_upper": 438.8,
+        "prob_top10": 0.4,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": [
         {
           "id": 3,
           "artista_id": 3,
-          "anno": 2021,
-          "punteggio_finale": 235,
-          "posizione": 9,
-          "quotazione_baudi": 26
+          "anno": 2024,
+          "punteggio_finale": 348,
+          "posizione": 10,
+          "quotazione_baudi": 20
         }
       ]
     },
     {
-      "id": 12,
-      "nome": "Bambole di Pezza",
-      "quotazione_2026": 14,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1986,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/12.png",
-      "predizione_2026": {
-        "id": 12,
-        "artista_id": 12,
-        "punteggio_predetto": 234.24,
-        "confidence": 0.2,
-        "livello_performer": "HIGH"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 20,
-      "nome": "Chiello",
-      "quotazione_2026": 13,
-      "genere_musicale": "Hip-hop",
-      "anno_nascita": 1999,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/20.png",
-      "predizione_2026": {
-        "id": 20,
-        "artista_id": 20,
-        "punteggio_predetto": 120.1,
-        "confidence": 0.74,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
       "id": 4,
-      "nome": "Dargen D'Amico",
-      "quotazione_2026": 16,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1980,
-      "prima_partecipazione": 2022,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/4.png",
-      "predizione_2026": {
+      "nome": "Annalisa",
+      "quotazione": null,
+      "brano": "Anna ti sei fatta male",
+      "profilo": "Solista",
+      "anno_nascita": 1985,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
         "id": 4,
         "artista_id": 4,
-        "punteggio_predetto": 321.43,
-        "confidence": 0.51,
+        "punteggio_predetto": 290.4,
+        "interval_lower": 149.6,
+        "interval_upper": 438.0,
+        "prob_top10": 0.4,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": [
         {
           "id": 4,
           "artista_id": 4,
-          "anno": 2022,
-          "punteggio_finale": 395,
-          "posizione": 2,
-          "quotazione_baudi": 16
+          "anno": 2021,
+          "punteggio_finale": null,
+          "posizione": 12,
+          "quotazione_baudi": null
         },
         {
           "id": 5,
           "artista_id": 4,
           "anno": 2024,
-          "punteggio_finale": 460,
-          "posizione": 2,
-          "quotazione_baudi": 22
+          "punteggio_finale": 335,
+          "posizione": 11,
+          "quotazione_baudi": 23
         }
       ]
-    },
-    {
-      "id": 21,
-      "nome": "Ditonellapiaga",
-      "quotazione_2026": 13,
-      "genere_musicale": "Indie Pop",
-      "anno_nascita": 1997,
-      "prima_partecipazione": 2022,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/21.png",
-      "predizione_2026": {
-        "id": 21,
-        "artista_id": 21,
-        "punteggio_predetto": 272.13,
-        "confidence": 0.7,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": [
-        {
-          "id": 16,
-          "artista_id": 21,
-          "anno": 2022,
-          "punteggio_finale": 285,
-          "posizione": 13,
-          "quotazione_baudi": 16
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "nome": "Eddie Brock",
-      "quotazione_2026": 14,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1997,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/13.png",
-      "predizione_2026": {
-        "id": 13,
-        "artista_id": 13,
-        "punteggio_predetto": 219.01,
-        "confidence": 0.56,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 14,
-      "nome": "Elettra Lamborghini",
-      "quotazione_2026": 14,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1994,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/14.png",
-      "predizione_2026": {
-        "id": 14,
-        "artista_id": 14,
-        "punteggio_predetto": 254.96,
-        "confidence": 0.01,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 22,
-      "nome": "Enrico Nigiotti",
-      "quotazione_2026": 13,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1987,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/22.png",
-      "predizione_2026": {
-        "id": 22,
-        "artista_id": 22,
-        "punteggio_predetto": 244.81,
-        "confidence": 0.18,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": []
     },
     {
       "id": 5,
-      "nome": "Ermal Meta",
-      "quotazione_2026": 16,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1981,
-      "prima_partecipazione": 2021,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/5.png",
-      "predizione_2026": {
+      "nome": "California",
+      "quotazione": null,
+      "brano": "Disinnamorarsi",
+      "profilo": "Solista",
+      "anno_nascita": 1989,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
         "id": 5,
         "artista_id": 5,
-        "punteggio_predetto": 320.74,
-        "confidence": 0.21,
+        "punteggio_predetto": 288.2,
+        "interval_lower": 147.4,
+        "interval_upper": 435.8,
+        "prob_top10": 0.38,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": [
@@ -202,503 +235,577 @@
           "id": 6,
           "artista_id": 5,
           "anno": 2021,
-          "punteggio_finale": 275,
-          "posizione": 5,
-          "quotazione_baudi": 22
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "nome": "Fedez & Marco Masini",
-      "quotazione_2026": 17,
-      "genere_musicale": "Hip-hop",
-      "anno_nascita": 1987,
-      "prima_partecipazione": 2021,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/2.png",
-      "predizione_2026": {
-        "id": 2,
-        "artista_id": 2,
-        "punteggio_predetto": 326.48,
-        "confidence": 0.3,
-        "livello_performer": "HIGH"
-      },
-      "edizioni_fantasanremo": [
+          "punteggio_finale": null,
+          "posizione": 22,
+          "quotazione_baudi": null
+        },
         {
-          "id": 1,
-          "artista_id": 2,
-          "anno": 2021,
-          "punteggio_finale": 245,
+          "id": 7,
+          "artista_id": 5,
+          "anno": 2023,
+          "punteggio_finale": 351,
           "posizione": 8,
-          "quotazione_baudi": 38
-        },
-        {
-          "id": 2,
-          "artista_id": 2,
-          "anno": 2025,
-          "punteggio_finale": 195,
-          "posizione": 21,
-          "quotazione_baudi": 17
-        }
-      ]
-    },
-    {
-      "id": 23,
-      "nome": "Francesco Renga",
-      "quotazione_2026": 13,
-      "genere_musicale": "Pop/Rock",
-      "anno_nascita": 1968,
-      "prima_partecipazione": 2021,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/23.png",
-      "predizione_2026": {
-        "id": 23,
-        "artista_id": 23,
-        "punteggio_predetto": 289.53,
-        "confidence": 0.19,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": [
-        {
-          "id": 17,
-          "artista_id": 23,
-          "anno": 2021,
-          "punteggio_finale": 185,
-          "posizione": 20,
-          "quotazione_baudi": 24
-        },
-        {
-          "id": 18,
-          "artista_id": 23,
-          "anno": 2024,
-          "punteggio_finale": 334,
-          "posizione": 12,
           "quotazione_baudi": 20
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "nome": "Fulminacci",
-      "quotazione_2026": 14,
-      "genere_musicale": "Indie Pop",
-      "anno_nascita": 1997,
-      "prima_partecipazione": 2021,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/15.png",
-      "predizione_2026": {
-        "id": 15,
-        "artista_id": 15,
-        "punteggio_predetto": 231.47,
-        "confidence": 0.37,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": [
+        },
         {
-          "id": 13,
-          "artista_id": 15,
-          "anno": 2021,
-          "punteggio_finale": 155,
-          "posizione": 21,
+          "id": 8,
+          "artista_id": 5,
+          "anno": 2025,
+          "punteggio_finale": 298,
+          "posizione": 8,
           "quotazione_baudi": 16
         }
       ]
     },
     {
-      "id": 24,
-      "nome": "J-Ax",
-      "quotazione_2026": 13,
-      "genere_musicale": "Hip-hop",
-      "anno_nascita": 1972,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/24.png",
-      "predizione_2026": {
-        "id": 24,
-        "artista_id": 24,
-        "punteggio_predetto": 262.57,
-        "confidence": 0.02,
-        "livello_performer": "HIGH"
+      "id": 6,
+      "nome": "Centomilacarie",
+      "quotazione": null,
+      "brano": "Felici con poco",
+      "profilo": "Solista",
+      "anno_nascita": 2004,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 6,
+        "artista_id": 6,
+        "punteggio_predetto": 287.5,
+        "interval_lower": 146.7,
+        "interval_upper": 435.1,
+        "prob_top10": 0.38,
+        "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": []
     },
     {
-      "id": 6,
-      "nome": "LDA & Aka 7even",
-      "quotazione_2026": 15,
-      "genere_musicale": "Pop",
-      "anno_nascita": 2000,
-      "prima_partecipazione": 2022,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/6.png",
-      "predizione_2026": {
-        "id": 6,
-        "artista_id": 6,
-        "punteggio_predetto": 192.1,
-        "confidence": 0.44,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": [
-        {
-          "id": 7,
-          "artista_id": 6,
-          "anno": 2022,
-          "punteggio_finale": 315,
-          "posizione": 11,
-          "quotazione_baudi": 23
-        },
-        {
-          "id": 8,
-          "artista_id": 6,
-          "anno": 2023,
-          "punteggio_finale": 318,
-          "posizione": 12,
-          "quotazione_baudi": 16
-        }
-      ]
-    },
-    {
-      "id": 16,
-      "nome": "Leo Gassmann",
-      "quotazione_2026": 14,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1998,
-      "prima_partecipazione": 2023,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/16.png",
-      "predizione_2026": {
-        "id": 16,
-        "artista_id": 16,
-        "punteggio_predetto": 239.69,
-        "confidence": 0.0,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": [
-        {
-          "id": 14,
-          "artista_id": 16,
-          "anno": 2023,
-          "punteggio_finale": 128,
-          "posizione": 27,
-          "quotazione_baudi": 18
-        }
-      ]
-    },
-    {
       "id": 7,
-      "nome": "Levante",
-      "quotazione_2026": 15,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1987,
-      "prima_partecipazione": 2023,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/7.png",
-      "predizione_2026": {
+      "nome": "Diodato",
+      "quotazione": null,
+      "brano": "È stato bellissimo",
+      "profilo": "Solista",
+      "anno_nascita": 1981,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
         "id": 7,
         "artista_id": 7,
-        "punteggio_predetto": 274.09,
-        "confidence": 0.57,
+        "punteggio_predetto": 286.9,
+        "interval_lower": 146.1,
+        "interval_upper": 434.5,
+        "prob_top10": 0.38,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": [
         {
           "id": 9,
           "artista_id": 7,
-          "anno": 2023,
-          "punteggio_finale": 265,
-          "posizione": 18,
-          "quotazione_baudi": 20
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "nome": "Luche",
-      "quotazione_2026": 15,
-      "genere_musicale": "Hip-hop",
-      "anno_nascita": 1981,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/8.png",
-      "predizione_2026": {
-        "id": 8,
-        "artista_id": 8,
-        "punteggio_predetto": 294.87,
-        "confidence": 0.1,
-        "livello_performer": "HIGH"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 9,
-      "nome": "Malika Ayane",
-      "quotazione_2026": 15,
-      "genere_musicale": "Pop/Rock",
-      "anno_nascita": 1984,
-      "prima_partecipazione": 2021,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/9.png",
-      "predizione_2026": {
-        "id": 9,
-        "artista_id": 9,
-        "punteggio_predetto": 292.42,
-        "confidence": 0.74,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": [
-        {
-          "id": 10,
-          "artista_id": 9,
-          "anno": 2021,
-          "punteggio_finale": 195,
-          "posizione": 15,
-          "quotazione_baudi": 23
-        }
-      ]
-    },
-    {
-      "id": 17,
-      "nome": "Mara Sattei",
-      "quotazione_2026": 14,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1995,
-      "prima_partecipazione": 2023,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/17.png",
-      "predizione_2026": {
-        "id": 17,
-        "artista_id": 17,
-        "punteggio_predetto": 244.81,
-        "confidence": 0.06,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": [
-        {
-          "id": 15,
-          "artista_id": 17,
-          "anno": 2023,
-          "punteggio_finale": 178,
-          "posizione": 24,
+          "anno": 2024,
+          "punteggio_finale": 313,
+          "posizione": 16,
           "quotazione_baudi": 21
         }
       ]
     },
     {
-      "id": 25,
-      "nome": "Maria Antonietta & Colombre",
-      "quotazione_2026": 13,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1982,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/25.png",
-      "predizione_2026": {
-        "id": 25,
-        "artista_id": 25,
-        "punteggio_predetto": 256.15,
-        "confidence": 0.17,
-        "livello_performer": "HIGH"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 10,
-      "nome": "Michele Bravi",
-      "quotazione_2026": 15,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1994,
-      "prima_partecipazione": 2022,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/10.png",
-      "predizione_2026": {
-        "id": 10,
-        "artista_id": 10,
-        "punteggio_predetto": 309.28,
-        "confidence": 0.41,
+      "id": 8,
+      "nome": "Emma",
+      "quotazione": null,
+      "brano": "Sempre sempre",
+      "profilo": "Solista",
+      "anno_nascita": 1984,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 8,
+        "artista_id": 8,
+        "punteggio_predetto": 303.7,
+        "interval_lower": 162.9,
+        "interval_upper": 451.3,
+        "prob_top10": 0.44,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": [
         {
-          "id": 11,
-          "artista_id": 10,
+          "id": 10,
+          "artista_id": 8,
           "anno": 2022,
-          "punteggio_finale": 320,
-          "posizione": 10,
+          "punteggio_finale": 525,
+          "posizione": 1,
+          "quotazione_baudi": null
+        },
+        {
+          "id": 11,
+          "artista_id": 8,
+          "anno": 2024,
+          "punteggio_finale": 389,
+          "posizione": 6,
           "quotazione_baudi": 23
         }
       ]
     },
     {
-      "id": 18,
-      "nome": "Nayt",
-      "quotazione_2026": 14,
-      "genere_musicale": "Hip-hop",
-      "anno_nascita": 1994,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/18.png",
-      "predizione_2026": {
-        "id": 18,
-        "artista_id": 18,
-        "punteggio_predetto": 215.23,
-        "confidence": 0.47,
+      "id": 9,
+      "nome": "Emma Nolde",
+      "quotazione": null,
+      "brano": "Faremo più paura di loro",
+      "profilo": "Solista",
+      "anno_nascita": 2000,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 9,
+        "artista_id": 9,
+        "punteggio_predetto": 287.5,
+        "interval_lower": 146.7,
+        "interval_upper": 435.1,
+        "prob_top10": 0.38,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": []
     },
     {
-      "id": 26,
-      "nome": "Patty Pravo",
-      "quotazione_2026": 13,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1948,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/26.png",
-      "predizione_2026": {
-        "id": 26,
-        "artista_id": 26,
-        "punteggio_predetto": 162.14,
-        "confidence": 0.57,
-        "livello_performer": "HIGH"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 27,
-      "nome": "Raf",
-      "quotazione_2026": 13,
-      "genere_musicale": "Pop rock",
-      "anno_nascita": 1959,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/27.png",
-      "predizione_2026": {
-        "id": 27,
-        "artista_id": 27,
-        "punteggio_predetto": 238.67,
-        "confidence": 0.31,
-        "livello_performer": "HIGH"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 28,
-      "nome": "Sal Da Vinci",
-      "quotazione_2026": 13,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1969,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/28.png",
-      "predizione_2026": {
-        "id": 28,
-        "artista_id": 28,
-        "punteggio_predetto": 230.37,
-        "confidence": 0.45,
-        "livello_performer": "HIGH"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 19,
-      "nome": "Samurai Jay",
-      "quotazione_2026": 14,
-      "genere_musicale": "Hip-hop",
+      "id": 10,
+      "nome": "Fresh Mula",
+      "quotazione": null,
+      "brano": "Grazie al cielo",
+      "profilo": "Rapper",
       "anno_nascita": 1998,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/19.png",
-      "predizione_2026": {
-        "id": 19,
-        "artista_id": 19,
-        "punteggio_predetto": 214.41,
-        "confidence": 0.12,
-        "livello_performer": "MEDIUM"
-      },
-      "edizioni_fantasanremo": []
-    },
-    {
-      "id": 29,
-      "nome": "Sayf",
-      "quotazione_2026": 13,
-      "genere_musicale": "Hip-hop",
-      "anno_nascita": 1999,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/29.png",
-      "predizione_2026": {
-        "id": 29,
-        "artista_id": 29,
-        "punteggio_predetto": 215.11,
-        "confidence": 0.45,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 10,
+        "artista_id": 10,
+        "punteggio_predetto": 287.5,
+        "interval_lower": 146.7,
+        "interval_upper": 435.1,
+        "prob_top10": 0.38,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": []
     },
     {
       "id": 11,
-      "nome": "Serena Brancale",
-      "quotazione_2026": 15,
-      "genere_musicale": "Jazz/Funk/Rhythm and blues/Neo soul/Pop",
-      "anno_nascita": 1989,
-      "prima_partecipazione": 2025,
-      "debuttante_2026": false,
-      "image_url": "/data/artist_images/11.png",
-      "predizione_2026": {
+      "nome": "Gaia",
+      "quotazione": null,
+      "brano": "Bonita",
+      "profilo": "Solista",
+      "anno_nascita": 1997,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
         "id": 11,
         "artista_id": 11,
-        "punteggio_predetto": 275.66,
-        "confidence": 0.5,
+        "punteggio_predetto": 286.9,
+        "interval_lower": 146.0,
+        "interval_upper": 434.4,
+        "prob_top10": 0.38,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": [
         {
           "id": 12,
           "artista_id": 11,
+          "anno": 2021,
+          "punteggio_finale": null,
+          "posizione": 13,
+          "quotazione_baudi": null
+        },
+        {
+          "id": 13,
+          "artista_id": 11,
           "anno": 2025,
-          "punteggio_finale": 228,
-          "posizione": 14,
-          "quotazione_baudi": 13
+          "punteggio_finale": 212,
+          "posizione": 17,
+          "quotazione_baudi": 15
         }
       ]
     },
     {
-      "id": 1,
-      "nome": "Tommaso Paradiso",
-      "quotazione_2026": 17,
-      "genere_musicale": "Pop",
-      "anno_nascita": 1983,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/1.png",
-      "predizione_2026": {
-        "id": 1,
-        "artista_id": 1,
-        "punteggio_predetto": 261.42,
-        "confidence": 0.43,
+      "id": 12,
+      "nome": "Ghali",
+      "quotazione": null,
+      "brano": "Utopia",
+      "profilo": "Rapper",
+      "anno_nascita": 1993,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 12,
+        "artista_id": 12,
+        "punteggio_predetto": 285.3,
+        "interval_lower": 144.4,
+        "interval_upper": 432.9,
+        "prob_top10": 0.37,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": [
+        {
+          "id": 14,
+          "artista_id": 12,
+          "anno": 2024,
+          "punteggio_finale": 305,
+          "posizione": 19,
+          "quotazione_baudi": 20
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "nome": "Jalisse",
+      "quotazione": null,
+      "brano": "Dai e dai",
+      "profilo": "Gruppo / duo",
+      "anno_nascita": null,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 13,
+        "artista_id": 13,
+        "punteggio_predetto": 318.9,
+        "interval_lower": 178.1,
+        "interval_upper": 466.5,
+        "prob_top10": 0.49,
         "livello_performer": "HIGH"
       },
       "edizioni_fantasanremo": []
     },
     {
-      "id": 30,
-      "nome": "Tredici Pietro",
-      "quotazione_2026": 13,
-      "genere_musicale": "Hip-hop",
+      "id": 14,
+      "nome": "Loredana Bertè",
+      "quotazione": null,
+      "brano": "Prima fila",
+      "profilo": "Solista",
+      "anno_nascita": 1950,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 14,
+        "artista_id": 14,
+        "punteggio_predetto": 288.5,
+        "interval_lower": 147.7,
+        "interval_upper": 436.1,
+        "prob_top10": 0.39,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": [
+        {
+          "id": 15,
+          "artista_id": 14,
+          "anno": 2024,
+          "punteggio_finale": 327,
+          "posizione": 14,
+          "quotazione_baudi": 18
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "nome": "Lumiero",
+      "quotazione": null,
+      "brano": "Ridere",
+      "profilo": "Solista",
       "anno_nascita": 1997,
-      "prima_partecipazione": 2026,
-      "debuttante_2026": true,
-      "image_url": "/data/artist_images/30.png",
-      "predizione_2026": {
-        "id": 30,
-        "artista_id": 30,
-        "punteggio_predetto": 247.07,
-        "confidence": 0.17,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 15,
+        "artista_id": 15,
+        "punteggio_predetto": 287.5,
+        "interval_lower": 146.7,
+        "interval_upper": 435.1,
+        "prob_top10": 0.38,
         "livello_performer": "MEDIUM"
       },
       "edizioni_fantasanremo": []
+    },
+    {
+      "id": 16,
+      "nome": "Paola & Chiara",
+      "quotazione": null,
+      "brano": "Dov'è l'amore?",
+      "profilo": "Gruppo / duo",
+      "anno_nascita": null,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 16,
+        "artista_id": 16,
+        "punteggio_predetto": 319.9,
+        "interval_lower": 179.1,
+        "interval_upper": 467.5,
+        "prob_top10": 0.49,
+        "livello_performer": "HIGH"
+      },
+      "edizioni_fantasanremo": [
+        {
+          "id": 16,
+          "artista_id": 16,
+          "anno": 2023,
+          "punteggio_finale": 296,
+          "posizione": 13,
+          "quotazione_baudi": 22
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "nome": "Primogenito",
+      "quotazione": null,
+      "brano": "Una carezza a mano chiusa",
+      "profilo": "Solista",
+      "anno_nascita": 2004,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 17,
+        "artista_id": 17,
+        "punteggio_predetto": 287.5,
+        "interval_lower": 146.7,
+        "interval_upper": 435.1,
+        "prob_top10": 0.38,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": []
+    },
+    {
+      "id": 18,
+      "nome": "Rose Villain",
+      "quotazione": null,
+      "brano": "Il meteo dà sole, ma io vedo solo precipitazioni all'orizzonte",
+      "profilo": "Solista",
+      "anno_nascita": 1989,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 18,
+        "artista_id": 18,
+        "punteggio_predetto": 276.0,
+        "interval_lower": 135.2,
+        "interval_upper": 423.6,
+        "prob_top10": 0.35,
+        "livello_performer": "LOW"
+      },
+      "edizioni_fantasanremo": [
+        {
+          "id": 17,
+          "artista_id": 18,
+          "anno": 2024,
+          "punteggio_finale": 299,
+          "posizione": 21,
+          "quotazione_baudi": 19
+        },
+        {
+          "id": 18,
+          "artista_id": 18,
+          "anno": 2025,
+          "punteggio_finale": 128,
+          "posizione": 28,
+          "quotazione_baudi": 15
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "nome": "Salmo",
+      "quotazione": null,
+      "brano": "Non volevo",
+      "profilo": "Rapper",
+      "anno_nascita": 1984,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 19,
+        "artista_id": 19,
+        "punteggio_predetto": 287.5,
+        "interval_lower": 146.7,
+        "interval_upper": 435.1,
+        "prob_top10": 0.38,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": []
+    },
+    {
+      "id": 20,
+      "nome": "Santamarea",
+      "quotazione": null,
+      "brano": "Chiamami temporale",
+      "profilo": "Gruppo / duo",
+      "anno_nascita": null,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 20,
+        "artista_id": 20,
+        "punteggio_predetto": 318.9,
+        "interval_lower": 178.1,
+        "interval_upper": 466.5,
+        "prob_top10": 0.49,
+        "livello_performer": "HIGH"
+      },
+      "edizioni_fantasanremo": []
+    },
+    {
+      "id": 21,
+      "nome": "Sarah Toscano",
+      "quotazione": null,
+      "brano": "Si vive di notte",
+      "profilo": "Solista",
+      "anno_nascita": 2006,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 21,
+        "artista_id": 21,
+        "punteggio_predetto": 298.0,
+        "interval_lower": 157.1,
+        "interval_upper": 445.6,
+        "prob_top10": 0.42,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": [
+        {
+          "id": 19,
+          "artista_id": 21,
+          "anno": 2025,
+          "punteggio_finale": 437,
+          "posizione": 3,
+          "quotazione_baudi": 12
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "nome": "Settembre",
+      "quotazione": null,
+      "brano": "Forse mai, respiro",
+      "profilo": "Solista",
+      "anno_nascita": 2001,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 22,
+        "artista_id": 22,
+        "punteggio_predetto": 287.5,
+        "interval_lower": 146.7,
+        "interval_upper": 435.1,
+        "prob_top10": 0.38,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": []
+    },
+    {
+      "id": 23,
+      "nome": "Tamango",
+      "quotazione": null,
+      "brano": "Canzone per il festival della canzone",
+      "profilo": "Gruppo / duo",
+      "anno_nascita": null,
+      "prima_partecipazione": null,
+      "debuttante": true,
+      "image_url": null,
+      "predizione": {
+        "id": 23,
+        "artista_id": 23,
+        "punteggio_predetto": 318.9,
+        "interval_lower": 178.1,
+        "interval_upper": 466.5,
+        "prob_top10": 0.49,
+        "livello_performer": "HIGH"
+      },
+      "edizioni_fantasanremo": []
+    },
+    {
+      "id": 24,
+      "nome": "Tananai",
+      "quotazione": null,
+      "brano": "Cara killer",
+      "profilo": "Solista",
+      "anno_nascita": 1995,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 24,
+        "artista_id": 24,
+        "punteggio_predetto": 296.3,
+        "interval_lower": 155.5,
+        "interval_upper": 443.9,
+        "prob_top10": 0.42,
+        "livello_performer": "MEDIUM"
+      },
+      "edizioni_fantasanremo": [
+        {
+          "id": 20,
+          "artista_id": 24,
+          "anno": 2022,
+          "punteggio_finale": 365,
+          "posizione": 3,
+          "quotazione_baudi": null
+        },
+        {
+          "id": 21,
+          "artista_id": 24,
+          "anno": 2023,
+          "punteggio_finale": 325,
+          "posizione": 11,
+          "quotazione_baudi": 22
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "nome": "The Kolors",
+      "quotazione": null,
+      "brano": "Tra di noi",
+      "profilo": "Gruppo / duo",
+      "anno_nascita": null,
+      "prima_partecipazione": null,
+      "debuttante": false,
+      "image_url": null,
+      "predizione": {
+        "id": 25,
+        "artista_id": 25,
+        "punteggio_predetto": 322.6,
+        "interval_lower": 181.8,
+        "interval_upper": 470.2,
+        "prob_top10": 0.5,
+        "livello_performer": "HIGH"
+      },
+      "edizioni_fantasanremo": [
+        {
+          "id": 22,
+          "artista_id": 25,
+          "anno": 2024,
+          "punteggio_finale": 313,
+          "posizione": 16,
+          "quotazione_baudi": 22
+        },
+        {
+          "id": 23,
+          "artista_id": 25,
+          "anno": 2025,
+          "punteggio_finale": 303,
+          "posizione": 7,
+          "quotazione_baudi": 15
+        }
+      ]
     }
   ]
 }

@@ -15,10 +15,10 @@ def get_artisti(
     skip: int = Query(0, ge=0, description="Number of records to skip"),
     limit: int = Query(20, ge=1, le=100, description="Number of records to return (1-100)"),
     min_quotazione: int | None = Query(
-        None, ge=13, le=17, description="Minimum artist price filter"
+        None, ge=1, le=100, description="Minimum artist price filter"
     ),
     max_quotazione: int | None = Query(
-        None, ge=13, le=17, description="Maximum artist price filter"
+        None, ge=1, le=100, description="Maximum artist price filter"
     ),
     db: Session = Depends(get_db),
 ):
@@ -28,13 +28,13 @@ def get_artisti(
         f"min_quotazione: {min_quotazione}, max_quotazione: {max_quotazione}"
     )
 
-    query = db.query(ArtistaModel).options(joinedload(ArtistaModel.predizione_2026))
+    query = db.query(ArtistaModel).options(joinedload(ArtistaModel.predizione))
 
     if min_quotazione is not None:
-        query = query.filter(ArtistaModel.quotazione_2026 >= min_quotazione)
+        query = query.filter(ArtistaModel.quotazione >= min_quotazione)
         logger.debug(f"Applied min_quotazione filter: {min_quotazione}")
     if max_quotazione is not None:
-        query = query.filter(ArtistaModel.quotazione_2026 <= max_quotazione)
+        query = query.filter(ArtistaModel.quotazione <= max_quotazione)
         logger.debug(f"Applied max_quotazione filter: {max_quotazione}")
 
     artisti = query.offset(skip).limit(limit).all()
@@ -53,7 +53,7 @@ def get_artista(artista_id: int, db: Session = Depends(get_db)):
         .options(
             joinedload(ArtistaModel.edizioni_fantasanremo),
             joinedload(ArtistaModel.caratteristiche),
-            joinedload(ArtistaModel.predizione_2026),
+            joinedload(ArtistaModel.predizione),
         )
         .filter(ArtistaModel.id == artista_id)
         .first()

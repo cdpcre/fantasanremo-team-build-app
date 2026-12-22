@@ -14,6 +14,8 @@ import {
   Info
 } from 'lucide-react'
 import ThemeToggle from './ui/ThemeToggle'
+import { useEdizione } from '@/hooks/useEdizione'
+import { dateFestival } from '@/utils/dateFestival'
 
 interface LayoutProps {
   children: React.ReactNode
@@ -29,6 +31,9 @@ const breadcrumbTitles: Record<string, string> = {
 
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation()
+  const { edizione } = useEdizione()
+  const anno = edizione?.anno ?? ''
+  const date = edizione ? dateFestival(edizione.festival.inizio, edizione.festival.fine) : ''
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -67,7 +72,7 @@ export default function Layout({ children }: LayoutProps) {
               {isLast ? (
                 <span className="text-amber-400 font-medium">{breadcrumbTitles[routeTo] || name}</span>
               ) : (
-                <Link to={routeTo} className="hover:text-amber-400 transition-colors">
+                <Link to={routeTo === '/storico' ? '/artisti' : routeTo} className="hover:text-amber-400 transition-colors">
                   {breadcrumbTitles[routeTo] || name}
                 </Link>
               )}
@@ -115,7 +120,7 @@ export default function Layout({ children }: LayoutProps) {
                 <h1 className="text-xl md:text-2xl font-bold text-amber-500 dark:text-amber-400 group-hover:text-amber-600 dark:group-hover:text-amber-500 transition-colors">
                   FantaSanremo
                 </h1>
-                <p className="text-xs text-gray-600 dark:text-gray-400">Team Builder 2026</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Team Builder {anno}</p>
               </div>
             </Link>
 
@@ -135,7 +140,7 @@ export default function Layout({ children }: LayoutProps) {
             {/* Festival Info */}
             <div className="hidden lg:flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-navy-800/50 px-4 py-2 rounded-full border border-gray-200 dark:border-navy-700">
               <Calendar className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-              <span>24-28 Febbraio 2026</span>
+              <span>{date}</span>
             </div>
 
             {/* Theme Toggle */}
@@ -181,7 +186,7 @@ export default function Layout({ children }: LayoutProps) {
             <div className="pt-2 border-t border-gray-200 dark:border-navy-700">
               <div className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 px-4 py-2">
                 <Calendar className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-                <span>24-28 Febbraio 2026</span>
+                <span>{date}</span>
               </div>
             </div>
 
@@ -210,7 +215,7 @@ export default function Layout({ children }: LayoutProps) {
             <div className="space-y-4">
               <div className="flex items-center space-x-2">
                 <Sparkles className="w-6 h-6 text-amber-500 dark:text-amber-400" />
-                <span className="font-bold text-amber-500 dark:text-amber-400">FantaSanremo 2026</span>
+                <span className="font-bold text-amber-500 dark:text-amber-400">FantaSanremo {anno}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">
                 Costruisci la tua squadra ideale e vinci il torneo di FantaSanremo!
@@ -224,9 +229,16 @@ export default function Layout({ children }: LayoutProps) {
                 <span>Regolamento</span>
               </h3>
               <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                <li>Budget: 100 Baudi</li>
-                <li>Squadra: 7 Artisti (5 titolari + 2 riserve)</li>
-                <li>Il capitano vale doppio!</li>
+                {edizione && (
+                  <>
+                    <li>Budget: {edizione.budget ? `${edizione.budget} Baudi` : 'non ancora pubblicato'}</li>
+                    <li>
+                      Squadra: {edizione.squadra.titolari + edizione.squadra.riserve} Artisti (
+                      {edizione.squadra.titolari} titolari + {edizione.squadra.riserve} riserve)
+                    </li>
+                    <li>Il capitano vale ×{edizione.squadra.moltiplicatore_capitano}</li>
+                  </>
+                )}
               </ul>
             </div>
 

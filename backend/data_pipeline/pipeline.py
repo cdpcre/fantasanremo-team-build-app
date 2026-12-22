@@ -5,6 +5,8 @@ Core orchestration per la data pipeline completa.
 """
 
 import json
+import sys
+from pathlib import Path
 from typing import Any
 
 from backend.utils.enriched_artists import (
@@ -252,16 +254,11 @@ class DataPipeline:
 
     def load_to_database(self) -> dict[str, int]:
         """Carica dati nel database."""
-        from backend.populate_db import DatabasePopulator
+        # populate_db usa gli import del server, relativi a backend/
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from populate_db import popola
 
-        populator = DatabasePopulator(self.config)
-        result = populator.populate_database(
-            validate=False,  # Already validated
-            generate_predictions=False,  # Generate separately
-            force_refresh=False,
-        )
-
-        return result.get("stats", {}).get("details", {})
+        return popola()
 
     def generate_quality_report(self) -> dict[str, Any]:
         """Genera report qualità completo."""

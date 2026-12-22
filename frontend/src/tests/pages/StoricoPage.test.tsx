@@ -5,8 +5,9 @@ import StoricoPage from '@/pages/StoricoPage'
 import type { ArtistaWithStorico } from '@/types'
 
 // Mock the API module
-vi.mock('@/api', () => ({
-  getArtista: vi.fn()
+vi.mock('@/api', async () => ({
+  getArtista: vi.fn(),
+  getEdizione: vi.fn().mockResolvedValue((await import('../mockData')).mockEdizione)
 }))
 
 // Import mocked function
@@ -29,18 +30,18 @@ const renderStoricoPage = (artistaId: string) => {
 const createMockArtista = (confidence?: number): ArtistaWithStorico => ({
   id: 2,
   nome: 'Marco Masini & Fedez',
-  quotazione_2026: 15,
-  genere_musicale: 'Pop/Rap',
+  quotazione: 15,
+  profilo: 'Pop/Rap',
   anno_nascita: 1970,
   prima_partecipazione: 2026,
-  debuttante_2026: false,
+  debuttante: false,
   image_url: null,
   edizioni_fantasanremo: [],
-  predizione_2026: confidence !== undefined ? {
+  predizione: confidence !== undefined ? {
     id: 2,
     artista_id: 2,
     punteggio_predetto: 349.1,
-    confidence,
+    prob_top10: confidence,
     livello_performer: 'MEDIUM',
     interval_lower: 300,
     interval_upper: 400
@@ -64,7 +65,7 @@ describe('StoricoPage Component - Confidence Meter Rendering', () => {
       })
 
       // ConfidenceMeter should be rendered
-      expect(screen.getByText('Confidenza ML')).toBeInTheDocument()
+      expect(screen.getByText('Probabilità top 10')).toBeInTheDocument()
       expect(screen.getByText('N/A')).toBeInTheDocument()
       expect(screen.getByText('Dati insufficienti')).toBeInTheDocument()
     })
@@ -107,11 +108,11 @@ describe('StoricoPage Component - Confidence Meter Rendering', () => {
       })
 
       // ConfidenceMeter should NOT be rendered
-      expect(screen.queryByText('Confidenza ML')).not.toBeInTheDocument()
+      expect(screen.queryByText('Probabilità top 10')).not.toBeInTheDocument()
       expect(screen.queryByText('N/A')).not.toBeInTheDocument()
     })
 
-    it('should not render ML prediction section when predizione_2026 is undefined', async () => {
+    it('should not render ML prediction section when predizione is undefined', async () => {
       const mockArtista = createMockArtista(undefined)
       mockGetArtista.mockResolvedValueOnce(mockArtista)
 
@@ -122,9 +123,9 @@ describe('StoricoPage Component - Confidence Meter Rendering', () => {
       })
 
       // ML Prediction section should not appear at all
-      expect(screen.queryByText('Livello Performer')).not.toBeInTheDocument()
+      expect(screen.queryByText('Livello previsto')).not.toBeInTheDocument()
       expect(screen.queryByText('Punteggio Stimato')).not.toBeInTheDocument()
-      expect(screen.queryByText('Confidenza ML')).not.toBeInTheDocument()
+      expect(screen.queryByText('Probabilità top 10')).not.toBeInTheDocument()
     })
   })
 
@@ -136,7 +137,7 @@ describe('StoricoPage Component - Confidence Meter Rendering', () => {
       renderStoricoPage('2')
 
       await waitFor(() => {
-        expect(screen.getByText('Confidenza ML')).toBeInTheDocument()
+        expect(screen.getByText('Probabilità top 10')).toBeInTheDocument()
       })
 
       expect(screen.getByText('75%')).toBeInTheDocument()
@@ -187,9 +188,9 @@ describe('StoricoPage Component - Confidence Meter Rendering', () => {
       renderStoricoPage('2')
 
       await waitFor(() => {
-        expect(screen.getByText('Livello Performer')).toBeInTheDocument()
+        expect(screen.getByText('Livello previsto')).toBeInTheDocument()
         expect(screen.getByText('Punteggio Stimato')).toBeInTheDocument()
-        expect(screen.getByText('Confidenza ML')).toBeInTheDocument()
+        expect(screen.getByText('Probabilità top 10')).toBeInTheDocument()
       })
     })
 
@@ -249,16 +250,16 @@ describe('StoricoPage Component - Confidence Meter Rendering', () => {
 
       await waitFor(() => {
         // If typeof check is working, ConfidenceMeter should render
-        expect(screen.getByText('Confidenza ML')).toBeInTheDocument()
+        expect(screen.getByText('Probabilità top 10')).toBeInTheDocument()
       })
     })
 
-    it('should not render when predizione_2026 is undefined', async () => {
+    it('should not render when predizione is undefined', async () => {
       const mockArtista: ArtistaWithStorico = {
         id: 2,
         nome: 'Test Artist',
-        quotazione_2026: 15,
-        debuttante_2026: false,
+        quotazione: 15,
+        debuttante: false,
         edizioni_fantasanremo: []
       }
       mockGetArtista.mockResolvedValueOnce(mockArtista)
@@ -270,9 +271,9 @@ describe('StoricoPage Component - Confidence Meter Rendering', () => {
       })
 
       // ML Prediction section should not appear at all
-      expect(screen.queryByText('Livello Performer')).not.toBeInTheDocument()
+      expect(screen.queryByText('Livello previsto')).not.toBeInTheDocument()
       expect(screen.queryByText('Punteggio Stimato')).not.toBeInTheDocument()
-      expect(screen.queryByText('Confidenza ML')).not.toBeInTheDocument()
+      expect(screen.queryByText('Probabilità top 10')).not.toBeInTheDocument()
     })
   })
 })

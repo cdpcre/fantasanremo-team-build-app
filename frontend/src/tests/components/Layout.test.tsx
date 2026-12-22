@@ -1,9 +1,17 @@
-import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { beforeEach, describe, it, expect, vi } from 'vitest'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import Layout from '@/components/Layout'
+import * as api from '@/api'
+import { mockEdizione } from '../mockData'
+
+vi.mock('@/api')
 
 describe('Layout Component', () => {
+  beforeEach(() => {
+    vi.mocked(api.getEdizione).mockResolvedValue(mockEdizione)
+  })
+
   const renderLayout = (initialEntries = ['/']) => {
     return render(
       <MemoryRouter initialEntries={initialEntries}>
@@ -20,17 +28,17 @@ describe('Layout Component', () => {
   }
 
   describe('Header', () => {
-    it('should render the header with title', () => {
+    it('should render the header with title', async () => {
       renderLayout()
 
+      expect(await screen.findByText('Team Builder 2027')).toBeInTheDocument()
       expect(screen.getByText('FantaSanremo')).toBeInTheDocument()
-      expect(screen.getByText('Team Builder 2026')).toBeInTheDocument()
     })
 
-    it('should display festival dates', () => {
+    it('should display festival dates', async () => {
       renderLayout()
 
-      expect(screen.getAllByText(/24-28 Febbraio 2026/i).length).toBeGreaterThanOrEqual(1)
+      expect((await screen.findAllByText('16-20 febbraio 2027')).length).toBeGreaterThanOrEqual(1)
     })
 
     it('should have logo with Sparkles icon', () => {
@@ -45,9 +53,10 @@ describe('Layout Component', () => {
     it('should render all navigation links', () => {
       renderLayout()
 
-      expect(screen.getByText('Home')).toBeInTheDocument()
-      expect(screen.getByText('Artisti')).toBeInTheDocument()
-      expect(screen.getByText('Team Builder')).toBeInTheDocument()
+      const nav = within(screen.getByRole('navigation', { name: 'Main navigation' }))
+      expect(nav.getByText('Home')).toBeInTheDocument()
+      expect(nav.getByText('Artisti')).toBeInTheDocument()
+      expect(nav.getByText('Team Builder')).toBeInTheDocument()
     })
 
     it('should highlight active route - Home', () => {
@@ -103,10 +112,10 @@ describe('Layout Component', () => {
   })
 
   describe('Footer', () => {
-    it('should render footer with budget info', () => {
+    it('should render footer with budget info', async () => {
       renderLayout()
 
-      expect(screen.getByText(/Budget: 100 Baudi/i)).toBeInTheDocument()
+      expect(await screen.findByText(/Budget: 100 Baudi/i)).toBeInTheDocument()
       expect(screen.getByText(/Squadra: 7 Artisti/i)).toBeInTheDocument()
     })
 
@@ -142,8 +151,7 @@ describe('Layout Component', () => {
 
       // Breadcrumbs should contain the page name
       const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' })
-      expect(breadcrumb).toBeInTheDocument()
-      expect(screen.getByText('Artisti')).toBeInTheDocument()
+      expect(within(breadcrumb).getByText('Artisti')).toBeInTheDocument()
     })
   })
 

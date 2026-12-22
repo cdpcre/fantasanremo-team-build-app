@@ -17,7 +17,7 @@ interface PerformanceChartProps {
   data: Array<{
     anno: number
     posizione: number
-    punteggio: number
+    punteggio: number | null
   }>
 }
 
@@ -70,7 +70,7 @@ export default function PerformanceChart({ data }: PerformanceChartProps) {
   )
 
   const maxScore = useMemo(() => {
-    const scores = data.map((entry) => entry.punteggio).filter((value) => value > 0)
+    const scores = data.flatMap((entry) => entry.punteggio ?? [])
     return scores.length > 0 ? Math.max(...scores) : 100
   }, [data])
 

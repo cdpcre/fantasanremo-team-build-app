@@ -1,5 +1,6 @@
 import axios from 'axios'
-import type { ArtistaWithPredizione, ArtistaWithStorico, EdizioneFantaSanremo, Predizione2026, TeamValidateRequest, TeamValidateResponse, TeamSimulateRequest, TeamSimulateResponse } from '@/types'
+import { budgetTotale, puntiSquadra } from '@/utils/squadra'
+import type { ArtistaWithPredizione, ArtistaWithStorico, Edizione, EdizioneFantaSanremo, Predizione, TeamValidateRequest, TeamValidateResponse, TeamSimulateRequest, TeamSimulateResponse } from '@/types'
 
 const rawApiBaseUrl = import.meta.env.VITE_API_URL?.trim() ?? ''
 const API_BASE_URL = rawApiBaseUrl
@@ -7,7 +8,6 @@ const API_BASE_URL = rawApiBaseUrl
   .replace(/\/api$/, '')
 const API_MODE = import.meta.env.VITE_API_MODE || 'remote'
 const USE_LOCAL_DATA = API_MODE === 'local'
-const MAX_BUDGET = 100
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -19,6 +19,7 @@ const api = axios.create({
 interface LocalSnapshot {
   generated_at: string
   source_db: string
+  edizione: Edizione
   artisti: ArtistaWithStorico[]
 }
 
@@ -37,10 +38,27 @@ const getLocalSnapshot = async (): Promise<LocalSnapshot> => {
   return snapshotPromise
 }
 
-const getLocalPredizioni = (artisti: ArtistaWithStorico[]): Predizione2026[] => {
+const getLocalPredizioni = (artisti: ArtistaWithStorico[]): Predizione[] => {
   return artisti
-    .map(artista => artista.predizione_2026)
-    .filter((predizione): predizione is Predizione2026 => !!predizione)
+    .map(artista => artista.predizione)
+    .filter((predizione): predizione is Predizione => !!predizione)
+}
+
+// Edizione API
+let edizionePromise: Promise<Edizione> | null = null
+
+export const getEdizione = async (): Promise<Edizione> => {
+  if (USE_LOCAL_DATA) {
+    return (await getLocalSnapshot()).edizione
+  }
+
+  if (!edizionePromise) {
+    edizionePromise = api.get('/api/edizione').then(response => response.data)
+    edizionePromise.catch(() => {
+      edizionePromise = null // riprova alla prossima richiesta
+    })
+  }
+  return edizionePromise
 }
 
 // Artisti API
@@ -54,10 +72,10 @@ export const getArtisti = async (params?: { min_quotazione?: number; max_quotazi
     let result = snapshot.artisti
 
     if (typeof min === 'number') {
-      result = result.filter(artista => artista.quotazione_2026 >= min)
+      result = result.filter(artista => artista.quotazione !== null && artista.quotazione >= min)
     }
     if (typeof max === 'number') {
-      result = result.filter(artista => artista.quotazione_2026 <= max)
+      result = result.filter(artista => artista.quotazione !== null && artista.quotazione <= max)
     }
 
     return result
@@ -65,13 +83,14 @@ export const getArtisti = async (params?: { min_quotazione?: number; max_quotazi
       .map(artista => ({
         id: artista.id,
         nome: artista.nome,
-        quotazione_2026: artista.quotazione_2026,
-        genere_musicale: artista.genere_musicale,
+        brano: artista.brano,
+        quotazione: artista.quotazione,
+        profilo: artista.profilo,
         anno_nascita: artista.anno_nascita,
         prima_partecipazione: artista.prima_partecipazione,
-        debuttante_2026: artista.debuttante_2026,
+        debuttante: artista.debuttante,
         image_url: artista.image_url,
-        predizione_2026: artista.predizione_2026
+        predizione: artista.predizione
       }))
   }
 
@@ -125,7 +144,7 @@ export const getStoricoArtista = async (artistaId: number): Promise<EdizioneFant
 }
 
 // Predizioni API
-export const getPredizioni = async (): Promise<Predizione2026[]> => {
+export const getPredizioni = async (): Promise<Predizione[]> => {
   if (USE_LOCAL_DATA) {
     const snapshot = await getLocalSnapshot()
     return getLocalPredizioni(snapshot.artisti)
@@ -135,14 +154,14 @@ export const getPredizioni = async (): Promise<Predizione2026[]> => {
   return response.data
 }
 
-export const getPredizioneArtista = async (artistaId: number): Promise<Predizione2026> => {
+export const getPredizioneArtista = async (artistaId: number): Promise<Predizione> => {
   if (USE_LOCAL_DATA) {
     const snapshot = await getLocalSnapshot()
     const artista = snapshot.artisti.find(item => item.id === artistaId)
-    if (!artista?.predizione_2026) {
+    if (!artista?.predizione) {
       throw new Error('Predizione non trovata')
     }
-    return artista.predizione_2026
+    return artista.predizione
   }
 
   const response = await api.get(`/api/predizioni/${artistaId}`)
@@ -153,62 +172,44 @@ export const getPredizioneArtista = async (artistaId: number): Promise<Predizion
 export const validateTeam = async (request: TeamValidateRequest): Promise<TeamValidateResponse> => {
   if (USE_LOCAL_DATA) {
     const snapshot = await getLocalSnapshot()
-    const uniqueArtisti = new Set(request.artisti_ids)
+    const { squadra, budget } = snapshot.edizione
+    const ids = [...request.titolari_ids, ...request.riserve_ids]
+    const trova = (elenco: number[]) => snapshot.artisti.filter(artista => elenco.includes(artista.id))
+    const errore = (message: string, totale: number | null = null): TeamValidateResponse => ({
+      valid: false,
+      message,
+      budget_totale: totale,
+      budget_rimanente: totale === null || budget === null ? null : budget - totale
+    })
 
-    if (uniqueArtisti.size !== 7) {
-      return {
-        valid: false,
-        message: 'La squadra deve contenere 7 artisti unici',
-        budget_totale: 0,
-        budget_rimanente: MAX_BUDGET
-      }
+    if (request.titolari_ids.length !== squadra.titolari || request.riserve_ids.length !== squadra.riserve) {
+      return errore(`Servono ${squadra.titolari} titolari e ${squadra.riserve} riserve`)
     }
-
-    if (!uniqueArtisti.has(request.capitano_id)) {
-      return {
-        valid: false,
-        message: 'Il capitano deve essere uno dei 7 artisti',
-        budget_totale: 0,
-        budget_rimanente: MAX_BUDGET
-      }
+    if (new Set(ids).size !== ids.length) {
+      return errore(`La squadra deve contenere ${ids.length} artisti unici`)
     }
-
-    const selected = request.artisti_ids
-      .map(id => snapshot.artisti.find(artista => artista.id === id))
-      .filter((artista): artista is ArtistaWithStorico => !!artista)
-
-    if (selected.length !== 7) {
-      return {
-        valid: false,
-        message: 'Alcuni artisti non sono stati trovati',
-        budget_totale: 0,
-        budget_rimanente: MAX_BUDGET
-      }
+    if (!request.titolari_ids.includes(request.capitano_id)) {
+      return errore('Il capitano deve essere uno dei titolari')
     }
-
-    const budgetTotale = selected.reduce((total, artista) => total + artista.quotazione_2026, 0)
-
-    if (budgetTotale > MAX_BUDGET) {
-      return {
-        valid: false,
-        message: `Budget superato! Totale: ${budgetTotale} Baudi (max: ${MAX_BUDGET})`,
-        budget_totale: budgetTotale,
-        budget_rimanente: MAX_BUDGET - budgetTotale
-      }
+    const selezionati = trova(ids)
+    if (selezionati.length !== ids.length) {
+      return errore('Alcuni artisti non sono stati trovati')
     }
-
-    const punteggi = new Map<number, number>(
-      selected.map(artista => [artista.id, artista.predizione_2026?.punteggio_predetto || 0])
-    )
-    const punteggioTitolari = request.artisti_ids.reduce((total, id) => total + (punteggi.get(id) || 0), 0)
-    const punteggioCapitano = punteggi.get(request.capitano_id) || 0
+    const totale = budgetTotale(selezionati)
+    if (totale !== null && budget !== null && totale > budget) {
+      return errore(`Budget superato! Totale: ${totale} Baudi (max: ${budget})`, totale)
+    }
 
     return {
       valid: true,
       message: 'Squadra valida!',
-      budget_totale: budgetTotale,
-      budget_rimanente: MAX_BUDGET - budgetTotale,
-      punteggio_simulato: Math.round((punteggioTitolari + punteggioCapitano) * 100) / 100
+      budget_totale: totale,
+      budget_rimanente: totale === null || budget === null ? null : budget - totale,
+      punteggio_simulato: puntiSquadra(
+        trova(request.titolari_ids),
+        request.capitano_id,
+        squadra.moltiplicatore_capitano
+      )
     }
   }
 
@@ -228,13 +229,15 @@ export const simulateTeam = async (request: TeamSimulateRequest): Promise<TeamSi
       const artista = snapshot.artisti.find(item => item.id === artistaId)
       return {
         artista_id: artistaId,
-        punteggio: artista?.predizione_2026?.punteggio_predetto || 0,
+        punteggio: artista?.predizione?.punteggio_predetto || 0,
         capitano: artistaId === request.capitano_id
       }
     })
 
     const punteggioTitolari = punteggioDettaglio.reduce((total, entry) => total + entry.punteggio, 0)
-    const punteggioCapitano = punteggioDettaglio.find(entry => entry.capitano)?.punteggio || 0
+    const punteggioCapitano =
+      (snapshot.edizione.squadra.moltiplicatore_capitano - 1) *
+      (punteggioDettaglio.find(entry => entry.capitano)?.punteggio || 0)
 
     return {
       punteggio_totale: Math.round((punteggioTitolari + punteggioCapitano) * 100) / 100,

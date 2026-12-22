@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,6 +14,10 @@ from typing import Any
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_DIR / "backend"))
+
+from edizione import metadati  # noqa: E402
+
 DEFAULT_DB_PATH = ROOT_DIR / "db" / "fantasanremo.db"
 DEFAULT_OUTPUT_PATH = ROOT_DIR / "frontend" / "public" / "data" / "vercel_snapshot.json"
 
@@ -50,27 +55,10 @@ def main() -> int:
     conn.row_factory = sqlite3.Row
 
     try:
-        artists_rows = conn.execute(
-            """
-            SELECT
-              a.id,
-              a.nome,
-              a.quotazione_2026,
-              a.genere_musicale,
-              a.anno_nascita,
-              a.prima_partecipazione,
-              a.debuttante_2026,
-              a.image_url,
-              p.id AS predizione_id,
-              p.artista_id AS predizione_artista_id,
-              p.punteggio_predetto,
-              p.confidence,
-              p.livello_performer
-            FROM artisti a
-            LEFT JOIN predizioni_2026 p ON p.artista_id = a.id
-            ORDER BY a.nome COLLATE NOCASE ASC
-            """
-        ).fetchall()
+        artists_rows = conn.execute("SELECT * FROM artisti ORDER BY nome COLLATE NOCASE").fetchall()
+        predizioni = {
+            row["artista_id"]: row_to_dict(row) for row in conn.execute("SELECT * FROM predizioni")
+        }
 
         history_rows = conn.execute(
             """
@@ -94,39 +82,20 @@ def main() -> int:
         artist_id = int(entry["artista_id"])
         history_by_artist[artist_id].append(entry)
 
-    artists: list[dict[str, Any]] = []
-    for row in artists_rows:
-        row_data = row_to_dict(row)
-
-        predizione_2026 = None
-        if row_data["predizione_id"] is not None:
-            predizione_2026 = {
-                "id": row_data["predizione_id"],
-                "artista_id": row_data["predizione_artista_id"],
-                "punteggio_predetto": row_data["punteggio_predetto"],
-                "confidence": row_data["confidence"],
-                "livello_performer": row_data["livello_performer"],
-            }
-
-        artist_id = int(row_data["id"])
-        artists.append(
-            {
-                "id": artist_id,
-                "nome": row_data["nome"],
-                "quotazione_2026": row_data["quotazione_2026"],
-                "genere_musicale": row_data["genere_musicale"],
-                "anno_nascita": row_data["anno_nascita"],
-                "prima_partecipazione": row_data["prima_partecipazione"],
-                "debuttante_2026": bool(row_data["debuttante_2026"]),
-                "image_url": row_data["image_url"],
-                "predizione_2026": predizione_2026,
-                "edizioni_fantasanremo": history_by_artist.get(artist_id, []),
-            }
-        )
+    artists = [
+        {
+            **row_to_dict(row),
+            "debuttante": bool(row["debuttante"]),
+            "predizione": predizioni.get(row["id"]),
+            "edizioni_fantasanremo": history_by_artist.get(row["id"], []),
+        }
+        for row in artists_rows
+    ]
 
     snapshot = {
         "generated_at": datetime.now(tz=timezone.utc).isoformat(),
         "source_db": db_path.name,
+        "edizione": metadati(),
         "artisti": artists,
     }
 

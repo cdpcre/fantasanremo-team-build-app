@@ -61,6 +61,8 @@ def main() -> int:
 
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
     artists = snapshot.get("artisti", [])
+    # l'anno nel nome evita di riusare le foto di un'altra edizione con lo stesso id
+    anno = snapshot["edizione"]["anno"]
     if not isinstance(artists, list):
         raise SystemExit("Invalid snapshot format: `artisti` must be a list")
 
@@ -84,7 +86,7 @@ def main() -> int:
         try:
             payload = download_bytes(image_url)
             extension = detect_extension(payload)
-            filename = f"{artist_id}{extension}"
+            filename = f"{anno}-{artist_id}{extension}"
             target_path = output_dir / filename
             if target_path.exists():
                 reused += 1

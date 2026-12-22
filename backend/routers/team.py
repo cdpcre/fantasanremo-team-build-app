@@ -1,9 +1,9 @@
 import logging
 
 from database import get_db
+from edizione import roster
 from fastapi import APIRouter, Depends, HTTPException
-from models import Artista as ArtistaModel
-from models import Predizione2026
+from models import Artista, Predizione
 from schemas import (
     TeamSimulateRequest,
     TeamSimulateResponse,
@@ -15,143 +15,76 @@ from sqlalchemy.orm import Session
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
-MAX_BUDGET = 100
 
-
-def calculate_team_score(artisti_ids: list[int], capitano_id: int, db: Session) -> float:
-    """Calculate simulated team score"""
-    logger.debug(f"Calculating team score - artists: {artisti_ids}, captain: {capitano_id}")
-
-    predizioni = db.query(Predizione2026).filter(Predizione2026.artista_id.in_(artisti_ids)).all()
-
-    pred_map = {p.artista_id: p.punteggio_predetto for p in predizioni}
-
-    punteggio_titolari = sum(pred_map.get(aid, 0) for aid in artisti_ids)
-    punteggio_capitano = pred_map.get(capitano_id, 0)
-
-    # Capitano bonus: 2x multiplier
-    punteggio_totale = punteggio_titolari + punteggio_capitano
-
-    logger.debug(
-        f"Score calculation - titolari: {punteggio_titolari}, "
-        f"capitano_bonus: {punteggio_capitano}, total: {punteggio_totale}"
-    )
-
-    return punteggio_totale
+def punteggi_previsti(ids: list[int], db: Session) -> dict[int, float]:
+    righe = db.query(Predizione).filter(Predizione.artista_id.in_(ids)).all()
+    return {p.artista_id: p.punteggio_predetto for p in righe}
 
 
 @router.post("/validate", response_model=TeamValidateResponse)
 def validate_team(request: TeamValidateRequest, db: Session = Depends(get_db)):
-    """Validate team (budget 100 baudi, 7 artists)"""
-    logger.info(f"Validating team - artists: {request.artisti_ids}, captain: {request.capitano_id}")
+    """Controlla ruoli, capitano e budget; stima i punti dei soli titolari.
 
-    # Check unique artists
-    if len(set(request.artisti_ids)) != 7:
-        logger.warning(f"Team validation failed: not 7 unique artists - {request.artisti_ids}")
+    Le riserve prendono soltanto i punti extra, che il modello non prevede: contano zero.
+    """
+    regole, budget = roster()["squadra"], roster()["budget"]
+    n_tit, n_ris = regole["titolari"], regole["riserve"]
+    ids = request.titolari_ids + request.riserve_ids
+
+    def errore(messaggio: str, totale: int | None = None) -> TeamValidateResponse:
+        logger.warning("Team validation failed: %s", messaggio)
         return TeamValidateResponse(
             valid=False,
-            message="La squadra deve contenere 7 artisti unici",
-            budget_totale=0,
-            budget_rimanente=MAX_BUDGET,
+            message=messaggio,
+            budget_totale=totale,
+            budget_rimanente=None if totale is None or budget is None else budget - totale,
         )
 
-    # Check capitano in team
-    if request.capitano_id not in request.artisti_ids:
-        logger.warning(
-            f"Team validation failed: captain {request.capitano_id} "
-            f"not in team {request.artisti_ids}"
-        )
-        return TeamValidateResponse(
-            valid=False,
-            message="Il capitano deve essere uno dei 7 artisti",
-            budget_totale=0,
-            budget_rimanente=MAX_BUDGET,
-        )
+    if len(request.titolari_ids) != n_tit or len(request.riserve_ids) != n_ris:
+        return errore(f"Servono {n_tit} titolari e {n_ris} riserve")
+    if len(set(ids)) != len(ids):
+        return errore(f"La squadra deve contenere {n_tit + n_ris} artisti unici")
+    if request.capitano_id not in request.titolari_ids:
+        return errore("Il capitano deve essere uno dei titolari")
 
-    # Get artists and calculate budget
-    artisti = db.query(ArtistaModel).filter(ArtistaModel.id.in_(request.artisti_ids)).all()
+    artisti = db.query(Artista).filter(Artista.id.in_(ids)).all()
+    if len(artisti) != len(ids):
+        return errore("Alcuni artisti non sono stati trovati")
 
-    if len(artisti) != 7:
-        logger.error(f"Team validation failed: only {len(artisti)}/7 artists found in database")
-        return TeamValidateResponse(
-            valid=False,
-            message="Alcuni artisti non sono stati trovati",
-            budget_totale=0,
-            budget_rimanente=MAX_BUDGET,
-        )
+    prezzi = [a.quotazione for a in artisti]
+    totale = None if None in prezzi else sum(prezzi)
+    if totale is not None and budget is not None and totale > budget:
+        return errore(f"Budget superato! Totale: {totale} Baudi (max: {budget})", totale)
 
-    budget_totale = sum(a.quotazione_2026 for a in artisti)
-    logger.debug(f"Team budget calculated: {budget_totale} baudi")
-
-    if budget_totale > MAX_BUDGET:
-        logger.warning(f"Team validation failed: budget exceeded - {budget_totale} > {MAX_BUDGET}")
-        return TeamValidateResponse(
-            valid=False,
-            message=f"Budget superato! Totale: {budget_totale} Baudi (max: {MAX_BUDGET})",
-            budget_totale=budget_totale,
-            budget_rimanente=MAX_BUDGET - budget_totale,
-        )
-
-    # Calculate simulated score
-    punteggio_simulato = calculate_team_score(request.artisti_ids, request.capitano_id, db)
-
-    logger.info(
-        f"Team validated successfully - budget: {budget_totale}/{MAX_BUDGET}, "
-        f"simulated_score: {round(punteggio_simulato, 2)}"
-    )
-
+    punti = punteggi_previsti(request.titolari_ids, db)
+    extra = (regole["moltiplicatore_capitano"] - 1) * punti.get(request.capitano_id, 0)
     return TeamValidateResponse(
         valid=True,
         message="Squadra valida!",
-        budget_totale=budget_totale,
-        budget_rimanente=MAX_BUDGET - budget_totale,
-        punteggio_simulato=round(punteggio_simulato, 2),
+        budget_totale=totale,
+        budget_rimanente=None if totale is None or budget is None else budget - totale,
+        punteggio_simulato=round(sum(punti.values()) + extra, 2),
     )
 
 
 @router.post("/simulate", response_model=TeamSimulateResponse)
 def simulate_team(request: TeamSimulateRequest, db: Session = Depends(get_db)):
-    """Simulate team score based on predictions"""
-    logger.info(f"Simulating team - artists: {request.artisti_ids}, captain: {request.capitano_id}")
-
+    """Stima il punteggio dei titolari, con il bonus del capitano"""
     if request.capitano_id not in request.artisti_ids:
-        logger.warning(
-            f"Simulation failed: captain {request.capitano_id} not in team {request.artisti_ids}"
-        )
         raise HTTPException(status_code=400, detail="Il capitano deve essere tra i titolari")
 
-    predizioni = (
-        db.query(Predizione2026).filter(Predizione2026.artista_id.in_(request.artisti_ids)).all()
-    )
-
-    if len(predizioni) != 5:
-        logger.error(f"Simulation failed: missing predictions - expected 5, got {len(predizioni)}")
+    punti = punteggi_previsti(request.artisti_ids, db)
+    if len(punti) != len(request.artisti_ids):
         raise HTTPException(status_code=404, detail="Mancano predizioni per alcuni artisti")
 
-    pred_map = {p.artista_id: p.punteggio_predetto for p in predizioni}
-
-    dettaglio = []
-    for aid in request.artisti_ids:
-        dettaglio.append(
-            {
-                "artista_id": aid,
-                "punteggio": pred_map.get(aid, 0),
-                "capitano": aid == request.capitano_id,
-            }
-        )
-
-    punteggio_titolari = sum(d["punteggio"] for d in dettaglio)
-    punteggio_capitano = pred_map.get(request.capitano_id, 0)
-    punteggio_totale = punteggio_titolari + punteggio_capitano
-
-    logger.info(
-        f"Team simulation completed - total_score: {round(punteggio_totale, 2)}, "
-        f"titolari: {round(punteggio_titolari, 2)}, captain_bonus: {round(punteggio_capitano, 2)}"
-    )
-
+    titolari = sum(punti.values())
+    capitano = (roster()["squadra"]["moltiplicatore_capitano"] - 1) * punti[request.capitano_id]
     return TeamSimulateResponse(
-        punteggio_totale=round(punteggio_totale, 2),
-        punteggio_dettaglio=dettaglio,
-        punteggio_capitano=round(punteggio_capitano, 2),
-        punteggio_titolari=round(punteggio_titolari, 2),
+        punteggio_totale=round(titolari + capitano, 2),
+        punteggio_dettaglio=[
+            {"artista_id": i, "punteggio": punti[i], "capitano": i == request.capitano_id}
+            for i in request.artisti_ids
+        ],
+        punteggio_capitano=round(capitano, 2),
+        punteggio_titolari=round(titolari, 2),
     )

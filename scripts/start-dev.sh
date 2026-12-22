@@ -64,14 +64,10 @@ print_message "${YELLOW}" "Syncing Python dependencies with uv..."
 uv sync
 print_message "${GREEN}" "✓ Backend dependencies synced"
 
-# Check if database needs to be populated
-if [ ! -f "db/fantasanremo.db" ]; then
-    print_message "${YELLOW}" "Database not found. Populating database..."
-    uv run python populate_db.py
-    print_message "${GREEN}" "✓ Database populated"
-else
-    print_message "${GREEN}" "✓ Database exists"
-fi
+# Il database e' una copia dei JSON in data/: si ricostruisce a ogni avvio
+print_message "${YELLOW}" "Populating database..."
+uv run python populate_db.py
+print_message "${GREEN}" "✓ Database populated"
 
 cd ..
 echo ""

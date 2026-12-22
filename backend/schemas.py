@@ -3,11 +3,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class ArtistaBase(BaseModel):
     nome: str
-    quotazione_2026: int = Field(ge=13, le=17)
-    genere_musicale: str | None = None
+    quotazione: int | None = Field(default=None, ge=1, le=100)
+    brano: str | None = None
+    profilo: str | None = None
     anno_nascita: int | None = None
     prima_partecipazione: int | None = None
-    debuttante_2026: bool = True
+    debuttante: bool = True
     image_url: str | None = None
 
 
@@ -48,13 +49,15 @@ class CaratteristicheArtista(CaratteristicheArtistaBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-class Predizione2026Base(BaseModel):
+class PredizioneBase(BaseModel):
     punteggio_predetto: float
-    confidence: float | None = None
+    interval_lower: float | None = None
+    interval_upper: float | None = None
+    prob_top10: float | None = None
     livello_performer: str = Field(pattern="^(HIGH|MEDIUM|LOW|DEBUTTANTE)$")
 
 
-class Predizione2026(Predizione2026Base):
+class Predizione(PredizioneBase):
     id: int
     artista_id: int
 
@@ -64,7 +67,7 @@ class Predizione2026(Predizione2026Base):
 class ArtistaWithPredizione(Artista):
     """Artista con predizione ML per la lista."""
 
-    predizione_2026: Predizione2026 | None = None
+    predizione: Predizione | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -72,19 +75,20 @@ class ArtistaWithPredizione(Artista):
 class ArtistaWithStorico(Artista):
     edizioni_fantasanremo: list[EdizioneFantaSanremo] = []
     caratteristiche: CaratteristicheArtista | None = None
-    predizione_2026: Predizione2026 | None = None
+    predizione: Predizione | None = None
 
 
 class TeamValidateRequest(BaseModel):
-    artisti_ids: list[int] = Field(min_length=7, max_length=7)
+    titolari_ids: list[int]
+    riserve_ids: list[int]
     capitano_id: int
 
 
 class TeamValidateResponse(BaseModel):
     valid: bool
     message: str
-    budget_totale: int
-    budget_rimanente: int
+    budget_totale: int | None = None  # None se mancano quotazioni
+    budget_rimanente: int | None = None  # None se mancano quotazioni o budget
     punteggio_simulato: float | None = None
 
 

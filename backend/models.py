@@ -8,11 +8,12 @@ class Artista(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     nome = Column(String, unique=True, index=True, nullable=False)
-    quotazione_2026 = Column(Integer, nullable=False)  # Baudi (13-17)
-    genere_musicale = Column(String)
+    quotazione = Column(Integer, nullable=True)  # Baudi; NULL finche' non e' pubblicata
+    brano = Column(String)
+    profilo = Column(String)  # Rapper, Solista, Gruppo / duo
     anno_nascita = Column(Integer)
     prima_partecipazione = Column(Integer)  # Anno prima partecipazione a Sanremo
-    debuttante_2026 = Column(Boolean, default=True)
+    debuttante = Column(Boolean, default=True)
     image_url = Column(String, nullable=True)  # URL foto artista per avatar
 
     # Relationships
@@ -20,7 +21,7 @@ class Artista(Base):
     caratteristiche = relationship(
         "CaratteristicheArtista", back_populates="artista", uselist=False
     )
-    predizione_2026 = relationship("Predizione2026", back_populates="artista", uselist=False)
+    predizione = relationship("Predizione", back_populates="artista", uselist=False)
 
 
 class EdizioneFantaSanremo(Base):
@@ -52,13 +53,15 @@ class CaratteristicheArtista(Base):
     artista = relationship("Artista", back_populates="caratteristiche")
 
 
-class Predizione2026(Base):
-    __tablename__ = "predizioni_2026"
+class Predizione(Base):
+    __tablename__ = "predizioni"
 
     id = Column(Integer, primary_key=True, index=True)
     artista_id = Column(Integer, ForeignKey("artisti.id"), unique=True, nullable=False)
     punteggio_predetto = Column(Float, nullable=False)
-    confidence = Column(Float)  # 0-1
+    interval_lower = Column(Float)  # estremi dell'intervallo all'80%
+    interval_upper = Column(Float)
+    prob_top10 = Column(Float)  # 0-1
     livello_performer = Column(String)  # "HIGH", "MEDIUM", "LOW", "DEBUTTANTE"
 
-    artista = relationship("Artista", back_populates="predizione_2026")
+    artista = relationship("Artista", back_populates="predizione")

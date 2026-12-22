@@ -12,8 +12,26 @@ import {
   Zap,
   Crown
 } from 'lucide-react'
+import { useEdizione } from '@/hooks/useEdizione'
+import { dateFestival } from '@/utils/dateFestival'
 
 export default function HomePage() {
+  const { edizione, errore } = useEdizione()
+  if (!edizione) {
+    return (
+      <p className="py-16 text-center text-gray-600 dark:text-gray-400">
+        {errore ? "Impossibile caricare i dati dell'edizione" : 'Caricamento...'}
+      </p>
+    )
+  }
+
+  const { anno, budget, numero_artisti: numeroArtisti, squadra, modello, albo } = edizione
+  const perSquadra = squadra.titolari + squadra.riserve
+  const composizione = `${squadra.titolari} titolari + ${squadra.riserve} riserve`
+  const [giorni, meseEAnno] = dateFestival(edizione.festival.inizio, edizione.festival.fine).split(/ (.*)/)
+  const record = Math.max(...albo.map(riga => riga.punteggio ?? 0))
+  const correlazione = modello.validazione.modello_media.toLocaleString('it-IT', { maximumFractionDigits: 2 })
+
   return (
     <div className="space-y-16 overflow-x-hidden">
       {/* Hero Section */}
@@ -29,18 +47,18 @@ export default function HomePage() {
           {/* Badge */}
           <div className="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/30 rounded-full px-4 py-2 mb-8 animate-fade-in">
             <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <span className="text-sm font-medium text-amber-600 dark:text-amber-400">Edizione 2026</span>
+            <span className="text-sm font-medium text-amber-600 dark:text-amber-400">Edizione {anno}</span>
           </div>
 
           {/* Main heading */}
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 dark:from-amber-400 dark:via-amber-500 dark:to-amber-400 mb-6 animate-slide-up">
             FantaSanremo
             <br />
-            Team Builder 2026!
+            Team Builder {anno}!
           </h2>
 
           <p className="text-xl md:text-2xl text-gray-800 dark:text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed animate-slide-up animation-delay-200">
-            Costruisci la tua squadra ideale con i 30 Big artisti in gara.
+            Costruisci la tua squadra ideale con i {numeroArtisti} artisti in gara.
             <br />
             <span className="text-amber-600 dark:text-amber-400">Analizza lo storico</span>, consulta le{' '}
             <span className="text-amber-600 dark:text-amber-400">predizioni ML</span> e vinci il tuo torneo!
@@ -70,32 +88,32 @@ export default function HomePage() {
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard
           title="Artisti in gara"
-          value="30"
-          subtitle="Big 2026"
+          value={String(numeroArtisti)}
+          subtitle={`Big ${anno}`}
           icon={<Mic className="w-6 h-6" />}
           color="from-blue-500 to-cyan-500"
           delay={0}
         />
         <StatCard
           title="Budget disponibile"
-          value="100"
-          subtitle="Baudi"
+          value={budget ? String(budget) : 'n.d.'}
+          subtitle={budget ? 'Baudi' : 'Non ancora pubblicato'}
           icon={<Coins className="w-6 h-6" />}
           color="from-amber-500 to-amber-500"
           delay={100}
         />
         <StatCard
           title="Artisti per squadra"
-          value="7"
-          subtitle="5 titolari + 2 riserve"
+          value={String(perSquadra)}
+          subtitle={composizione}
           icon={<Users className="w-6 h-6" />}
           color="from-purple-500 to-pink-500"
           delay={200}
         />
         <StatCard
           title="Date Festival"
-          value="24-28 Feb"
-          subtitle="2026"
+          value={giorni}
+          subtitle={meseEAnno}
           icon={<Calendar className="w-6 h-6" />}
           color="from-green-500 to-emerald-500"
           delay={300}
@@ -112,20 +130,20 @@ export default function HomePage() {
           <LinkCard
             to="/artisti"
             title="Lista Artisti"
-            description="Visualizza tutti i 30 Big con quotazioni e predizioni ML"
+            description={`Tutti i ${numeroArtisti} Big con storico e previsioni`}
             icon={<Mic className="w-8 h-8" />}
             delay={0}
           />
           <LinkCard
             to="/team-builder"
             title="Team Builder"
-            description="Crea la tua squadra e simula il punteggio con l'algoritmo"
+            description="Crea la tua squadra o fattela suggerire e stimane il punteggio"
             icon={<Target className="w-8 h-8" />}
             delay={100}
           />
           <InfoCard
-            title="Regolamento 2026"
-            description="Budget 100 Baudi, 7 artisti (5 titolari + 2 riserve). Il capitano vale doppio!"
+            title={`Regolamento ${anno}`}
+            description={`${perSquadra} artisti (${composizione}).${squadra.cambi_giornalieri ? ' Formazione modificabile ogni giorno.' : ''} ${squadra.nota ?? ''}`}
             icon={<Crown className="w-8 h-8" />}
             delay={200}
           />
@@ -147,7 +165,6 @@ export default function HomePage() {
           <table className="w-full min-w-[600px]">
             <thead>
               <tr className="border-b border-navy-700">
-                <th className="text-left py-4 px-4 text-gray-800 dark:text-gray-300 font-medium">Edizione</th>
                 <th className="text-left py-4 px-4 text-gray-800 dark:text-gray-300 font-medium">Anno</th>
                 <th className="text-left py-4 px-4 text-gray-800 dark:text-gray-300 font-medium">Squadre</th>
                 <th className="text-left py-4 px-4 text-gray-800 dark:text-gray-300 font-medium">Vincitore</th>
@@ -155,40 +172,9 @@ export default function HomePage() {
               </tr>
             </thead>
             <tbody>
-              <AlboRow
-                edizione="5ª"
-                anno="2025"
-                squadre="5.09M"
-                vincitore="Olly"
-                punteggio={475}
-                trend="up"
-              />
-              <AlboRow
-                edizione="4ª"
-                anno="2024"
-                squadre="4.20M"
-                vincitore="La Sad"
-                punteggio={486}
-                trend="down"
-              />
-              <AlboRow
-                edizione="3ª"
-                anno="2023"
-                squadre="4.21M"
-                vincitore="Marco Mengoni"
-                punteggio={670}
-                highlight
-                trend="record"
-              />
-              <AlboRow edizione="2ª" anno="2022" squadre="500K" vincitore="Emma" punteggio={525} trend="up" />
-              <AlboRow
-                edizione="1ª"
-                anno="2021"
-                squadre="47K"
-                vincitore="Måneskin"
-                punteggio={315}
-                trend="up"
-              />
+              {albo.map(riga => (
+                <AlboRow key={riga.anno} {...riga} record={riga.punteggio === record} />
+              ))}
             </tbody>
           </table>
         </div>
@@ -204,14 +190,16 @@ export default function HomePage() {
             <div className="flex-1 space-y-6">
               <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/30 rounded-full px-4 py-2">
                 <TrendingUp className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                <span className="text-sm font-medium text-blue-600 dark:text-blue-400">Machine Learning</span>
+                <span className="text-sm font-medium text-blue-600 dark:text-blue-400">Come funzionano le previsioni</span>
               </div>
               <h3 className="text-3xl md:text-4xl font-bold text-amber-600 dark:text-amber-400">
-                Predizioni basate su 50+ feature
+                Un aiuto, non un oracolo
               </h3>
               <p className="text-gray-800 dark:text-gray-200 text-lg leading-relaxed">
-                Il nostro algoritmo analizza storico, genere, caratteristiche, bonus/malus e molto altro
-                per aiutarti a scegliere la squadra vincente.
+                Il modello usa due informazioni note prima del Festival: i risultati passati al
+                FantaSanremo e se in gara c'è un gruppo o un duo. Alla prova su edizioni che non aveva
+                visto, la correlazione con la classifica reale è {correlazione} (0 = a caso, 1 =
+                perfetta): il segnale è debole e gli intervalli sono larghi.
               </p>
               <Link
                 to="/artisti"
@@ -227,16 +215,16 @@ export default function HomePage() {
                 <div className="relative bg-white/80 dark:bg-navy-800/80 backdrop-blur border border-gray-300 dark:border-navy-700 rounded-2xl p-8">
                   <div className="grid grid-cols-3 gap-4 text-center">
                     <div className="space-y-2">
-                      <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">50+</div>
-                      <div className="text-xs text-gray-600 dark:text-gray-400">Feature</div>
+                      <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">{modello.variabili.length}</div>
+                      <div className="text-xs text-gray-600 dark:text-gray-400">Variabili</div>
                     </div>
                     <div className="space-y-2">
-                      <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">108</div>
-                      <div className="text-xs text-gray-600 dark:text-gray-400">Samples</div>
+                      <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{modello.righe_training}</div>
+                      <div className="text-xs text-gray-600 dark:text-gray-400">Risultati storici</div>
                     </div>
                     <div className="space-y-2">
-                      <div className="text-2xl font-bold text-green-600 dark:text-green-400">5</div>
-                      <div className="text-xs text-gray-600 dark:text-gray-400">Modelli</div>
+                      <div className="text-2xl font-bold text-green-600 dark:text-green-400">{correlazione}</div>
+                      <div className="text-xs text-gray-600 dark:text-gray-400">Correlazione</div>
                     </div>
                   </div>
                 </div>
@@ -272,9 +260,7 @@ function StatCard({ title, value, subtitle, icon, color, delay }: StatCardProps)
         <div
           className={`p-3 bg-gradient-to-br ${color} rounded-xl bg-opacity-10 border border-white/10`}
         >
-          <div className={`text-transparent bg-clip-text bg-gradient-to-br ${color}`}>
-            {icon}
-          </div>
+          <div className="text-white">{icon}</div>
         </div>
         <div className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-amber-600 to-amber-700 dark:from-amber-400 dark:to-amber-500">
           {value}
@@ -363,56 +349,41 @@ function InfoCard({ title, description, icon, delay }: InfoCardProps) {
 }
 
 interface AlboRowProps {
-  edizione: string
-  anno: string
-  squadre: string
+  anno: number
+  squadre: number | null
   vincitore: string
-  punteggio: number
-  highlight?: boolean
-  trend: 'up' | 'down' | 'record'
+  punteggio: number | null
+  record: boolean
 }
 
-function AlboRow({ edizione, anno, squadre, vincitore, punteggio, highlight, trend }: AlboRowProps) {
+function AlboRow({ anno, squadre, vincitore, punteggio, record }: AlboRowProps) {
   return (
     <tr
       className={`border-b border-gray-200 dark:border-navy-700 transition-all duration-200 hover:bg-gray-50 dark:hover:bg-navy-700/50 ${
-        highlight ? 'bg-amber-50 dark:bg-amber-400/5 hover:bg-amber-100 dark:hover:bg-amber-400/10' : ''
+        record ? 'bg-amber-50 dark:bg-amber-400/5 hover:bg-amber-100 dark:hover:bg-amber-400/10' : ''
       }`}
     >
-      <td className="py-4 px-4">
-        <span
-          className={`inline-flex items-center justify-center w-10 h-10 rounded-lg font-bold ${
-            highlight
-              ? 'bg-amber-500/30 text-amber-800 dark:text-amber-400 border border-amber-500/40 dark:border-amber-400/30'
-              : 'bg-gray-200 dark:bg-navy-800 text-gray-800 dark:text-gray-300'
-          }`}
-        >
-          {edizione}
-        </span>
-      </td>
-      <td className="py-4 px-4 text-gray-700 dark:text-gray-300">{anno}</td>
+      <td className="py-4 px-4 font-bold text-gray-700 dark:text-gray-300">{anno}</td>
       <td className="py-4 px-4">
         <span className="inline-flex items-center space-x-1 text-gray-700 dark:text-gray-300">
           <Users className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-          <span>{squadre}</span>
+          <span>{squadre?.toLocaleString('it-IT') ?? 'n.d.'}</span>
         </span>
       </td>
       <td className="py-4 px-4">
         <div className="flex items-center space-x-2">
-          {highlight && <Crown className="w-4 h-4 text-amber-600 dark:text-amber-400" />}
-          <span className={`font-semibold ${highlight ? 'text-amber-600 dark:text-amber-400' : 'text-gray-700 dark:text-gray-300'}`}>
+          {record && <Crown className="w-4 h-4 text-amber-600 dark:text-amber-400" />}
+          <span className={`font-semibold ${record ? 'text-amber-600 dark:text-amber-400' : 'text-gray-700 dark:text-gray-300'}`}>
             {vincitore}
           </span>
         </div>
       </td>
       <td className="py-4 px-4 text-right">
         <div className="inline-flex items-center space-x-2">
-          <span className="font-mono font-bold text-lg text-amber-600 dark:text-amber-400">{punteggio}</span>
-          {trend === 'up' && <TrendingUp className="w-4 h-4 text-green-600 dark:text-green-400" />}
-          {trend === 'down' && <TrendingUp className="w-4 h-4 text-red-600 dark:text-red-400 rotate-180" />}
-          {trend === 'record' && (
+          {record && (
             <span className="text-xs bg-green-500/20 text-green-600 dark:text-green-400 px-2 py-1 rounded-full">Record</span>
           )}
+          <span className="font-mono font-bold text-lg text-amber-600 dark:text-amber-400">{punteggio ?? 'n.d.'}</span>
         </div>
       </td>
     </tr>

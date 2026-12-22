@@ -1,15 +1,18 @@
-# FantaSanremo Team Builder 2026
+# FantaSanremo Team Builder
+
+Current edition: **2027** (16-20 February). The edition is read from the data files, not from the code.
 
 [Live Demo on Vercel](https://fantasanremo-team-build-app.vercel.app/)
 
-Full-stack application for artist analysis, performance history, and FantaSanremo team building with ML predictions.
+Full-stack application for artist analysis, performance history, and FantaSanremo team building with score estimates.
 
 ## Features
 
 - Frontend: React + TypeScript + Vite + Tailwind
 - Backend: FastAPI (Python 3.11+)
-- Datasets and Data/ML pipelines
-- Team Builder with budget and captain validation
+- Verified FantaSanremo results 2021-2026 (`data/edizioni.json`)
+- Simple, back-tested prediction model with honest intervals (`backend/ml/modello.py`)
+- Team Builder with squad suggestion, budget and captain validation
 - Standalone deploy mode for Vercel (static frontend + data snapshot)
 
 ## Project Structure
@@ -38,7 +41,7 @@ fantasanremo_team_builder/
 # Backend
 cd backend
 uv sync
-uv run python populate_db.py
+uv run python populate_db.py   # rebuilds db/fantasanremo.db from data/, dropping its tables
 uv run uvicorn main:app --reload --port 8000
 
 # Frontend (new terminal)
@@ -115,12 +118,20 @@ cd frontend && npm run test:run
 # frontend linting
 cd frontend && npm run lint
 
-# data pipeline
-uv run python scripts/run_pipeline.py
+# refresh predictions, database and static snapshot after a data change
+uv run python -m backend.ml.modello
+cd backend && uv run python populate_db.py && cd ..
+python3 scripts/export_vercel_snapshot.py
 ```
+
+## New Prices, Rules or Edition
+
+Edit `data/roster_<year>.json` (prices, budget, rules), then run the refresh commands above.
+Step by step: `docs/EDIZIONE_2027.md`.
 
 ## Documentation
 
+- `docs/EDIZIONE_2027.md`
 - `docs/operations/DEPLOYMENT.md`
 - `docs/frontend/TESTING.md`
 - `docs/frontend/DESIGN_SYSTEM.md`

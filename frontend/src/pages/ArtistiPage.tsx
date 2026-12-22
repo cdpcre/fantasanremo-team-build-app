@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { getArtisti } from '@/api'
@@ -6,6 +6,7 @@ import type { ArtistaWithPredizione } from '@/types'
 import { Card, Button, Input, Badge, EmptyState, PerformanceLevelBadge, UncertaintyInterval } from '@/components/ui'
 import { Search, Filter, Music, TrendingUp, User, SlidersHorizontal } from 'lucide-react'
 import Avatar from '@/components/ui/Avatar'
+import { useEdizione } from '@/hooks/useEdizione'
 import { getInitials } from '@/utils/getInitials'
 
 interface FilterState {
@@ -24,21 +25,11 @@ const sortOptions = [
   { value: 'score', label: 'Punteggio' }
 ]
 
-const priceFilterOptions = [
-  { value: '', label: 'Tutti i prezzi' },
-  { value: '17', label: '17 Baudi' },
-  { value: '16', label: '16+ Baudi' },
-  { value: '15', label: '15+ Baudi' },
-  { value: '14', label: '14+ Baudi' },
-  { value: '13', label: '13+ Baudi' }
-]
-
 const levelOptions = [
   { value: '', label: 'Tutti i livelli' },
-  { value: 'HIGH', label: '🔥 HIGH Performer' },
-  { value: 'MEDIUM', label: '⚡ MEDIUM Performer' },
-  { value: 'LOW', label: '🌱 LOW Performer' },
-  { value: 'DEBUTTANTE', label: '🌟 DEBUTTANTE' }
+  { value: 'HIGH', label: '🔥 Alto' },
+  { value: 'MEDIUM', label: '⚡ Medio' },
+  { value: 'LOW', label: '💧 Basso' }
 ]
 
 export default function ArtistiPage() {
@@ -53,46 +44,47 @@ export default function ArtistiPage() {
     sortBy: 'name'
   })
   const [showFilters, setShowFilters] = useState(false)
-
-  const loadArtisti = useCallback(async () => {
-    setLoading(true)
-    try {
-      const data = await getArtisti({
-        min_quotazione: filter.minPrice,
-        max_quotazione: filter.maxPrice
-      })
-      setArtisti(data)
-    } catch (error) {
-      console.error('Error loading artisti:', error)
-    } finally {
-      setLoading(false)
-    }
-  }, [filter.minPrice, filter.maxPrice])
+  const [error, setError] = useState(false)
+  const { edizione } = useEdizione()
 
   useEffect(() => {
-    loadArtisti()
-  }, [loadArtisti])
+    getArtisti()
+      .then(setArtisti)
+      .catch(err => {
+        console.error('Error loading artisti:', err)
+        setError(true)
+      })
+      .finally(() => setLoading(false))
+  }, [])
+
+  const prices = useMemo(
+    () => Array.from(new Set(artisti.flatMap(a => a.quotazione ?? []))).sort((a, b) => a - b),
+    [artisti]
+  )
 
   // Extract unique genres
   const genres = useMemo(() => {
     const genreSet = new Set<string>()
     artisti.forEach(a => {
-      if (a.genere_musicale) genreSet.add(a.genere_musicale)
+      if (a.profilo) genreSet.add(a.profilo)
     })
     return Array.from(genreSet).sort()
   }, [artisti])
 
   const genreOptions = useMemo(() => [
-    { value: '', label: 'Tutti i generi' },
+    { value: '', label: 'Tutti i profili' },
     ...genres.map(g => ({ value: g, label: g }))
   ], [genres])
 
   const filteredAndSortedArtisti = useMemo(() => {
     let result = artisti.filter(a => {
       const matchesSearch = a.nome.toLowerCase().includes(filter.search.toLowerCase())
-      const matchesGenre = !filter.genre || a.genere_musicale === filter.genre
-      const matchesLevel = !filter.level || a.predizione_2026?.livello_performer === filter.level
-      return matchesSearch && matchesGenre && matchesLevel
+      const matchesGenre = !filter.genre || a.profilo === filter.genre
+      const matchesLevel = !filter.level || a.predizione?.livello_performer === filter.level
+      const matchesPrice =
+        (!filter.minPrice || (a.quotazione ?? 0) >= filter.minPrice) &&
+        (!filter.maxPrice || (a.quotazione ?? Infinity) <= filter.maxPrice)
+      return matchesSearch && matchesGenre && matchesLevel && matchesPrice
     })
 
     // Sort
@@ -101,26 +93,26 @@ export default function ArtistiPage() {
         case 'name':
           return a.nome.localeCompare(b.nome)
         case 'price':
-          return a.quotazione_2026 - b.quotazione_2026
+          return (a.quotazione ?? 0) - (b.quotazione ?? 0)
         case 'price-desc':
-          return b.quotazione_2026 - a.quotazione_2026
+          return (b.quotazione ?? 0) - (a.quotazione ?? 0)
         case 'score':
-          return (b.predizione_2026?.punteggio_predetto || 0) - (a.predizione_2026?.punteggio_predetto || 0)
+          return (b.predizione?.punteggio_predetto || 0) - (a.predizione?.punteggio_predetto || 0)
         default:
           return 0
       }
     })
 
     return result
-  }, [artisti, filter.search, filter.genre, filter.level, filter.sortBy])
+  }, [artisti, filter])
 
   // Calculate stats
   const stats = useMemo(() => ({
     total: filteredAndSortedArtisti.length,
-    debuttanti: filteredAndSortedArtisti.filter(a => a.debuttante_2026).length,
-    highPerformers: filteredAndSortedArtisti.filter(a => a.predizione_2026?.livello_performer === 'HIGH').length,
+    debuttanti: filteredAndSortedArtisti.filter(a => a.debuttante).length,
+    highPerformers: filteredAndSortedArtisti.filter(a => a.predizione?.livello_performer === 'HIGH').length,
     avgScore: filteredAndSortedArtisti.length > 0
-      ? filteredAndSortedArtisti.reduce((sum, a) => sum + (a.predizione_2026?.punteggio_predetto || 0), 0) / filteredAndSortedArtisti.length
+      ? filteredAndSortedArtisti.reduce((sum, a) => sum + (a.predizione?.punteggio_predetto || 0), 0) / filteredAndSortedArtisti.length
       : 0
   }), [filteredAndSortedArtisti])
 
@@ -152,9 +144,13 @@ export default function ArtistiPage() {
         <div>
           <h2 className="text-3xl font-bold text-amber-400 flex items-center gap-2">
             <Music className="w-8 h-8" />
-            Artisti 2026
+            Artisti {edizione?.anno}
           </h2>
-          <p className="text-gray-400 mt-1">Scopri tutti gli artisti in gara</p>
+          <p className="text-gray-400 mt-1">
+            {prices.length > 0 || loading
+              ? 'Scopri tutti gli artisti in gara'
+              : 'Quotazioni non ancora pubblicate: prezzi e filtri compariranno appena disponibili'}
+          </p>
         </div>
         <div className="flex items-center gap-3">
           <Button
@@ -191,13 +187,13 @@ export default function ArtistiPage() {
         />
         <StatCard
           icon={<TrendingUp className="w-5 h-5" />}
-          label="High Perf."
+          label="Livello alto"
           value={stats.highPerformers}
           color="green"
         />
         <StatCard
           icon={<TrendingUp className="w-5 h-5" />}
-          label="Media Score"
+          label="Media stimata"
           value={Math.round(stats.avgScore)}
           color="purple"
         />
@@ -220,7 +216,7 @@ export default function ArtistiPage() {
               onChange={(e) => setFilter({ ...filter, sortBy: e.target.value as FilterState['sortBy'] })}
               className="w-full px-4 py-2.5 bg-white dark:bg-navy-900 border border-gray-300 dark:border-navy-700 rounded-lg text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all duration-200 cursor-pointer appearance-none"
             >
-              {sortOptions.map(opt => (
+              {sortOptions.filter(opt => prices.length > 0 || !opt.value.startsWith('price')).map(opt => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
             </select>
@@ -250,32 +246,24 @@ export default function ArtistiPage() {
                 )}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {prices.length > 0 && ([['minPrice', 'Prezzo minimo'], ['maxPrice', 'Prezzo massimo']] as const).map(([campo, etichetta]) => (
+                  <div key={campo} className="space-y-1">
+                    <label htmlFor={campo} className="block text-sm font-medium text-gray-700 dark:text-gray-300">{etichetta}</label>
+                    <select
+                      id={campo}
+                      value={filter[campo] ?? ''}
+                      onChange={(e) => setFilter({ ...filter, [campo]: e.target.value ? parseInt(e.target.value) : undefined })}
+                      className="w-full px-4 py-2.5 bg-white dark:bg-navy-900 border border-gray-300 dark:border-navy-700 rounded-lg text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all duration-200 cursor-pointer appearance-none"
+                    >
+                      <option value="">Tutti i prezzi</option>
+                      {prices.map(price => (
+                        <option key={price} value={price}>{price} Baudi</option>
+                      ))}
+                    </select>
+                  </div>
+                ))}
                 <div className="space-y-1">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Prezzo minimo</label>
-                  <select
-                    value={filter.minPrice?.toString() ?? ''}
-                    onChange={(e) => setFilter({ ...filter, minPrice: e.target.value ? parseInt(e.target.value) : undefined })}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-navy-900 border border-gray-300 dark:border-navy-700 rounded-lg text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all duration-200 cursor-pointer appearance-none"
-                  >
-                    {priceFilterOptions.map(opt => (
-                      <option key={opt.value} value={opt.value}>{opt.label}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="space-y-1">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Prezzo massimo</label>
-                  <select
-                    value={filter.maxPrice?.toString() ?? ''}
-                    onChange={(e) => setFilter({ ...filter, maxPrice: e.target.value ? parseInt(e.target.value) : undefined })}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-navy-900 border border-gray-300 dark:border-navy-700 rounded-lg text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all duration-200 cursor-pointer appearance-none"
-                  >
-                    {priceFilterOptions.map(opt => (
-                      <option key={opt.value} value={opt.value}>{opt.label}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="space-y-1">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Genere musicale</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Profilo</label>
                   <select
                     value={filter.genre ?? ''}
                     onChange={(e) => setFilter({ ...filter, genre: e.target.value || undefined })}
@@ -287,7 +275,7 @@ export default function ArtistiPage() {
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Livello performer</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Livello previsto</label>
                   <select
                     value={filter.level ?? ''}
                     onChange={(e) => setFilter({ ...filter, level: e.target.value || undefined })}
@@ -297,49 +285,6 @@ export default function ArtistiPage() {
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
                     ))}
                   </select>
-                </div>
-              </div>
-
-              {/* Price Range Slider */}
-              <div className="pt-4 border-t border-gray-200 dark:border-navy-700">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">Range prezzo</label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-400">Prezzo minimo</span>
-                      <span className="font-bold text-amber-400">{filter.minPrice || 13} baudi</span>
-                    </div>
-                    <input
-                      type="range"
-                      min="13"
-                      max="17"
-                      value={filter.minPrice || 13}
-                      onChange={(e) => setFilter({ ...filter, minPrice: parseInt(e.target.value) })}
-                      className="w-full h-2 bg-gray-200 dark:bg-navy-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
-                    />
-                    <div className="flex justify-between text-xs text-gray-500 mt-1">
-                      <span>13</span>
-                      <span>17</span>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-400">Prezzo massimo</span>
-                      <span className="font-bold text-amber-400">{filter.maxPrice || 17} baudi</span>
-                    </div>
-                    <input
-                      type="range"
-                      min="13"
-                      max="17"
-                      value={filter.maxPrice || 17}
-                      onChange={(e) => setFilter({ ...filter, maxPrice: parseInt(e.target.value) })}
-                      className="w-full h-2 bg-gray-200 dark:bg-navy-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
-                    />
-                    <div className="flex justify-between text-xs text-gray-500 mt-1">
-                      <span>13</span>
-                      <span>17</span>
-                    </div>
-                  </div>
                 </div>
               </div>
             </Card>
@@ -356,7 +301,7 @@ export default function ArtistiPage() {
         >
           {filter.search && (
             <Badge variant="default" size="sm" className="flex items-center gap-1">
-              Search: "{filter.search}"
+              Cerca: "{filter.search}"
               <button onClick={() => setFilter({ ...filter, search: '' })} className="ml-1 hover:text-white">×</button>
             </Badge>
           )}
@@ -380,7 +325,7 @@ export default function ArtistiPage() {
           )}
           {filter.level && (
             <Badge variant="default" size="sm" className="flex items-center gap-1">
-              {filter.level}
+              {levelOptions.find(opt => opt.value === filter.level)?.label}
               <button onClick={() => setFilter({ ...filter, level: undefined })} className="ml-1 hover:text-white">×</button>
             </Badge>
           )}
@@ -423,12 +368,9 @@ export default function ArtistiPage() {
       ) : (
         <EmptyState
           icon={<Music className="text-6xl text-gray-600" />}
-          title="Nessun artista trovato"
-          description="Prova a cambiare i filtri di ricerca"
-          action={{
-            label: 'Cancella filtri',
-            onClick: clearFilters
-          }}
+          title={error ? 'Impossibile caricare gli artisti' : 'Nessun artista trovato'}
+          description={error ? 'Riprova tra poco' : 'Prova a cambiare i filtri di ricerca'}
+          action={error ? undefined : { label: 'Cancella filtri', onClick: clearFilters }}
         />
       )}
     </motion.div>
@@ -476,44 +418,47 @@ function ArtistaCard({ artista }: { artista: ArtistaWithPredizione }) {
             <h3 className="text-lg font-bold text-amber-600 dark:text-amber-400 truncate">
               {artista.nome}
             </h3>
-            {artista.genere_musicale && (
+            {artista.brano && (
+              <p className="text-sm italic text-gray-600 dark:text-gray-300 truncate">«{artista.brano}»</p>
+            )}
+            {artista.profilo && (
               <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1 mt-1">
                 <Music className="w-3 h-3" />
-                {artista.genere_musicale}
+                {artista.profilo}
               </p>
             )}
           </div>
           <div className="text-right flex-shrink-0 pr-2">
-            <div className="text-3xl font-bold text-amber-600 dark:text-amber-400">{artista.quotazione_2026}</div>
+            <div className="text-3xl font-bold text-amber-600 dark:text-amber-400">{artista.quotazione ?? '–'}</div>
             <div className="text-xs text-gray-500 dark:text-gray-400">baudi</div>
           </div>
         </div>
       </div>
 
       <div className="px-4 flex flex-wrap items-center gap-2 mb-4">
-        {artista.predizione_2026 && (
-          <PerformanceLevelBadge level={artista.predizione_2026.livello_performer} size="sm" />
+        {artista.predizione && (
+          <PerformanceLevelBadge level={artista.predizione.livello_performer} size="sm" />
         )}
-        {artista.debuttante_2026 && (
+        {artista.debuttante && (
           <Badge variant="info" size="sm">DEBUT</Badge>
         )}
       </div>
 
-      {artista.predizione_2026 && (
+      {artista.predizione && (
         <div className="px-4 pt-4 border-t border-gray-200 dark:border-navy-700">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-gray-500 dark:text-gray-400">Punteggio stimato</span>
             <span className="font-mono font-bold text-amber-600 dark:text-amber-400 text-lg">
-              {Math.round(artista.predizione_2026.punteggio_predetto)}
+              {Math.round(artista.predizione.punteggio_predetto)}
             </span>
           </div>
-          {artista.predizione_2026.interval_lower && artista.predizione_2026.interval_upper && (
+          {artista.predizione.interval_lower != null && artista.predizione.interval_upper != null && (
             <div className="flex items-center justify-between">
-              <span className="text-xs text-gray-400 dark:text-gray-500">Intervallo</span>
+              <span className="text-xs text-gray-400 dark:text-gray-500">Intervallo 80%</span>
               <UncertaintyInterval
-                lower={artista.predizione_2026.interval_lower}
-                upper={artista.predizione_2026.interval_upper}
-                predicted={artista.predizione_2026.punteggio_predetto}
+                lower={artista.predizione.interval_lower}
+                upper={artista.predizione.interval_upper}
+                predicted={artista.predizione.punteggio_predetto}
                 size="sm"
               />
             </div>
@@ -532,7 +477,7 @@ function ArtistaCard({ artista }: { artista: ArtistaWithPredizione }) {
           className="flex-1"
           onClick={(e) => {
             e.preventDefault()
-            navigate('/team-builder')
+            navigate('/team-builder', { state: { aggiungi: artista.id } })
           }}
         >
           Aggiungi

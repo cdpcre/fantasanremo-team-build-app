@@ -1,0 +1,266 @@
+{
+ "edizione": 2027,
+ "righe_training": 168,
+ "edizioni_training": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "variabili": [
+  "storico",
+  "gruppo"
+ ],
+ "coefficienti": {
+  "storico": 0.173,
+  "gruppo": 0.284
+ },
+ "validazione": {
+  "metodo": "un'edizione esclusa alla volta",
+  "metrica": "correlazione di rango (Spearman)",
+  "modello": {
+   "2022": 0.162,
+   "2023": 0.01,
+   "2024": 0.367,
+   "2025": 0.226,
+   "2026": 0.281
+  },
+  "modello_media": 0.209,
+  "quotazione": {
+   "2024": 0.15,
+   "2025": -0.062,
+   "2026": 0.23
+  },
+  "quotazione_media": 0.106,
+  "modello_media_stessi_anni": 0.291
+ },
+ "previsioni": [
+  {
+   "id": 1,
+   "nome": "22simba",
+   "punteggio_predetto": 287.5,
+   "interval_lower": 146.7,
+   "interval_upper": 435.1,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 2,
+   "nome": "Achille Lauro",
+   "punteggio_predetto": 291.7,
+   "interval_lower": 150.9,
+   "interval_upper": 439.3,
+   "prob_top10": 0.4,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 3,
+   "nome": "Alfa",
+   "punteggio_predetto": 291.2,
+   "interval_lower": 150.4,
+   "interval_upper": 438.8,
+   "prob_top10": 0.4,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 4,
+   "nome": "Annalisa",
+   "punteggio_predetto": 290.4,
+   "interval_lower": 149.6,
+   "interval_upper": 438.0,
+   "prob_top10": 0.4,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 5,
+   "nome": "California",
+   "punteggio_predetto": 288.2,
+   "interval_lower": 147.4,
+   "interval_upper": 435.8,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 6,
+   "nome": "Centomilacarie",
+   "punteggio_predetto": 287.5,
+   "interval_lower": 146.7,
+   "interval_upper": 435.1,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 7,
+   "nome": "Diodato",
+   "punteggio_predetto": 286.9,
+   "interval_lower": 146.1,
+   "interval_upper": 434.5,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 8,
+   "nome": "Emma",
+   "punteggio_predetto": 303.7,
+   "interval_lower": 162.9,
+   "interval_upper": 451.3,
+   "prob_top10": 0.44,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 9,
+   "nome": "Emma Nolde",
+   "punteggio_predetto": 287.5,
+   "interval_lower": 146.7,
+   "interval_upper": 435.1,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 10,
+   "nome": "Fresh Mula",
+   "punteggio_predetto": 287.5,
+   "interval_lower": 146.7,
+   "interval_upper": 435.1,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 11,
+   "nome": "Gaia",
+   "punteggio_predetto": 286.9,
+   "interval_lower": 146.0,
+   "interval_upper": 434.4,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 12,
+   "nome": "Ghali",
+   "punteggio_predetto": 285.3,
+   "interval_lower": 144.4,
+   "interval_upper": 432.9,
+   "prob_top10": 0.37,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 13,
+   "nome": "Jalisse",
+   "punteggio_predetto": 318.9,
+   "interval_lower": 178.1,
+   "interval_upper": 466.5,
+   "prob_top10": 0.49,
+   "livello_performer": "HIGH"
+  },
+  {
+   "id": 14,
+   "nome": "Loredana Bertè",
+   "punteggio_predetto": 288.5,
+   "interval_lower": 147.7,
+   "interval_upper": 436.1,
+   "prob_top10": 0.39,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 15,
+   "nome": "Lumiero",
+   "punteggio_predetto": 287.5,
+   "interval_lower": 146.7,
+   "interval_upper": 435.1,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 16,
+   "nome": "Paola & Chiara",
+   "punteggio_predetto": 319.9,
+   "interval_lower": 179.1,
+   "interval_upper": 467.5,
+   "prob_top10": 0.49,
+   "livello_performer": "HIGH"
+  },
+  {
+   "id": 17,
+   "nome": "Primogenito",
+   "punteggio_predetto": 287.5,
+   "interval_lower": 146.7,
+   "interval_upper": 435.1,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 18,
+   "nome": "Rose Villain",
+   "punteggio_predetto": 276.0,
+   "interval_lower": 135.2,
+   "interval_upper": 423.6,
+   "prob_top10": 0.35,
+   "livello_performer": "LOW"
+  },
+  {
+   "id": 19,
+   "nome": "Salmo",
+   "punteggio_predetto": 287.5,
+   "interval_lower": 146.7,
+   "interval_upper": 435.1,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 20,
+   "nome": "Santamarea",
+   "punteggio_predetto": 318.9,
+   "interval_lower": 178.1,
+   "interval_upper": 466.5,
+   "prob_top10": 0.49,
+   "livello_performer": "HIGH"
+  },
+  {
+   "id": 21,
+   "nome": "Sarah Toscano",
+   "punteggio_predetto": 298.0,
+   "interval_lower": 157.1,
+   "interval_upper": 445.6,
+   "prob_top10": 0.42,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 22,
+   "nome": "Settembre",
+   "punteggio_predetto": 287.5,
+   "interval_lower": 146.7,
+   "interval_upper": 435.1,
+   "prob_top10": 0.38,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 23,
+   "nome": "Tamango",
+   "punteggio_predetto": 318.9,
+   "interval_lower": 178.1,
+   "interval_upper": 466.5,
+   "prob_top10": 0.49,
+   "livello_performer": "HIGH"
+  },
+  {
+   "id": 24,
+   "nome": "Tananai",
+   "punteggio_predetto": 296.3,
+   "interval_lower": 155.5,
+   "interval_upper": 443.9,
+   "prob_top10": 0.42,
+   "livello_performer": "MEDIUM"
+  },
+  {
+   "id": 25,
+   "nome": "The Kolors",
+   "punteggio_predetto": 322.6,
+   "interval_lower": 181.8,
+   "interval_upper": 470.2,
+   "prob_top10": 0.5,
+   "livello_performer": "HIGH"
+  }
+ ]
+}

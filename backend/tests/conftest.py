@@ -23,7 +23,7 @@ import pytest
 from database import Base, get_db
 from fastapi.testclient import TestClient
 from main import app
-from models import Artista, CaratteristicheArtista, EdizioneFantaSanremo, Predizione2026
+from models import Artista, CaratteristicheArtista, EdizioneFantaSanremo, Predizione
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -84,7 +84,7 @@ def client_with_sample_data(
     db_session: Session,
     sample_artisti: list[Artista],
     sample_storico: list[EdizioneFantaSanremo],
-    sample_predizioni: list[Predizione2026],
+    sample_predizioni: list[Predizione],
 ) -> TestClient:
     """
     Test client with all sample data loaded.
@@ -118,83 +118,83 @@ def sample_artisti(db_session: Session) -> list[Artista]:
     artisti_data = [
         {
             "nome": "Maneskin",
-            "quotazione_2026": 17,
-            "genere_musicale": "Rock",
+            "quotazione": 17,
+            "profilo": "Rock",
             "anno_nascita": 2016,
             "prima_partecipazione": 2021,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Annalisa",
-            "quotazione_2026": 16,
-            "genere_musicale": "Pop",
+            "quotazione": 16,
+            "profilo": "Pop",
             "anno_nascita": 1985,
             "prima_partecipazione": 2018,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Marco Mengoni",
-            "quotazione_2026": 16,
-            "genere_musicale": "Pop",
+            "quotazione": 16,
+            "profilo": "Pop",
             "anno_nascita": 1988,
             "prima_partecipazione": 2013,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Loredana Bertè",
-            "quotazione_2026": 15,
-            "genere_musicale": "Pop",
+            "quotazione": 15,
+            "profilo": "Pop",
             "anno_nascita": 1950,
             "prima_partecipazione": 1980,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Francesco Renga",
-            "quotazione_2026": 15,
-            "genere_musicale": "Pop",
+            "quotazione": 15,
+            "profilo": "Pop",
             "anno_nascita": 1968,
             "prima_partecipazione": 2001,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Giorgia",
-            "quotazione_2026": 15,
-            "genere_musicale": "Pop",
+            "quotazione": 15,
+            "profilo": "Pop",
             "anno_nascita": 1971,
             "prima_partecipazione": 1995,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Ultimo",
-            "quotazione_2026": 14,
-            "genere_musicale": "Pop",
+            "quotazione": 14,
+            "profilo": "Pop",
             "anno_nascita": 1996,
             "prima_partecipazione": 2018,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Irama",
-            "quotazione_2026": 14,
-            "genere_musicale": "Pop",
+            "quotazione": 14,
+            "profilo": "Pop",
             "anno_nascita": 1995,
             "prima_partecipazione": 2020,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Rosa Chemical",
-            "quotazione_2026": 13,
-            "genere_musicale": "Pop",
+            "quotazione": 13,
+            "profilo": "Pop",
             "anno_nascita": 1994,
             "prima_partecipazione": 2023,
-            "debuttante_2026": False,
+            "debuttante": False,
         },
         {
             "nome": "Nuovo Artista",
-            "quotazione_2026": 13,
-            "genere_musicale": "Indie",
+            "quotazione": 13,
+            "profilo": "Indie",
             "anno_nascita": 2000,
             "prima_partecipazione": None,
-            "debuttante_2026": True,
+            "debuttante": True,
         },
     ]
 
@@ -328,7 +328,7 @@ def sample_caratteristiche(
 
 
 @pytest.fixture
-def sample_predizioni(db_session: Session, sample_artisti: list[Artista]) -> list[Predizione2026]:
+def sample_predizioni(db_session: Session, sample_artisti: list[Artista]) -> list[Predizione]:
     """
     Create sample predictions for 2026.
 
@@ -348,11 +348,11 @@ def sample_predizioni(db_session: Session, sample_artisti: list[Artista]) -> lis
     ]
 
     predizioni = []
-    for idx, (artista_idx, score, confidence, level) in enumerate(predictions):
-        predizione = Predizione2026(
+    for idx, (artista_idx, score, prob_top10, level) in enumerate(predictions):
+        predizione = Predizione(
             artista_id=sample_artisti[artista_idx].id,
             punteggio_predetto=score,
-            confidence=confidence,
+            prob_top10=prob_top10,
             livello_performer=level,
         )
         db_session.add(predizione)

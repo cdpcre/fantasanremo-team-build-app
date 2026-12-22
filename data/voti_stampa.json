@@ -1,5 +1,6 @@
 {
   "giudice": "stampa",
+  "avvertenza": "Voti 2020-2025 inaffidabili: il 2025 elenca anche artisti non in gara quell'anno. Il modello attuale (backend/ml/modello.py) non usa questo file.",
   "edizioni": {
     "2026": {
       "piattaforma": "Instagram",

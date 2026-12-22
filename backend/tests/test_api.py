@@ -14,8 +14,11 @@ Test categories:
 - Error handling
 """
 
+import edizione
+import pytest
 from fastapi.testclient import TestClient
-from models import Artista, EdizioneFantaSanremo, Predizione2026
+from models import Artista, EdizioneFantaSanremo, Predizione
+from routers import team
 from sqlalchemy.orm import Session
 
 
@@ -35,8 +38,8 @@ class TestArtistEndpoint:
         first_artist = data[0]
         assert "id" in first_artist
         assert "nome" in first_artist
-        assert "quotazione_2026" in first_artist
-        assert first_artist["quotazione_2026"] in [13, 14, 15, 16, 17]
+        assert "quotazione" in first_artist
+        assert first_artist["quotazione"] in [13, 14, 15, 16, 17]
 
     def test_get_artisti_with_min_quotazione_filter(
         self, client: TestClient, sample_artisti: list[Artista]
@@ -49,7 +52,7 @@ class TestArtistEndpoint:
         assert len(data) == 6  # Only artists with quota >= 15 (17,16,16,15,15,15)
 
         for artista in data:
-            assert artista["quotazione_2026"] >= 15
+            assert artista["quotazione"] >= 15
 
     def test_get_artisti_with_max_quotazione_filter(
         self, client: TestClient, sample_artisti: list[Artista]
@@ -62,7 +65,7 @@ class TestArtistEndpoint:
         assert len(data) == 4  # Only artists with quota <= 14
 
         for artista in data:
-            assert artista["quotazione_2026"] <= 14
+            assert artista["quotazione"] <= 14
 
     def test_get_artisti_with_both_filters(self, client: TestClient, sample_artisti: list[Artista]):
         """Test GET /api/artisti with both min and max quotazione filters."""
@@ -73,7 +76,7 @@ class TestArtistEndpoint:
         assert len(data) == 5  # Artists with quota 15 or 16 (16,16,15,15,15)
 
         for artista in data:
-            assert 15 <= artista["quotazione_2026"] <= 16
+            assert 15 <= artista["quotazione"] <= 16
 
     def test_get_artisti_with_no_results(self, client: TestClient, sample_artisti: list[Artista]):
         """Test GET /api/artisti with filter that returns no results."""
@@ -112,12 +115,12 @@ class TestArtistEndpoint:
         # Check basic fields
         assert data["id"] == artista.id
         assert data["nome"] == "Maneskin"
-        assert data["quotazione_2026"] == 17
+        assert data["quotazione"] == 17
 
         # Check related data exists (even if empty)
         assert "edizioni_fantasanremo" in data
         assert "caratteristiche" in data
-        assert "predizione_2026" in data
+        assert "predizione" in data
 
     def test_get_artista_with_storico(
         self,
@@ -252,7 +255,7 @@ class TestPredizioniEndpoint:
         assert "id" in first_pred
         assert "artista_id" in first_pred
         assert "punteggio_predetto" in first_pred
-        assert "confidence" in first_pred
+        assert "prob_top10" in first_pred
         assert "livello_performer" in first_pred
 
         # Check valid performer levels
@@ -276,7 +279,7 @@ class TestPredizioniEndpoint:
         assert data["artista_id"] == artista.id
         assert data["punteggio_predetto"] == 600
         assert data["livello_performer"] == "HIGH"
-        assert 0 <= data["confidence"] <= 1
+        assert 0 <= data["prob_top10"] <= 1
 
     def test_get_predizione_artista_not_found(self, client_with_sample_data: TestClient):
         """Test GET /api/predizioni/{id} returns 404 for non-existent artist."""
@@ -293,7 +296,7 @@ class TestPredizioniEndpoint:
         # Create artist without prediction
         from models import Artista as ArtistaModel
 
-        new_artista = ArtistaModel(nome="No Prediction", quotazione_2026=14, debuttante_2026=True)
+        new_artista = ArtistaModel(nome="No Prediction", quotazione=14, debuttante=True)
         db_session.add(new_artista)
         db_session.commit()
         db_session.refresh(new_artista)
@@ -305,211 +308,78 @@ class TestPredizioniEndpoint:
         assert "predizione" in data["detail"].lower() or "non trovata" in data["detail"].lower()
 
 
+@pytest.fixture
+def budget_100(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Edizione con budget noto: quella corrente puo' non averlo ancora pubblicato."""
+    monkeypatch.setattr(team, "roster", lambda: {**edizione.roster(), "budget": 100})
+
+
+def squadra(artisti: list[Artista], indici: list[int], capitano: int) -> dict:
+    ids = [artisti[i].id for i in indici]
+    return {
+        "titolari_ids": ids[:5],
+        "riserve_ids": ids[5:],
+        "capitano_id": artisti[capitano].id,
+    }
+
+
+@pytest.mark.usefixtures("budget_100", "sample_predizioni")
 class TestTeamValidateEndpoint:
     """Test cases for POST /api/team/validate endpoint."""
 
-    def test_validate_team_success(
+    def valida(self, client: TestClient, dati: dict) -> dict:
+        response = client.post("/api/team/validate", json=dati)
+        assert response.status_code == 200
+        return response.json()
+
+    def test_valid_team_counts_only_starters_and_captain_twice(
         self,
         client: TestClient,
         sample_artisti: list[Artista],
-        sample_predizioni: list[Predizione2026],
+        sample_predizioni: list[Predizione],
     ):
-        """Test POST /api/team/validate with valid team."""
-        # Create valid team (budget under 100)
-        team_data = {
-            "artisti_ids": [
-                sample_artisti[3].id,  # 15 baudi
-                sample_artisti[4].id,  # 15 baudi
-                sample_artisti[5].id,  # 15 baudi
-                sample_artisti[6].id,  # 14 baudi
-                sample_artisti[7].id,  # 14 baudi
-                sample_artisti[8].id,  # 13 baudi
-                sample_artisti[9].id,  # 13 baudi
-            ],
-            "capitano_id": sample_artisti[3].id,
-        }
-
-        response = client.post("/api/team/validate", json=team_data)
-
-        assert response.status_code == 200
-        data = response.json()
+        data = self.valida(client, squadra(sample_artisti, [3, 4, 5, 6, 7, 8, 9], 3))
+        punti = {p.artista_id: p.punteggio_predetto for p in sample_predizioni}
+        attesi = [punti[sample_artisti[i].id] for i in [3, 4, 5, 6, 7]]
 
         assert data["valid"] is True
-        assert data["budget_totale"] == 99
-        assert data["budget_rimanente"] == 1
-        assert "message" in data
-        assert "punteggio_simulato" in data
-        assert data["punteggio_simulato"] > 0
+        assert (data["budget_totale"], data["budget_rimanente"]) == (99, 1)
+        assert data["punteggio_simulato"] == pytest.approx(sum(attesi) + attesi[0])
 
-    def test_validate_team_duplicate_artists(
-        self, client: TestClient, sample_artisti: list[Artista]
-    ):
-        """Test POST /api/team/validate rejects team with duplicate artists."""
-        team_data = {
-            "artisti_ids": [
-                sample_artisti[0].id,
-                sample_artisti[0].id,  # Duplicate
-                sample_artisti[1].id,
-                sample_artisti[2].id,
-                sample_artisti[3].id,
-                sample_artisti[4].id,
-                sample_artisti[5].id,
-            ],
-            "capitano_id": sample_artisti[0].id,
-        }
-
-        response = client.post("/api/team/validate", json=team_data)
-
-        assert response.status_code == 200
-        data = response.json()
-
+    def test_rejects_duplicates(self, client: TestClient, sample_artisti: list[Artista]):
+        data = self.valida(client, squadra(sample_artisti, [0, 0, 1, 2, 3, 4, 5], 0))
         assert data["valid"] is False
-        assert "unici" in data["message"].lower()
-        assert data["budget_totale"] == 0
-        assert data["budget_rimanente"] == 100
+        assert "unici" in data["message"]
 
-    def test_validate_team_capitano_not_in_team(
-        self, client: TestClient, sample_artisti: list[Artista]
+    @pytest.mark.parametrize("capitano", [0, 9])  # fuori squadra, riserva
+    def test_captain_must_be_a_starter(
+        self, client: TestClient, sample_artisti: list[Artista], capitano: int
     ):
-        """Test POST /api/team/validate rejects team where captain is not a member."""
-        team_data = {
-            "artisti_ids": [
-                sample_artisti[0].id,
-                sample_artisti[1].id,
-                sample_artisti[2].id,
-                sample_artisti[3].id,
-                sample_artisti[4].id,
-                sample_artisti[5].id,
-                sample_artisti[6].id,
-            ],
-            "capitano_id": sample_artisti[7].id,  # Not in team
-        }
-
-        response = client.post("/api/team/validate", json=team_data)
-
-        assert response.status_code == 200
-        data = response.json()
-
+        data = self.valida(client, squadra(sample_artisti, [3, 4, 5, 6, 7, 8, 9], capitano))
         assert data["valid"] is False
         assert "capitano" in data["message"].lower()
 
-    def test_validate_team_budget_exceeded(self, client: TestClient, sample_artisti: list[Artista]):
-        """Test POST /api/team/validate rejects team exceeding 100 baudi budget."""
-        team_data = {
-            "artisti_ids": [
-                sample_artisti[0].id,  # 17 baudi
-                sample_artisti[0].id,  # Will be invalid due to duplicate, but test budget check
-                sample_artisti[1].id,  # 16 baudi
-                sample_artisti[2].id,  # 16 baudi
-                sample_artisti[3].id,  # 15 baudi
-                sample_artisti[4].id,  # 15 baudi
-                sample_artisti[5].id,  # 15 baudi
-            ],
-            "capitano_id": sample_artisti[0].id,
-        }
-
-        response = client.post("/api/team/validate", json=team_data)
-
-        assert response.status_code == 200
-        data = response.json()
-
-        # Should fail either on duplicate or budget
-        # Let's test with unique artists but high budget
-        team_data_unique = {
-            "artisti_ids": [
-                sample_artisti[0].id,  # 17 baudi
-                sample_artisti[1].id,  # 16 baudi
-                sample_artisti[2].id,  # 16 baudi
-                sample_artisti[3].id,  # 15 baudi
-                sample_artisti[4].id,  # 15 baudi
-                sample_artisti[5].id,  # 15 baudi
-                sample_artisti[6].id,  # 14 baudi
-            ],
-            "capitano_id": sample_artisti[0].id,
-        }
-
-        response = client.post("/api/team/validate", json=team_data_unique)
-
-        assert response.status_code == 200
-        data = response.json()
-
+    def test_rejects_over_budget(self, client: TestClient, sample_artisti: list[Artista]):
+        data = self.valida(client, squadra(sample_artisti, [0, 1, 2, 3, 4, 6, 7], 0))
         assert data["valid"] is False
-        assert "budget" in data["message"].lower() or "superato" in data["message"].lower()
-        assert data["budget_totale"] > 100
-        assert data["budget_rimanente"] < 0
+        assert (data["budget_totale"], data["budget_rimanente"]) == (107, -7)
 
-    def test_validate_team_not_enough_artists(
-        self, client: TestClient, sample_artisti: list[Artista]
+    @pytest.mark.parametrize("indici", [[3, 4, 5, 6, 7], [2, 3, 4, 5, 6, 7, 8, 9]])
+    def test_rejects_wrong_size(
+        self, client: TestClient, sample_artisti: list[Artista], indici: list[int]
     ):
-        """Test POST /api/team/validate with less than 7 artists fails validation."""
-        # This should fail at Pydantic validation level (422)
-        team_data = {
-            "artisti_ids": [1, 2, 3, 4, 5],  # Only 5 artists
-            "capitano_id": 1,
-        }
+        data = self.valida(client, squadra(sample_artisti, indici, 3))
+        assert data["valid"] is False
+        assert "5 titolari e 2 riserve" in data["message"]
 
-        response = client.post("/api/team/validate", json=team_data)
-
-        # FastAPI validates before reaching endpoint
-        assert response.status_code == 422
-
-    def test_validate_team_too_many_artists(
-        self, client: TestClient, sample_artisti: list[Artista]
+    def test_unknown_price_skips_budget_check(
+        self, client: TestClient, db_session: Session, sample_artisti: list[Artista]
     ):
-        """Test POST /api/team/validate with more than 7 artists fails validation."""
-        team_data = {
-            "artisti_ids": [1, 2, 3, 4, 5, 6, 7, 8],  # 8 artists
-            "capitano_id": 1,
-        }
-
-        response = client.post("/api/team/validate", json=team_data)
-
-        assert response.status_code == 422
-
-    def test_validate_team_exact_budget_100(
-        self,
-        client: TestClient,
-        sample_artisti: list[Artista],
-        sample_predizioni: list[Predizione2026],
-    ):
-        """Test POST /api/team/validate accepts team with exactly 100 baudi budget."""
-        # Find combination that equals exactly 100
-        # From sample data we have: 17, 16, 16, 15, 15, 15, 14, 14, 13, 13
-        # 15 + 15 + 14 + 14 + 14 + 14 + 14 = 100
-        {
-            "artisti_ids": [
-                sample_artisti[3].id,  # 15 baudi
-                sample_artisti[4].id,  # 15 baudi
-                sample_artisti[6].id,  # 14 baudi
-                sample_artisti[7].id,  # 14 baudi
-                sample_artisti[8].id,  # 13 baudi
-                sample_artisti[9].id,  # 13 baudi
-                # Test with various combinations - just verify budget validation works
-            ],
-            "capitano_id": sample_artisti[0].id,
-        }
-
-        # First test: budget exceeds 100
-        team_data_exceed = {
-            "artisti_ids": [
-                sample_artisti[0].id,  # 17 baudi
-                sample_artisti[1].id,  # 16 baudi
-                sample_artisti[2].id,  # 16 baudi
-                sample_artisti[3].id,  # 15 baudi
-                sample_artisti[4].id,  # 15 baudi
-                sample_artisti[6].id,  # 14 baudi
-                sample_artisti[7].id,  # 14 baudi
-            ],
-            "capitano_id": sample_artisti[0].id,
-        }
-
-        response = client.post("/api/team/validate", json=team_data_exceed)
-
-        assert response.status_code == 200
-        data = response.json()
-
-        assert data["valid"] is False  # Budget 17+16+16+15+15+14+14 = 107 exceeds 100
-        assert data["budget_totale"] == 107
+        sample_artisti[0].quotazione = None
+        db_session.commit()
+        data = self.valida(client, squadra(sample_artisti, [0, 1, 2, 3, 4, 6, 7], 0))
+        assert data["valid"] is True
+        assert data["budget_totale"] is None
 
 
 class TestTeamSimulateEndpoint:
@@ -519,7 +389,7 @@ class TestTeamSimulateEndpoint:
         self,
         client: TestClient,
         sample_artisti: list[Artista],
-        sample_predizioni: list[Predizione2026],
+        sample_predizioni: list[Predizione],
     ):
         """Test POST /api/team/simulate with valid team."""
         team_data = {
@@ -583,8 +453,8 @@ class TestTeamSimulateEndpoint:
         # Create artists without predictions
         from models import Artista as ArtistaModel
 
-        new_artista1 = ArtistaModel(nome="No Pred 1", quotazione_2026=14, debuttante_2026=True)
-        new_artista2 = ArtistaModel(nome="No Pred 2", quotazione_2026=14, debuttante_2026=True)
+        new_artista1 = ArtistaModel(nome="No Pred 1", quotazione=14, debuttante=True)
+        new_artista2 = ArtistaModel(nome="No Pred 2", quotazione=14, debuttante=True)
         db_session.add(new_artista1)
         db_session.add(new_artista2)
         db_session.commit()
@@ -628,100 +498,13 @@ class TestTeamSimulateEndpoint:
         assert response.status_code == 422
 
 
-class TestAPIIntegration:
-    """Integration tests testing complete workflows."""
-
-    def test_complete_team_building_workflow(
-        self,
-        client: TestClient,
-        sample_artisti: list[Artista],
-        sample_predizioni: list[Predizione2026],
-    ):
-        """Test complete workflow: browse artists, build team, validate, simulate."""
-        # Step 1: Browse artists
-        response = client.get("/api/artisti?min_quotazione=15&max_quotazione=16")
-        assert response.status_code == 200
-        high_value_artists = response.json()
-        assert len(high_value_artists) > 0
-
-        # Step 2: Get artist details for first artist
-        artist_id = high_value_artists[0]["id"]
-        response = client.get(f"/api/artisti/{artist_id}")
-        assert response.status_code == 200
-        artist_details = response.json()
-        assert artist_details["id"] == artist_id
-
-        # Step 3: Build a valid team
-        team_data = {
-            "artisti_ids": [
-                sample_artisti[3].id,
-                sample_artisti[4].id,
-                sample_artisti[5].id,
-                sample_artisti[6].id,
-                sample_artisti[7].id,
-                sample_artisti[8].id,
-                sample_artisti[9].id,
-            ],
-            "capitano_id": sample_artisti[3].id,
-        }
-
-        # Step 4: Validate team
-        response = client.post("/api/team/validate", json=team_data)
-        assert response.status_code == 200
-        validation = response.json()
-        assert validation["valid"] is True
-
-        # Step 5: Simulate with top 5
-        simulate_data = {
-            "artisti_ids": team_data["artisti_ids"][:5],
-            "capitano_id": team_data["artisti_ids"][0],
-        }
-
-        response = client.post("/api/team/simulate", json=simulate_data)
-        assert response.status_code == 200
-        simulation = response.json()
-        assert simulation["punteggio_totale"] > 0
-
-    def test_error_recovery_workflow(self, client: TestClient, sample_artisti: list[Artista]):
-        """Test error handling and recovery in team building."""
-        # Try invalid team first
-        invalid_team = {
-            "artisti_ids": [
-                sample_artisti[0].id,  # 17
-                sample_artisti[1].id,  # 16
-                sample_artisti[2].id,  # 16
-                sample_artisti[3].id,  # 15
-                sample_artisti[4].id,  # 15
-                sample_artisti[5].id,  # 15
-                sample_artisti[6].id,  # 14
-            ],
-            "capitano_id": sample_artisti[0].id,
-        }
-
-        response = client.post("/api/team/validate", json=invalid_team)
-        assert response.status_code == 200
-        result = response.json()
-
-        if result["valid"] is False:
-            # Get error message and try a valid team
-            assert "message" in result
-
-            # Build a valid team
-            valid_team = {
-                "artisti_ids": [
-                    sample_artisti[6].id,  # 14
-                    sample_artisti[7].id,  # 14
-                    sample_artisti[8].id,  # 13
-                    sample_artisti[9].id,  # 13
-                    sample_artisti[8].id,  # Duplicate - will fail
-                    sample_artisti[9].id,  # Duplicate
-                    sample_artisti[6].id,  # Duplicate
-                ],
-                "capitano_id": sample_artisti[6].id,
-            }
-
-            response = client.post("/api/team/validate", json=valid_team)
-            assert response.status_code == 200
-            result = response.json()
-            # Should fail on duplicates
-            assert result["valid"] is False
+def test_edizione_endpoint(client: TestClient):
+    data = client.get("/api/edizione").json()
+    assert data["anno"] == edizione.roster()["edizione"]
+    assert data["numero_artisti"] == len(edizione.roster()["artisti"])
+    assert data["albo"][0] == {
+        "anno": 2026,
+        "squadre": 4021544,
+        "vincitore": "LDA & Aka 7even",
+        "punteggio": 780,
+    }

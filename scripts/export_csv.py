@@ -139,16 +139,16 @@ def export_aggregated_predictions(conn, output_path: Path) -> int:
     SELECT
         a.id,
         a.nome,
-        a.quotazione_2026,
-        a.genere_musicale,
+        a.quotazione,
+        a.profilo,
         a.anno_nascita,
         a.prima_partecipazione,
-        a.debuttante_2026,
+        a.debuttante,
         p.punteggio_predetto,
-        p.confidence,
+        p.prob_top10,
         p.livello_performer
     FROM artisti a
-    LEFT JOIN predizioni_2026 p ON a.id = p.artista_id
+    LEFT JOIN predizioni p ON a.id = p.artista_id
     ORDER BY a.id
     """
 
@@ -237,7 +237,7 @@ def verify_database(conn) -> dict[str, int]:
         "caratteristiche_artisti": cursor.execute(
             "SELECT COUNT(*) FROM caratteristiche_artisti"
         ).fetchone()[0],
-        "predizioni_2026": cursor.execute("SELECT COUNT(*) FROM predizioni_2026").fetchone()[0],
+        "predizioni": cursor.execute("SELECT COUNT(*) FROM predizioni").fetchone()[0],
     }
     return stats
 
@@ -259,7 +259,7 @@ def compare_with_source_files(db_stats: dict[str, int]) -> dict[str, dict]:
         with open(PREDICTIONS_JSON_PATH) as f:
             predictions_json = json.load(f)
         json_count = len(predictions_json)
-        db_count = db_stats.get("predizioni_2026", 0)
+        db_count = db_stats.get("predizioni", 0)
         results["predictions"] = {
             "json": json_count,
             "database": db_count,
@@ -367,12 +367,12 @@ def main():
             export_counts["caratteristiche_artisti.csv"] = count
             print(f"  Exported {count} characteristic records to {path}")
 
-        # Export predizioni_2026
+        # Export predizioni
         if "predictions" in tables_to_export:
-            print("\n[Exporting predizioni_2026...]")
-            path = output_dir / "predizioni_2026.csv"
-            count = export_table_to_csv(conn, "predizioni_2026", path, join_artist=True)
-            export_counts["predizioni_2026.csv"] = count
+            print("\n[Exporting predizioni...]")
+            path = output_dir / "predizioni.csv"
+            count = export_table_to_csv(conn, "predizioni", path, join_artist=True)
+            export_counts["predizioni.csv"] = count
             print(f"  Exported {count} predictions to {path}")
 
         # Export aggregated predictions

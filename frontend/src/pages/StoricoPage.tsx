@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Trophy, Calendar, Music, TrendingUp, Award, Star } from 'lucide-react'
 import { getArtista } from '@/api'
+import { useEdizione } from '@/hooks/useEdizione'
 import type { ArtistaWithStorico } from '@/types'
 import {
   Card,
@@ -20,6 +21,7 @@ import { getInitials } from '@/utils/getInitials'
 export default function StoricoPage() {
   const { artistaId } = useParams<{ artistaId: string }>()
   const navigate = useNavigate()
+  const { edizione: corrente } = useEdizione()
   const [artista, setArtista] = useState<ArtistaWithStorico | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -126,7 +128,7 @@ export default function StoricoPage() {
     .map(e => ({
       anno: e.anno,
       posizione: e.posizione || 0,
-      punteggio: e.punteggio_finale || 0
+      punteggio: e.punteggio_finale ?? null // non reperito: nessun punto nel grafico
     }))
 
   const timelineData = artista.edizioni_fantasanremo.map(e => ({
@@ -185,7 +187,10 @@ export default function StoricoPage() {
                   <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
                     {artista.nome}
                   </h2>
-                  {artista.genere_musicale && (
+                  {artista.brano && (
+                    <p className="mb-2 text-lg italic text-gray-600 dark:text-gray-300">«{artista.brano}»</p>
+                  )}
+                  {artista.profilo && (
                     <motion.div
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -193,7 +198,7 @@ export default function StoricoPage() {
                       className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 dark:bg-cyan-500/30 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 text-sm font-medium"
                     >
                       <Music className="w-4 h-4" />
-                      {artista.genere_musicale}
+                      {artista.profilo}
                     </motion.div>
                   )}
                 </div>
@@ -207,16 +212,16 @@ export default function StoricoPage() {
               className="text-center md:text-right"
             >
               <div className="text-5xl md:text-6xl font-bold text-amber-500">
-                <AnimatedCounter value={artista.quotazione_2026} />
+                {artista.quotazione === null ? 'n.d.' : <AnimatedCounter value={artista.quotazione} />}
               </div>
               <div className="text-sm text-gray-600 dark:text-gray-400 font-medium mt-1">
-                baudi 2026
+                {artista.quotazione === null ? 'quotazione non pubblicata' : `baudi ${corrente?.anno ?? ''}`}
               </div>
             </motion.div>
           </div>
 
           {/* ML Prediction */}
-          {artista.predizione_2026 && (
+          {artista.predizione && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -227,9 +232,9 @@ export default function StoricoPage() {
                 <div className="flex items-center gap-3">
                   <Star className="w-6 h-6 text-amber-500" />
                   <div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Livello Performer</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">Livello previsto</div>
                     <PerformanceLevelBadge
-                      level={artista.predizione_2026.livello_performer}
+                      level={artista.predizione.livello_performer}
                       size="lg"
                     />
                   </div>
@@ -240,27 +245,27 @@ export default function StoricoPage() {
                     <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">Punteggio Stimato</div>
                     <div className="text-3xl font-bold text-amber-500">
                       <AnimatedCounter
-                        value={artista.predizione_2026.punteggio_predetto}
+                        value={artista.predizione.punteggio_predetto}
                         format={(v) => v.toFixed(0)}
                       />
                     </div>
-                    {artista.predizione_2026.interval_lower && artista.predizione_2026.interval_upper && (
+                    {artista.predizione.interval_lower != null && artista.predizione.interval_upper != null && (
                       <div className="mt-2">
                         <UncertaintyInterval
-                          lower={artista.predizione_2026.interval_lower}
-                          upper={artista.predizione_2026.interval_upper}
-                          predicted={artista.predizione_2026.punteggio_predetto}
+                          lower={artista.predizione.interval_lower}
+                          upper={artista.predizione.interval_upper}
+                          predicted={artista.predizione.punteggio_predetto}
                           size="sm"
                         />
                       </div>
                     )}
                   </div>
 
-                  {typeof artista.predizione_2026.confidence === 'number' && (
+                  {typeof artista.predizione.prob_top10 === 'number' && (
                     <div className="w-48">
                       <ConfidenceMeter
-                        confidence={artista.predizione_2026.confidence}
-                        label="Confidenza ML"
+                        confidence={artista.predizione.prob_top10}
+                        label="Probabilità top 10"
                         size="md"
                       />
                     </div>
@@ -314,7 +319,7 @@ export default function StoricoPage() {
           transition={{ delay: 0.5 }}
           className="w-full min-w-0"
         >
-          <Card className="hover:shadow-amber-500/20 overflow-visible">
+          <Card className="p-4 sm:p-6 hover:shadow-amber-500/20 overflow-visible">
             <div className="flex items-center gap-3 mb-6">
               <div className="p-2 rounded-lg bg-gradient-to-br from-amber-400/20 to-amber-600/20 dark:from-amber-400/30 dark:to-amber-600/30">
                 <TrendingUp className="w-5 h-5 text-amber-500" />
@@ -356,7 +361,7 @@ export default function StoricoPage() {
         className="grid grid-cols-1 md:grid-cols-3 gap-4"
       >
         {artista.anno_nascita && (
-          <Card delay={0}>
+          <Card delay={0} className="p-4 sm:p-6">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-purple-500/20 dark:bg-purple-500/30">
                 <Calendar className="w-5 h-5 text-purple-500" />
@@ -370,7 +375,7 @@ export default function StoricoPage() {
         )}
 
         {artista.prima_partecipazione && (
-          <Card delay={0.1}>
+          <Card delay={0.1} className="p-4 sm:p-6">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-amber-500/20 dark:bg-amber-500/30">
                 <Trophy className="w-5 h-5 text-amber-500" />
@@ -383,15 +388,15 @@ export default function StoricoPage() {
           </Card>
         )}
 
-        <Card delay={0.2}>
+        <Card delay={0.2} className="p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-green-500/20 dark:bg-green-500/30">
               <Star className="w-5 h-5 text-green-500" />
             </div>
             <div>
-              <div className="text-sm text-gray-600 dark:text-gray-400">Debuttante 2026</div>
+              <div className="text-sm text-gray-600 dark:text-gray-400">Debuttante {corrente?.anno}</div>
               <div className="text-xl font-bold text-gray-900 dark:text-white">
-                {artista.debuttante_2026 ? 'SÌ' : 'NO'}
+                {artista.debuttante ? 'SÌ' : 'NO'}
               </div>
             </div>
           </div>
@@ -404,7 +409,7 @@ export default function StoricoPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8 }}
       >
-        <Card>
+        <Card className="p-4 sm:p-6">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2 rounded-lg bg-gradient-to-br from-purple-400/20 to-purple-600/20 dark:from-purple-400/30 dark:to-purple-600/30">
               <Trophy className="w-5 h-5 text-purple-500" />

@@ -1,0 +1,201 @@
+{
+ "edizione": 2027,
+ "fonti": [
+  "https://www.sorrisi.com/musica/sanremo/sanremo-77-cantanti-canzoni-ospiti-programma-classifica/",
+  "https://www.ilpost.it/2026/12/12/sanremo-festival-cantanti-in-gara-2027/"
+ ],
+ "festival": {
+  "inizio": "2027-02-16",
+  "fine": "2027-02-20",
+  "conduzione": "Stefano De Martino"
+ },
+ "squadra": {
+  "titolari": 5,
+  "riserve": 2,
+  "cambi_giornalieri": true,
+  "moltiplicatore_capitano": 2,
+  "nota": "5+2 e cambi giornalieri annunciati per il 2027; capitano x2 e riserve senza punti serali sono le regole 2026, da confermare."
+ },
+ "budget": null,
+ "nota": "Al 2026-12-22 budget, quotazioni e regolamento completo del FantaSanremo 2027 non risultano pubblicati: null = non noto, non stimare.",
+ "artisti": [
+  {
+   "id": 1,
+   "nome": "22simba",
+   "brano": "Il vento",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 2,
+   "nome": "Achille Lauro",
+   "brano": "Finché esistono le stelle",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 3,
+   "nome": "Alfa",
+   "brano": "Milleuno",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 4,
+   "nome": "Annalisa",
+   "brano": "Anna ti sei fatta male",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 5,
+   "nome": "California",
+   "brano": "Disinnamorarsi",
+   "quotazione": null,
+   "debuttante": false,
+   "storico_da": [
+    "Coma_Cose"
+   ]
+  },
+  {
+   "id": 6,
+   "nome": "Centomilacarie",
+   "brano": "Felici con poco",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 7,
+   "nome": "Diodato",
+   "brano": "È stato bellissimo",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 8,
+   "nome": "Emma",
+   "brano": "Sempre sempre",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 9,
+   "nome": "Emma Nolde",
+   "brano": "Faremo più paura di loro",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 10,
+   "nome": "Fresh Mula",
+   "brano": "Grazie al cielo",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 11,
+   "nome": "Gaia",
+   "brano": "Bonita",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 12,
+   "nome": "Ghali",
+   "brano": "Utopia",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 13,
+   "nome": "Jalisse",
+   "brano": "Dai e dai",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 14,
+   "nome": "Loredana Bertè",
+   "brano": "Prima fila",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 15,
+   "nome": "Lumiero",
+   "brano": "Ridere",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 16,
+   "nome": "Paola & Chiara",
+   "brano": "Dov'è l'amore?",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 17,
+   "nome": "Primogenito",
+   "brano": "Una carezza a mano chiusa",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 18,
+   "nome": "Rose Villain",
+   "brano": "Il meteo dà sole, ma io vedo solo precipitazioni all'orizzonte",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 19,
+   "nome": "Salmo",
+   "brano": "Non volevo",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 20,
+   "nome": "Santamarea",
+   "brano": "Chiamami temporale",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 21,
+   "nome": "Sarah Toscano",
+   "brano": "Si vive di notte",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 22,
+   "nome": "Settembre",
+   "brano": "Forse mai, respiro",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 23,
+   "nome": "Tamango",
+   "brano": "Canzone per il festival della canzone",
+   "quotazione": null,
+   "debuttante": true
+  },
+  {
+   "id": 24,
+   "nome": "Tananai",
+   "brano": "Cara killer",
+   "quotazione": null,
+   "debuttante": false
+  },
+  {
+   "id": 25,
+   "nome": "The Kolors",
+   "brano": "Tra di noi",
+   "quotazione": null,
+   "debuttante": false
+  }
+ ]
+}

@@ -7,7 +7,7 @@ from datetime import datetime
 from database import Base, engine
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from routers import artisti, predizioni, storico, team
+from routers import artisti, edizione, predizioni, storico, team
 
 # Configure structured logging
 logging.basicConfig(
@@ -42,7 +42,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(
     title="FantaSanremo Team Builder API",
-    description="API per FantaSanremo 2026 - Artisti, Storico, Predizioni ML",
+    description="API per FantaSanremo - Artisti, Storico, Previsioni",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -65,10 +65,11 @@ logger.info(f"CORS middleware configured with {len(cors_origins)} allowed origin
 
 # Include routers
 app.include_router(artisti.router, prefix="/api/artisti", tags=["artisti"])
+app.include_router(edizione.router, prefix="/api/edizione", tags=["edizione"])
 app.include_router(storico.router, prefix="/api/storico", tags=["storico"])
 app.include_router(predizioni.router, prefix="/api/predizioni", tags=["predizioni"])
 app.include_router(team.router, prefix="/api/team", tags=["team"])
-logger.info("Routers registered: artisti, storico, predizioni, team")
+logger.info("Routers registered: artisti, edizione, storico, predizioni, team")
 
 
 # Request logging middleware

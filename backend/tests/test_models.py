@@ -17,7 +17,7 @@ Test categories:
 """
 
 import pytest
-from models import Artista, CaratteristicheArtista, EdizioneFantaSanremo, Predizione2026
+from models import Artista, CaratteristicheArtista, EdizioneFantaSanremo, Predizione
 from sqlalchemy import inspect
 from sqlalchemy.orm import Session
 
@@ -27,7 +27,7 @@ class TestArtistaModel:
 
     def test_create_artista_minimal(self, db_session: Session):
         """Test creating an artist with minimal required fields."""
-        artista = Artista(nome="Test Artist", quotazione_2026=15)
+        artista = Artista(nome="Test Artist", quotazione=15)
 
         db_session.add(artista)
         db_session.commit()
@@ -35,18 +35,18 @@ class TestArtistaModel:
 
         assert artista.id is not None
         assert artista.nome == "Test Artist"
-        assert artista.quotazione_2026 == 15
-        assert artista.debuttante_2026 is True  # Default value
+        assert artista.quotazione == 15
+        assert artista.debuttante is True  # Default value
 
     def test_create_artista_all_fields(self, db_session: Session):
         """Test creating an artist with all fields populated."""
         artista = Artista(
             nome="Complete Artist",
-            quotazione_2026=17,
-            genere_musicale="Pop",
+            quotazione=17,
+            profilo="Pop",
             anno_nascita=1990,
             prima_partecipazione=2020,
-            debuttante_2026=False,
+            debuttante=False,
         )
 
         db_session.add(artista)
@@ -54,21 +54,21 @@ class TestArtistaModel:
         db_session.refresh(artista)
 
         assert artista.nome == "Complete Artist"
-        assert artista.quotazione_2026 == 17
-        assert artista.genere_musicale == "Pop"
+        assert artista.quotazione == 17
+        assert artista.profilo == "Pop"
         assert artista.anno_nascita == 1990
         assert artista.prima_partecipazione == 2020
-        assert artista.debuttante_2026 is False
+        assert artista.debuttante is False
 
     def test_artista_unique_nome(self, db_session: Session):
         """Test that artist names must be unique."""
-        artista1 = Artista(nome="Duplicate Name", quotazione_2026=15)
+        artista1 = Artista(nome="Duplicate Name", quotazione=15)
 
         db_session.add(artista1)
         db_session.commit()
 
         # Try to create another artist with same name
-        artista2 = Artista(nome="Duplicate Name", quotazione_2026=16)
+        artista2 = Artista(nome="Duplicate Name", quotazione=16)
 
         db_session.add(artista2)
 
@@ -79,7 +79,7 @@ class TestArtistaModel:
         """Test that quotazione is within valid range (application level)."""
         # Valid quotations
         for quota in [13, 14, 15, 16, 17]:
-            artista = Artista(nome=f"Artist {quota}", quotazione_2026=quota)
+            artista = Artista(nome=f"Artist {quota}", quotazione=quota)
             db_session.add(artista)
 
         db_session.commit()
@@ -90,7 +90,7 @@ class TestArtistaModel:
 
     def test_artista_relationships_empty(self, db_session: Session):
         """Test that new artist has empty relationship lists."""
-        artista = Artista(nome="Relationship Test", quotazione_2026=14)
+        artista = Artista(nome="Relationship Test", quotazione=14)
 
         db_session.add(artista)
         db_session.commit()
@@ -98,11 +98,11 @@ class TestArtistaModel:
 
         assert len(artista.edizioni_fantasanremo) == 0
         assert artista.caratteristiche is None
-        assert artista.predizione_2026 is None
+        assert artista.predizione is None
 
     def test_artista_str_representation(self, db_session: Session):
         """Test artist string representation."""
-        artista = Artista(nome="String Test", quotazione_2026=15)
+        artista = Artista(nome="String Test", quotazione=15)
 
         db_session.add(artista)
         db_session.commit()
@@ -117,7 +117,7 @@ class TestEdizioneFantaSanremoModel:
 
     def test_create_edizione_complete(self, db_session: Session):
         """Test creating a complete historical edition."""
-        artista = Artista(nome="Historical Artist", quotazione_2026=15)
+        artista = Artista(nome="Historical Artist", quotazione=15)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -139,7 +139,7 @@ class TestEdizioneFantaSanremoModel:
 
     def test_create_edizione_minimal(self, db_session: Session):
         """Test creating an edition with minimal fields."""
-        artista = Artista(nome="Minimal Artist", quotazione_2026=14)
+        artista = Artista(nome="Minimal Artist", quotazione=14)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -157,7 +157,7 @@ class TestEdizioneFantaSanremoModel:
 
     def test_edizione_artista_relationship(self, db_session: Session):
         """Test the relationship between edition and artist."""
-        artista = Artista(nome="Related Artist", quotazione_2026=16)
+        artista = Artista(nome="Related Artist", quotazione=16)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -180,7 +180,7 @@ class TestEdizioneFantaSanremoModel:
 
     def test_edizione_multiple_per_artist(self, db_session: Session):
         """Test that an artist can have multiple historical editions."""
-        artista = Artista(nome="Multiple Artist", quotazione_2026=17)
+        artista = Artista(nome="Multiple Artist", quotazione=17)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -207,7 +207,7 @@ class TestCaratteristicheArtistaModel:
 
     def test_create_caratteristiche_complete(self, db_session: Session):
         """Test creating complete artist characteristics."""
-        artista = Artista(nome="Charismatic Artist", quotazione_2026=16)
+        artista = Artista(nome="Charismatic Artist", quotazione=16)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -235,7 +235,7 @@ class TestCaratteristicheArtistaModel:
 
     def test_caratteristiche_minimal(self, db_session: Session):
         """Test creating characteristics with minimal values."""
-        artista = Artista(nome="Minimal Char", quotazione_2026=14)
+        artista = Artista(nome="Minimal Char", quotazione=14)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -255,7 +255,7 @@ class TestCaratteristicheArtistaModel:
 
     def test_caratteristiche_unique_per_artist(self, db_session: Session):
         """Test that characteristics are unique per artist (one-to-one)."""
-        artista = Artista(nome="Unique Char Artist", quotazione_2026=15)
+        artista = Artista(nome="Unique Char Artist", quotazione=15)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -283,7 +283,7 @@ class TestCaratteristicheArtistaModel:
 
     def test_caratteristiche_relationship(self, db_session: Session):
         """Test the relationship between characteristics and artist."""
-        artista = Artista(nome="Char Relationship", quotazione_2026=17)
+        artista = Artista(nome="Char Relationship", quotazione=17)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -307,20 +307,20 @@ class TestCaratteristicheArtistaModel:
         assert caratteristiche.artista.nome == "Char Relationship"
 
 
-class TestPredizione2026Model:
-    """Test cases for Predizione2026 model."""
+class TestPredizioneModel:
+    """Test cases for Predizione model."""
 
     def test_create_predizione_complete(self, db_session: Session):
         """Test creating a complete prediction."""
-        artista = Artista(nome="Predicted Artist", quotazione_2026=16)
+        artista = Artista(nome="Predicted Artist", quotazione=16)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
 
-        predizione = Predizione2026(
+        predizione = Predizione(
             artista_id=artista.id,
             punteggio_predetto=450.5,
-            confidence=0.85,
+            prob_top10=0.85,
             livello_performer="HIGH",
         )
 
@@ -331,17 +331,17 @@ class TestPredizione2026Model:
         assert predizione.id is not None
         assert predizione.artista_id == artista.id
         assert predizione.punteggio_predetto == 450.5
-        assert predizione.confidence == 0.85
+        assert predizione.prob_top10 == 0.85
         assert predizione.livello_performer == "HIGH"
 
     def test_create_predizione_minimal(self, db_session: Session):
         """Test creating prediction with minimal required fields."""
-        artista = Artista(nome="Minimal Prediction", quotazione_2026=15)
+        artista = Artista(nome="Minimal Prediction", quotazione=15)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
 
-        predizione = Predizione2026(
+        predizione = Predizione(
             artista_id=artista.id, punteggio_predetto=300.0, livello_performer="MEDIUM"
         )
 
@@ -349,17 +349,17 @@ class TestPredizione2026Model:
         db_session.commit()
         db_session.refresh(predizione)
 
-        assert predizione.confidence is None
+        assert predizione.prob_top10 is None
         assert predizione.livello_performer == "MEDIUM"
 
     def test_predizione_unique_per_artist(self, db_session: Session):
         """Test that predictions are unique per artist (one-to-one)."""
-        artista = Artista(nome="Unique Prediction Artist", quotazione_2026=17)
+        artista = Artista(nome="Unique Prediction Artist", quotazione=17)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
 
-        predizione1 = Predizione2026(
+        predizione1 = Predizione(
             artista_id=artista.id, punteggio_predetto=500.0, livello_performer="HIGH"
         )
 
@@ -367,7 +367,7 @@ class TestPredizione2026Model:
         db_session.commit()
 
         # Try to create second prediction for same artist
-        predizione2 = Predizione2026(
+        predizione2 = Predizione(
             artista_id=artista.id, punteggio_predetto=550.0, livello_performer="HIGH"
         )
 
@@ -378,15 +378,15 @@ class TestPredizione2026Model:
 
     def test_predizione_relationship(self, db_session: Session):
         """Test the relationship between prediction and artist."""
-        artista = Artista(nome="Prediction Relationship", quotazione_2026=16)
+        artista = Artista(nome="Prediction Relationship", quotazione=16)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
 
-        predizione = Predizione2026(
+        predizione = Predizione(
             artista_id=artista.id,
             punteggio_predetto=420.0,
-            confidence=0.75,
+            prob_top10=0.75,
             livello_performer="MEDIUM",
         )
 
@@ -395,8 +395,8 @@ class TestPredizione2026Model:
         db_session.refresh(artista)
 
         # Test forward relationship
-        assert artista.predizione_2026.id == predizione.id
-        assert artista.predizione_2026.punteggio_predetto == 420.0
+        assert artista.predizione.id == predizione.id
+        assert artista.predizione.punteggio_predetto == 420.0
 
         # Test reverse relationship
         assert predizione.artista.id == artista.id
@@ -416,41 +416,41 @@ class TestModelQueries:
             (16, "High"),
             (17, "Very High"),
         ]:
-            artista = Artista(nome=f"Artist {nome}", quotazione_2026=quota)
+            artista = Artista(nome=f"Artist {nome}", quotazione=quota)
             db_session.add(artista)
 
         db_session.commit()
 
         # Query high-value artists
-        high_value = db_session.query(Artista).filter(Artista.quotazione_2026 >= 16).all()
+        high_value = db_session.query(Artista).filter(Artista.quotazione >= 16).all()
 
         assert len(high_value) == 2
 
         # Query mid-range artists
-        mid_range = db_session.query(Artista).filter(Artista.quotazione_2026.between(14, 16)).all()
+        mid_range = db_session.query(Artista).filter(Artista.quotazione.between(14, 16)).all()
 
         assert len(mid_range) == 3
 
     def test_query_debuttanti(self, db_session: Session):
         """Test querying debuttant artists."""
         # Create debuttanti and veterans
-        debuttante = Artista(nome="New Artist", quotazione_2026=14, debuttante_2026=True)
+        debuttante = Artista(nome="New Artist", quotazione=14, debuttante=True)
 
-        veteran = Artista(nome="Old Artist", quotazione_2026=15, debuttante_2026=False)
+        veteran = Artista(nome="Old Artist", quotazione=15, debuttante=False)
 
         db_session.add(debuttante)
         db_session.add(veteran)
         db_session.commit()
 
         # Query only debuttanti
-        new_artists = db_session.query(Artista).filter(Artista.debuttante_2026).all()
+        new_artists = db_session.query(Artista).filter(Artista.debuttante).all()
 
         assert len(new_artists) == 1
         assert new_artists[0].nome == "New Artist"
 
     def test_query_join_artist_with_storico(self, db_session: Session):
         """Test querying artists with their historical data."""
-        artista = Artista(nome="Join Test Artist", quotazione_2026=16)
+        artista = Artista(nome="Join Test Artist", quotazione=16)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -477,7 +477,7 @@ class TestModelQueries:
     def test_query_top_performers(self, db_session: Session):
         """Test querying top performers by historical score."""
         # Create artist with multiple editions
-        artista = Artista(nome="Top Performer", quotazione_2026=17)
+        artista = Artista(nome="Top Performer", quotazione=17)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -509,7 +509,7 @@ class TestModelQueries:
             ("Medium Viralita", 70),
             ("High Viralita", 95),
         ]:
-            artista = Artista(nome=nome, quotazione_2026=15)
+            artista = Artista(nome=nome, quotazione=15)
             db_session.add(artista)
             db_session.commit()
             db_session.refresh(artista)
@@ -536,7 +536,7 @@ class TestModelQueries:
 
     def test_cascade_delete_relationships(self, db_session: Session):
         """Test that deleting an artist requires handling related records first."""
-        artista = Artista(nome="Delete Test", quotazione_2026=15)
+        artista = Artista(nome="Delete Test", quotazione=15)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -552,7 +552,7 @@ class TestModelQueries:
         )
         db_session.add(caratteristiche)
 
-        predizione = Predizione2026(
+        predizione = Predizione(
             artista_id=artista.id, punteggio_predetto=300.0, livello_performer="MEDIUM"
         )
         db_session.add(predizione)
@@ -580,14 +580,14 @@ class TestModelQueries:
             db_session.query(CaratteristicheArtista).filter_by(artista_id=artista_id).first()
             is None
         )
-        assert db_session.query(Predizione2026).filter_by(artista_id=artista_id).first() is None
+        assert db_session.query(Predizione).filter_by(artista_id=artista_id).first() is None
 
     def test_model_table_names(self, db_session: Session):
         """Test that model table names are correctly set."""
         assert Artista.__tablename__ == "artisti"
         assert EdizioneFantaSanremo.__tablename__ == "edizioni_fantasanremo"
         assert CaratteristicheArtista.__tablename__ == "caratteristiche_artisti"
-        assert Predizione2026.__tablename__ == "predizioni_2026"
+        assert Predizione.__tablename__ == "predizioni"
 
     def test_model_columns_exist(self, db_session: Session):
         """Test that expected columns exist in models."""
@@ -597,11 +597,11 @@ class TestModelQueries:
         artisti_columns = [c["name"] for c in inspector.get_columns("artisti")]
         assert "id" in artisti_columns
         assert "nome" in artisti_columns
-        assert "quotazione_2026" in artisti_columns
-        assert "genere_musicale" in artisti_columns
+        assert "quotazione" in artisti_columns
+        assert "profilo" in artisti_columns
         assert "anno_nascita" in artisti_columns
         assert "prima_partecipazione" in artisti_columns
-        assert "debuttante_2026" in artisti_columns
+        assert "debuttante" in artisti_columns
 
         # Check EdizioneFantaSanremo columns
         edizioni_columns = [c["name"] for c in inspector.get_columns("edizioni_fantasanremo")]
@@ -632,7 +632,7 @@ class TestModelEdgeCases:
 
     def test_artista_with_future_year(self, db_session: Session):
         """Test creating artist with future participation year."""
-        artista = Artista(nome="Future Artist", quotazione_2026=15, prima_partecipazione=2030)
+        artista = Artista(nome="Future Artist", quotazione=15, prima_partecipazione=2030)
 
         db_session.add(artista)
         db_session.commit()
@@ -642,7 +642,7 @@ class TestModelEdgeCases:
 
     def test_artista_with_very_old_birth_year(self, db_session: Session):
         """Test creating artist with very old birth year."""
-        artista = Artista(nome="Vintage Artist", quotazione_2026=14, anno_nascita=1940)
+        artista = Artista(nome="Vintage Artist", quotazione=14, anno_nascita=1940)
 
         db_session.add(artista)
         db_session.commit()
@@ -651,7 +651,7 @@ class TestModelEdgeCases:
 
     def test_edizione_without_position(self, db_session: Session):
         """Test creating edition without position (non-participant)."""
-        artista = Artista(nome="NP Artist", quotazione_2026=13)
+        artista = Artista(nome="NP Artist", quotazione=13)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -669,7 +669,7 @@ class TestModelEdgeCases:
 
     def test_caratteristiche_boundary_values(self, db_session: Session):
         """Test characteristics with boundary values."""
-        artista = Artista(nome="Boundary Test", quotazione_2026=15)
+        artista = Artista(nome="Boundary Test", quotazione=15)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
@@ -688,31 +688,31 @@ class TestModelEdgeCases:
         assert caratteristiche.viralita_social == 1
         assert caratteristiche.storia_bonus_ottenuti == 0
 
-    def test_predizione_confidence_range(self, db_session: Session):
-        """Test prediction with boundary confidence values."""
-        artista = Artista(nome="Confidence Test", quotazione_2026=16)
+    def test_predizione_prob_top10_range(self, db_session: Session):
+        """Test prediction with boundary prob_top10 values."""
+        artista = Artista(nome="Confidence Test", quotazione=16)
         db_session.add(artista)
         db_session.commit()
         db_session.refresh(artista)
 
-        # Test with confidence = 0
-        pred1 = Predizione2026(
-            artista_id=artista.id, punteggio_predetto=300.0, confidence=0.0, livello_performer="LOW"
+        # Test with prob_top10 = 0
+        pred1 = Predizione(
+            artista_id=artista.id, punteggio_predetto=300.0, prob_top10=0.0, livello_performer="LOW"
         )
         db_session.add(pred1)
         db_session.commit()
 
-        # Test with confidence = 1 (after deleting first)
+        # Test with prob_top10 = 1 (after deleting first)
         db_session.delete(pred1)
         db_session.commit()
 
-        pred2 = Predizione2026(
+        pred2 = Predizione(
             artista_id=artista.id,
             punteggio_predetto=400.0,
-            confidence=1.0,
+            prob_top10=1.0,
             livello_performer="HIGH",
         )
         db_session.add(pred2)
         db_session.commit()
 
-        assert pred2.confidence == 1.0
+        assert pred2.prob_top10 == 1.0

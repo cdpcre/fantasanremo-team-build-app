@@ -1,5 +1,15 @@
 # Fantasanremo Team Builder - Claude Guidelines
 
+## Current State (edition 2027)
+
+The app runs on the 2027 edition. Read `docs/EDIZIONE_2027.md` first. In short:
+- Data: `data/edizioni.json` (verified results 2021-2026), `data/roster_2027.json`, `data/anagrafica.json`
+- Predictions: `backend/ml/modello.py` only. The FeatureBuilder/ensemble code, its docs and the 2026
+  sections below describe legacy code that the app no longer uses
+- Edition year, rules, budget and prices come from the roster file: never hardcode them
+- After a data change: `uv run python -m backend.ml.modello`, then `populate_db.py`, then
+  `scripts/export_vercel_snapshot.py`
+
 ## Project Overview
 Fantasanremo fantasy game team builder application with enhanced data pipeline and ML 
 feature engineering. The system uses historical data from 2020-2025 to predict artist 

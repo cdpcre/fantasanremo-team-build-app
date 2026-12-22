@@ -3,18 +3,18 @@ import logging
 from database import get_db
 from fastapi import APIRouter, Depends, HTTPException
 from models import Artista
-from models import Predizione2026 as PredizioneModel
-from schemas import Predizione2026
+from models import Predizione as PredizioneModel
+from schemas import Predizione
 from sqlalchemy.orm import Session, joinedload
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
 
-@router.get("", response_model=list[Predizione2026])
+@router.get("", response_model=list[Predizione])
 def get_predizioni(db: Session = Depends(get_db)):
-    """Get all 2026 predictions"""
-    logger.info("Fetching all 2026 predictions")
+    """Get all predictions for the current edition"""
+    logger.info("Fetching all predictions")
 
     predizioni = (
         db.query(PredizioneModel)
@@ -39,7 +39,7 @@ def get_predizioni(db: Session = Depends(get_db)):
     return predizioni
 
 
-@router.get("/{artista_id}", response_model=Predizione2026)
+@router.get("/{artista_id}", response_model=Predizione)
 def get_predizione_artista(artista_id: int, db: Session = Depends(get_db)):
     """Get prediction for a specific artist"""
     logger.info(f"Fetching prediction for artist ID: {artista_id}")

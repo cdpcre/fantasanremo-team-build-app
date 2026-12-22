@@ -1,0 +1,1919 @@
+{
+ "descrizione": "Storico FantaSanremo 2021-2026: solo valori pubblicati. null = non reperito, mai stimato.",
+ "edizioni": {
+  "2021": {
+   "fonti": [
+    "https://it.wikipedia.org/wiki/FantaSanremo"
+   ],
+   "squadre": 46962,
+   "artisti": [
+    {
+     "nome": "Måneskin",
+     "membri": [
+      "Måneskin"
+     ],
+     "posizione_fanta": 1,
+     "punteggio": 315,
+     "posizione_festival": 1,
+     "brano": "Zitti e buoni",
+     "quotazione": null
+    },
+    {
+     "nome": "Lo Stato Sociale",
+     "membri": [
+      "Lo Stato Sociale"
+     ],
+     "posizione_fanta": 2,
+     "punteggio": 300,
+     "posizione_festival": 13,
+     "brano": "Combat pop",
+     "quotazione": null
+    },
+    {
+     "nome": "Colapesce Dimartino",
+     "membri": [
+      "Colapesce Dimartino"
+     ],
+     "posizione_fanta": 3,
+     "punteggio": 285,
+     "posizione_festival": 4,
+     "brano": "Musica leggerissima",
+     "quotazione": null
+    },
+    {
+     "nome": "Random",
+     "membri": [
+      "Random"
+     ],
+     "posizione_fanta": 4,
+     "punteggio": null,
+     "posizione_festival": 26,
+     "brano": "Torno a te",
+     "quotazione": null
+    },
+    {
+     "nome": "Ermal Meta",
+     "membri": [
+      "Ermal Meta"
+     ],
+     "posizione_fanta": 5,
+     "punteggio": 275,
+     "posizione_festival": 3,
+     "brano": "Un milione di cose da dirti",
+     "quotazione": null
+    },
+    {
+     "nome": "Willie Peyote",
+     "membri": [
+      "Willie Peyote"
+     ],
+     "posizione_fanta": 6,
+     "punteggio": null,
+     "posizione_festival": 6,
+     "brano": "Mai dire mai (la locura)",
+     "quotazione": null
+    },
+    {
+     "nome": "Madame",
+     "membri": [
+      "Madame"
+     ],
+     "posizione_fanta": 7,
+     "punteggio": null,
+     "posizione_festival": 8,
+     "brano": "Voce",
+     "quotazione": null
+    },
+    {
+     "nome": "Francesca Michielin e Fedez",
+     "membri": [
+      "Francesca Michielin",
+      "Fedez"
+     ],
+     "posizione_fanta": 8,
+     "punteggio": 245,
+     "posizione_festival": 2,
+     "brano": "Chiamami per nome",
+     "quotazione": null
+    },
+    {
+     "nome": "Arisa",
+     "membri": [
+      "Arisa"
+     ],
+     "posizione_fanta": 9,
+     "punteggio": 235,
+     "posizione_festival": 10,
+     "brano": "Potevi fare di più",
+     "quotazione": null
+    },
+    {
+     "nome": "Orietta Berti",
+     "membri": [
+      "Orietta Berti"
+     ],
+     "posizione_fanta": 9,
+     "punteggio": null,
+     "posizione_festival": 9,
+     "brano": "Quando ti sei innamorato",
+     "quotazione": null
+    },
+    {
+     "nome": "La Rappresentante di Lista",
+     "membri": [
+      "La Rappresentante di Lista"
+     ],
+     "posizione_fanta": 11,
+     "punteggio": null,
+     "posizione_festival": 11,
+     "brano": "Amare",
+     "quotazione": null
+    },
+    {
+     "nome": "Annalisa",
+     "membri": [
+      "Annalisa"
+     ],
+     "posizione_fanta": 12,
+     "punteggio": null,
+     "posizione_festival": 7,
+     "brano": "Dieci",
+     "quotazione": null
+    },
+    {
+     "nome": "Gaia",
+     "membri": [
+      "Gaia"
+     ],
+     "posizione_fanta": 13,
+     "punteggio": null,
+     "posizione_festival": 19,
+     "brano": "Cuore amaro",
+     "quotazione": null
+    },
+    {
+     "nome": "Noemi",
+     "membri": [
+      "Noemi"
+     ],
+     "posizione_fanta": 14,
+     "punteggio": null,
+     "posizione_festival": 14,
+     "brano": "Glicine",
+     "quotazione": null
+    },
+    {
+     "nome": "Malika Ayane",
+     "membri": [
+      "Malika Ayane"
+     ],
+     "posizione_fanta": 15,
+     "punteggio": 195,
+     "posizione_festival": 15,
+     "brano": "Ti piaci così",
+     "quotazione": null
+    },
+    {
+     "nome": "Irama",
+     "membri": [
+      "Irama"
+     ],
+     "posizione_fanta": 16,
+     "punteggio": null,
+     "posizione_festival": 5,
+     "brano": "La genesi del tuo colore",
+     "quotazione": null
+    },
+    {
+     "nome": "Gio Evan",
+     "membri": [
+      "Gio Evan"
+     ],
+     "posizione_fanta": 17,
+     "punteggio": null,
+     "posizione_festival": 23,
+     "brano": "Arnica",
+     "quotazione": null
+    },
+    {
+     "nome": "Extraliscio con Davide Toffolo",
+     "membri": [
+      "Extraliscio",
+      "Davide Toffolo"
+     ],
+     "posizione_fanta": 18,
+     "punteggio": null,
+     "posizione_festival": 12,
+     "brano": "Bianca luce nera",
+     "quotazione": null
+    },
+    {
+     "nome": "Aiello",
+     "membri": [
+      "Aiello"
+     ],
+     "posizione_fanta": 19,
+     "punteggio": null,
+     "posizione_festival": 25,
+     "brano": "Ora",
+     "quotazione": null
+    },
+    {
+     "nome": "Francesco Renga",
+     "membri": [
+      "Francesco Renga"
+     ],
+     "posizione_fanta": 20,
+     "punteggio": null,
+     "posizione_festival": 22,
+     "brano": "Quando trovo te",
+     "quotazione": null
+    },
+    {
+     "nome": "Fulminacci",
+     "membri": [
+      "Fulminacci"
+     ],
+     "posizione_fanta": 21,
+     "punteggio": null,
+     "posizione_festival": 16,
+     "brano": "Santa Marinella",
+     "quotazione": null
+    },
+    {
+     "nome": "Coma_Cose",
+     "membri": [
+      "Coma_Cose"
+     ],
+     "posizione_fanta": 22,
+     "punteggio": null,
+     "posizione_festival": 20,
+     "brano": "Fiamme negli occhi",
+     "quotazione": null
+    },
+    {
+     "nome": "Ghemon",
+     "membri": [
+      "Ghemon"
+     ],
+     "posizione_fanta": 22,
+     "punteggio": null,
+     "posizione_festival": 21,
+     "brano": "Momento perfetto",
+     "quotazione": null
+    },
+    {
+     "nome": "Max Gazzè",
+     "membri": [
+      "Max Gazzè"
+     ],
+     "posizione_fanta": 22,
+     "punteggio": null,
+     "posizione_festival": 17,
+     "brano": "Il farmacista",
+     "quotazione": null
+    },
+    {
+     "nome": "Bugo",
+     "membri": [
+      "Bugo"
+     ],
+     "posizione_fanta": 25,
+     "punteggio": null,
+     "posizione_festival": 24,
+     "brano": "E invece sì",
+     "quotazione": null
+    },
+    {
+     "nome": "Fasma",
+     "membri": [
+      "Fasma"
+     ],
+     "posizione_fanta": 26,
+     "punteggio": null,
+     "posizione_festival": 18,
+     "brano": "Parlami",
+     "quotazione": null
+    }
+   ]
+  },
+  "2022": {
+   "fonti": [
+    "https://tg24.sky.it/spettacolo/musica/2022/02/07/fantasanremo-2022-classifica",
+    "https://www.ilrestodelcarlino.it/cultura/fantasanremo-chi-ha-vinto-cfc00132"
+   ],
+   "squadre": 500012,
+   "artisti": [
+    {
+     "nome": "Emma",
+     "membri": [
+      "Emma"
+     ],
+     "posizione_fanta": 1,
+     "punteggio": 525,
+     "posizione_festival": 6,
+     "brano": "Ogni volta è così",
+     "quotazione": null
+    },
+    {
+     "nome": "Dargen D'Amico",
+     "membri": [
+      "Dargen D'Amico"
+     ],
+     "posizione_fanta": 2,
+     "punteggio": 395,
+     "posizione_festival": 10,
+     "brano": "Dove si balla",
+     "quotazione": null
+    },
+    {
+     "nome": "Tananai",
+     "membri": [
+      "Tananai"
+     ],
+     "posizione_fanta": 3,
+     "punteggio": 365,
+     "posizione_festival": 24,
+     "brano": "Sesso occasionale",
+     "quotazione": null
+    },
+    {
+     "nome": "Elisa",
+     "membri": [
+      "Elisa"
+     ],
+     "posizione_fanta": 4,
+     "punteggio": 360,
+     "posizione_festival": 2,
+     "brano": "O forse sei tu",
+     "quotazione": 28
+    },
+    {
+     "nome": "Highsnob e Hu",
+     "membri": [
+      "Highsnob",
+      "Hu"
+     ],
+     "posizione_fanta": 5,
+     "punteggio": 350,
+     "posizione_festival": 21,
+     "brano": "Abbi cura di te",
+     "quotazione": null
+    },
+    {
+     "nome": "Sangiovanni",
+     "membri": [
+      "Sangiovanni"
+     ],
+     "posizione_fanta": 5,
+     "punteggio": 350,
+     "posizione_festival": 5,
+     "brano": "Farfalle",
+     "quotazione": null
+    },
+    {
+     "nome": "Gianni Morandi",
+     "membri": [
+      "Gianni Morandi"
+     ],
+     "posizione_fanta": 7,
+     "punteggio": 345,
+     "posizione_festival": 3,
+     "brano": "Apri tutte le porte",
+     "quotazione": 20
+    },
+    {
+     "nome": "Mahmood e Blanco",
+     "membri": [
+      "Mahmood",
+      "Blanco"
+     ],
+     "posizione_fanta": 7,
+     "punteggio": 345,
+     "posizione_festival": 1,
+     "brano": "Brividi",
+     "quotazione": 35
+    },
+    {
+     "nome": "Achille Lauro",
+     "membri": [
+      "Achille Lauro"
+     ],
+     "posizione_fanta": 9,
+     "punteggio": 325,
+     "posizione_festival": 16,
+     "brano": "Domenica",
+     "quotazione": 32
+    },
+    {
+     "nome": "Michele Bravi",
+     "membri": [
+      "Michele Bravi"
+     ],
+     "posizione_fanta": 10,
+     "punteggio": 320,
+     "posizione_festival": 11,
+     "brano": "Inverno dei fiori",
+     "quotazione": null
+    },
+    {
+     "nome": "AKA 7even",
+     "membri": [
+      "Aka 7even"
+     ],
+     "posizione_fanta": 11,
+     "punteggio": 315,
+     "posizione_festival": 14,
+     "brano": "Perfetta così",
+     "quotazione": null
+    },
+    {
+     "nome": "Rkomi",
+     "membri": [
+      "Rkomi"
+     ],
+     "posizione_fanta": 12,
+     "punteggio": 300,
+     "posizione_festival": 17,
+     "brano": "Insuperabile",
+     "quotazione": null
+    },
+    {
+     "nome": "Ditonellapiaga e Rettore",
+     "membri": [
+      "Ditonellapiaga",
+      "Donatella Rettore"
+     ],
+     "posizione_fanta": 13,
+     "punteggio": 285,
+     "posizione_festival": 8,
+     "brano": "Chimica",
+     "quotazione": null
+    },
+    {
+     "nome": "Yuman",
+     "membri": [
+      "Yuman"
+     ],
+     "posizione_fanta": 14,
+     "punteggio": 280,
+     "posizione_festival": 22,
+     "brano": "Ora e qui",
+     "quotazione": null
+    },
+    {
+     "nome": "Iva Zanicchi",
+     "membri": [
+      "Iva Zanicchi"
+     ],
+     "posizione_fanta": 15,
+     "punteggio": 250,
+     "posizione_festival": 19,
+     "brano": "Voglio amarti",
+     "quotazione": null
+    },
+    {
+     "nome": "La Rappresentante di Lista",
+     "membri": [
+      "La Rappresentante di Lista"
+     ],
+     "posizione_fanta": 16,
+     "punteggio": 245,
+     "posizione_festival": 7,
+     "brano": "Ciao ciao",
+     "quotazione": null
+    },
+    {
+     "nome": "Massimo Ranieri",
+     "membri": [
+      "Massimo Ranieri"
+     ],
+     "posizione_fanta": 17,
+     "punteggio": 195,
+     "posizione_festival": 9,
+     "brano": "Lettera di là dal mare",
+     "quotazione": null
+    },
+    {
+     "nome": "Irama",
+     "membri": [
+      "Irama"
+     ],
+     "posizione_fanta": 18,
+     "punteggio": 185,
+     "posizione_festival": 4,
+     "brano": "Ovunque sarai",
+     "quotazione": null
+    },
+    {
+     "nome": "Le Vibrazioni",
+     "membri": [
+      "Le Vibrazioni"
+     ],
+     "posizione_fanta": 18,
+     "punteggio": 185,
+     "posizione_festival": 20,
+     "brano": "Tantissimo",
+     "quotazione": null
+    },
+    {
+     "nome": "Noemi",
+     "membri": [
+      "Noemi"
+     ],
+     "posizione_fanta": 20,
+     "punteggio": 180,
+     "posizione_festival": 12,
+     "brano": "Ti amo non lo so dire",
+     "quotazione": null
+    },
+    {
+     "nome": "Fabrizio Moro",
+     "membri": [
+      "Fabrizio Moro"
+     ],
+     "posizione_fanta": 21,
+     "punteggio": 170,
+     "posizione_festival": 13,
+     "brano": "Sei tu",
+     "quotazione": null
+    },
+    {
+     "nome": "Ana Mena",
+     "membri": [
+      "Ana Mena"
+     ],
+     "posizione_fanta": 22,
+     "punteggio": 165,
+     "posizione_festival": 25,
+     "brano": "Duecentomila ore",
+     "quotazione": null
+    },
+    {
+     "nome": "Matteo Romano",
+     "membri": [
+      "Matteo Romano"
+     ],
+     "posizione_fanta": 23,
+     "punteggio": 150,
+     "posizione_festival": 15,
+     "brano": "Virale",
+     "quotazione": null
+    },
+    {
+     "nome": "Giusy Ferreri",
+     "membri": [
+      "Giusy Ferreri"
+     ],
+     "posizione_fanta": 24,
+     "punteggio": 115,
+     "posizione_festival": 23,
+     "brano": "Miele",
+     "quotazione": null
+    },
+    {
+     "nome": "Giovanni Truppi",
+     "membri": [
+      "Giovanni Truppi"
+     ],
+     "posizione_fanta": 25,
+     "punteggio": 85,
+     "posizione_festival": 18,
+     "brano": "Tuo padre, mia madre, Lucia",
+     "quotazione": null
+    }
+   ]
+  },
+  "2023": {
+   "fonti": [
+    "https://www.smartworld.it/guide/fantasanremo-2023.html",
+    "https://tg24.sky.it/spettacolo/musica/2022/12/28/fantasanremo-2023"
+   ],
+   "squadre": 4212694,
+   "artisti": [
+    {
+     "nome": "Marco Mengoni",
+     "membri": [
+      "Marco Mengoni"
+     ],
+     "posizione_fanta": 1,
+     "punteggio": 670,
+     "posizione_festival": 1,
+     "brano": "Due vite",
+     "quotazione": 26
+    },
+    {
+     "nome": "Sethu",
+     "membri": [
+      "Sethu"
+     ],
+     "posizione_fanta": 2,
+     "punteggio": 500,
+     "posizione_festival": 28,
+     "brano": "Cause perse",
+     "quotazione": 16
+    },
+    {
+     "nome": "Rosa Chemical",
+     "membri": [
+      "Rosa Chemical"
+     ],
+     "posizione_fanta": 3,
+     "punteggio": 460,
+     "posizione_festival": 8,
+     "brano": "Made in Italy",
+     "quotazione": null
+    },
+    {
+     "nome": "Cugini di Campagna",
+     "membri": [
+      "Cugini di Campagna"
+     ],
+     "posizione_fanta": 4,
+     "punteggio": 455,
+     "posizione_festival": 22,
+     "brano": "Lettera 22",
+     "quotazione": null
+    },
+    {
+     "nome": "Colapesce Dimartino",
+     "membri": [
+      "Colapesce Dimartino"
+     ],
+     "posizione_fanta": 5,
+     "punteggio": 396,
+     "posizione_festival": 10,
+     "brano": "Splash",
+     "quotazione": null
+    },
+    {
+     "nome": "Gianluca Grignani",
+     "membri": [
+      "Gianluca Grignani"
+     ],
+     "posizione_fanta": 6,
+     "punteggio": 380,
+     "posizione_festival": 12,
+     "brano": "Quando ti manca il fiato",
+     "quotazione": null
+    },
+    {
+     "nome": "Lazza",
+     "membri": [
+      "Lazza"
+     ],
+     "posizione_fanta": 7,
+     "punteggio": 359,
+     "posizione_festival": 2,
+     "brano": "Cenere",
+     "quotazione": 22
+    },
+    {
+     "nome": "Coma_Cose",
+     "membri": [
+      "Coma_Cose"
+     ],
+     "posizione_fanta": 8,
+     "punteggio": 351,
+     "posizione_festival": 13,
+     "brano": "L'addio",
+     "quotazione": 20
+    },
+    {
+     "nome": "Mr. Rain",
+     "membri": [
+      "Mr. Rain"
+     ],
+     "posizione_fanta": 9,
+     "punteggio": 330,
+     "posizione_festival": 3,
+     "brano": "Supereroi",
+     "quotazione": null
+    },
+    {
+     "nome": "Ultimo",
+     "membri": [
+      "Ultimo"
+     ],
+     "posizione_fanta": 10,
+     "punteggio": 328,
+     "posizione_festival": 4,
+     "brano": "Alba",
+     "quotazione": 27
+    },
+    {
+     "nome": "Tananai",
+     "membri": [
+      "Tananai"
+     ],
+     "posizione_fanta": 11,
+     "punteggio": 325,
+     "posizione_festival": 5,
+     "brano": "Tango",
+     "quotazione": 22
+    },
+    {
+     "nome": "LDA",
+     "membri": [
+      "LDA"
+     ],
+     "posizione_fanta": 12,
+     "punteggio": 313,
+     "posizione_festival": 15,
+     "brano": "Se poi domani",
+     "quotazione": null
+    },
+    {
+     "nome": "Paola & Chiara",
+     "membri": [
+      "Paola & Chiara"
+     ],
+     "posizione_fanta": 13,
+     "punteggio": 296,
+     "posizione_festival": 17,
+     "brano": "Furore",
+     "quotazione": 22
+    },
+    {
+     "nome": "Gianmaria",
+     "membri": [
+      "Gianmaria"
+     ],
+     "posizione_fanta": 14,
+     "punteggio": 281,
+     "posizione_festival": 21,
+     "brano": "Mostro",
+     "quotazione": 17
+    },
+    {
+     "nome": "Ariete",
+     "membri": [
+      "Ariete"
+     ],
+     "posizione_fanta": 15,
+     "punteggio": 278,
+     "posizione_festival": 14,
+     "brano": "Mare di guai",
+     "quotazione": 21
+    },
+    {
+     "nome": "Will",
+     "membri": [
+      "Will"
+     ],
+     "posizione_fanta": 16,
+     "punteggio": 276,
+     "posizione_festival": 26,
+     "brano": "Stupido",
+     "quotazione": 16
+    },
+    {
+     "nome": "Elodie",
+     "membri": [
+      "Elodie"
+     ],
+     "posizione_fanta": 17,
+     "punteggio": 268,
+     "posizione_festival": 9,
+     "brano": "Due",
+     "quotazione": 24
+    },
+    {
+     "nome": "Levante",
+     "membri": [
+      "Levante"
+     ],
+     "posizione_fanta": 18,
+     "punteggio": 265,
+     "posizione_festival": 23,
+     "brano": "Vivo",
+     "quotazione": null
+    },
+    {
+     "nome": "Olly",
+     "membri": [
+      "Olly"
+     ],
+     "posizione_fanta": 19,
+     "punteggio": 263,
+     "posizione_festival": 24,
+     "brano": "Polvere",
+     "quotazione": 16
+    },
+    {
+     "nome": "Madame",
+     "membri": [
+      "Madame"
+     ],
+     "posizione_fanta": 20,
+     "punteggio": 223,
+     "posizione_festival": 7,
+     "brano": "Il bene nel male",
+     "quotazione": 22
+    },
+    {
+     "nome": "Giorgia",
+     "membri": [
+      "Giorgia"
+     ],
+     "posizione_fanta": 21,
+     "punteggio": 205,
+     "posizione_festival": 6,
+     "brano": "Parole dette male",
+     "quotazione": 25
+    },
+    {
+     "nome": "Colla Zio",
+     "membri": [
+      "Colla Zio"
+     ],
+     "posizione_fanta": 22,
+     "punteggio": 202,
+     "posizione_festival": 20,
+     "brano": "Non mi va",
+     "quotazione": 16
+    },
+    {
+     "nome": "Articolo 31",
+     "membri": [
+      "Articolo 31"
+     ],
+     "posizione_fanta": 23,
+     "punteggio": 189,
+     "posizione_festival": 16,
+     "brano": "Un bel viaggio",
+     "quotazione": 21
+    },
+    {
+     "nome": "Mara Sattei",
+     "membri": [
+      "Mara Sattei"
+     ],
+     "posizione_fanta": 24,
+     "punteggio": 178,
+     "posizione_festival": 19,
+     "brano": "Duemilaminuti",
+     "quotazione": null
+    },
+    {
+     "nome": "Modà",
+     "membri": [
+      "Modà"
+     ],
+     "posizione_fanta": 25,
+     "punteggio": 176,
+     "posizione_festival": 11,
+     "brano": "Lasciami",
+     "quotazione": 18
+    },
+    {
+     "nome": "Shari",
+     "membri": [
+      "Shari"
+     ],
+     "posizione_fanta": 26,
+     "punteggio": 165,
+     "posizione_festival": 27,
+     "brano": "Egoista",
+     "quotazione": 17
+    },
+    {
+     "nome": "Leo Gassmann",
+     "membri": [
+      "Leo Gassmann"
+     ],
+     "posizione_fanta": 27,
+     "punteggio": 128,
+     "posizione_festival": 18,
+     "brano": "Terzo cuore",
+     "quotazione": 18
+    },
+    {
+     "nome": "Anna Oxa",
+     "membri": [
+      "Anna Oxa"
+     ],
+     "posizione_fanta": 28,
+     "punteggio": 64,
+     "posizione_festival": 25,
+     "brano": "Sali",
+     "quotazione": 17
+    }
+   ]
+  },
+  "2024": {
+   "fonti": [
+    "https://www.smartworld.it/guide/fantasanremo-2024.html",
+    "https://dilei.it/spettacolo/fantasanremo-2024-regole/1340673/"
+   ],
+   "squadre": 4201022,
+   "artisti": [
+    {
+     "nome": "La Sad",
+     "membri": [
+      "La Sad"
+     ],
+     "posizione_fanta": 1,
+     "punteggio": 486,
+     "posizione_festival": 27,
+     "brano": "Autodistruttivo",
+     "quotazione": 19
+    },
+    {
+     "nome": "Dargen D'Amico",
+     "membri": [
+      "Dargen D'Amico"
+     ],
+     "posizione_fanta": 2,
+     "punteggio": 460,
+     "posizione_festival": 20,
+     "brano": "Onda alta",
+     "quotazione": 22
+    },
+    {
+     "nome": "Angelina Mango",
+     "membri": [
+      "Angelina Mango"
+     ],
+     "posizione_fanta": 3,
+     "punteggio": 420,
+     "posizione_festival": 1,
+     "brano": "La noia",
+     "quotazione": 23
+    },
+    {
+     "nome": "Il Tre",
+     "membri": [
+      "Il Tre"
+     ],
+     "posizione_fanta": 4,
+     "punteggio": 415,
+     "posizione_festival": 12,
+     "brano": "Fragili",
+     "quotazione": 17
+    },
+    {
+     "nome": "BigMama",
+     "membri": [
+      "BigMama"
+     ],
+     "posizione_fanta": 5,
+     "punteggio": 414,
+     "posizione_festival": 22,
+     "brano": "La rabbia non ti basta",
+     "quotazione": 17
+    },
+    {
+     "nome": "Emma",
+     "membri": [
+      "Emma"
+     ],
+     "posizione_fanta": 6,
+     "punteggio": 389,
+     "posizione_festival": 14,
+     "brano": "Apnea",
+     "quotazione": 23
+    },
+    {
+     "nome": "Il Volo",
+     "membri": [
+      "Il Volo"
+     ],
+     "posizione_fanta": 7,
+     "punteggio": 383,
+     "posizione_festival": 8,
+     "brano": "Capolavoro",
+     "quotazione": 20
+    },
+    {
+     "nome": "Negramaro",
+     "membri": [
+      "Negramaro"
+     ],
+     "posizione_fanta": 8,
+     "punteggio": 382,
+     "posizione_festival": 19,
+     "brano": "Ricominciamo tutto",
+     "quotazione": 22
+    },
+    {
+     "nome": "Bnkr44",
+     "membri": [
+      "Bnkr44"
+     ],
+     "posizione_fanta": 9,
+     "punteggio": 359,
+     "posizione_festival": 28,
+     "brano": "Governo punk",
+     "quotazione": 16
+    },
+    {
+     "nome": "Alfa",
+     "membri": [
+      "Alfa"
+     ],
+     "posizione_fanta": 10,
+     "punteggio": 348,
+     "posizione_festival": 10,
+     "brano": "Vai!",
+     "quotazione": 20
+    },
+    {
+     "nome": "Annalisa",
+     "membri": [
+      "Annalisa"
+     ],
+     "posizione_fanta": 11,
+     "punteggio": 335,
+     "posizione_festival": 3,
+     "brano": "Sinceramente",
+     "quotazione": 23
+    },
+    {
+     "nome": "Renga e Nek",
+     "membri": [
+      "Francesco Renga",
+      "Nek"
+     ],
+     "posizione_fanta": 12,
+     "punteggio": 334,
+     "posizione_festival": 25,
+     "brano": "Pazzo di te",
+     "quotazione": 20
+    },
+    {
+     "nome": "Maninni",
+     "membri": [
+      "Maninni"
+     ],
+     "posizione_fanta": 13,
+     "punteggio": 333,
+     "posizione_festival": 26,
+     "brano": "Spettacolare",
+     "quotazione": 17
+    },
+    {
+     "nome": "Loredana Bertè",
+     "membri": [
+      "Loredana Bertè"
+     ],
+     "posizione_fanta": 14,
+     "punteggio": 327,
+     "posizione_festival": 7,
+     "brano": "Pazza",
+     "quotazione": 18
+    },
+    {
+     "nome": "Mr. Rain",
+     "membri": [
+      "Mr. Rain"
+     ],
+     "posizione_fanta": 15,
+     "punteggio": 314,
+     "posizione_festival": 17,
+     "brano": "Due altalene",
+     "quotazione": 21
+    },
+    {
+     "nome": "Diodato",
+     "membri": [
+      "Diodato"
+     ],
+     "posizione_fanta": 16,
+     "punteggio": 313,
+     "posizione_festival": 13,
+     "brano": "Ti muovi",
+     "quotazione": 21
+    },
+    {
+     "nome": "The Kolors",
+     "membri": [
+      "The Kolors"
+     ],
+     "posizione_fanta": 16,
+     "punteggio": 313,
+     "posizione_festival": 16,
+     "brano": "Un ragazzo una ragazza",
+     "quotazione": 22
+    },
+    {
+     "nome": "Sangiovanni",
+     "membri": [
+      "Sangiovanni"
+     ],
+     "posizione_fanta": 18,
+     "punteggio": 310,
+     "posizione_festival": 29,
+     "brano": "Finiscimi",
+     "quotazione": 21
+    },
+    {
+     "nome": "Ghali",
+     "membri": [
+      "Ghali"
+     ],
+     "posizione_fanta": 19,
+     "punteggio": 305,
+     "posizione_festival": 4,
+     "brano": "Casa mia",
+     "quotazione": 20
+    },
+    {
+     "nome": "Ricchi e Poveri",
+     "membri": [
+      "Ricchi e Poveri"
+     ],
+     "posizione_fanta": 20,
+     "punteggio": 303,
+     "posizione_festival": 21,
+     "brano": "Ma non tutta la vita",
+     "quotazione": 18
+    },
+    {
+     "nome": "Rose Villain",
+     "membri": [
+      "Rose Villain"
+     ],
+     "posizione_fanta": 21,
+     "punteggio": 299,
+     "posizione_festival": 23,
+     "brano": "Click boom!",
+     "quotazione": 19
+    },
+    {
+     "nome": "Geolier",
+     "membri": [
+      "Geolier"
+     ],
+     "posizione_fanta": 22,
+     "punteggio": 290,
+     "posizione_festival": 2,
+     "brano": "I p' me, tu p' te",
+     "quotazione": 22
+    },
+    {
+     "nome": "Fred De Palma",
+     "membri": [
+      "Fred De Palma"
+     ],
+     "posizione_fanta": 23,
+     "punteggio": 280,
+     "posizione_festival": 30,
+     "brano": "Il cielo non ci vuole",
+     "quotazione": 18
+    },
+    {
+     "nome": "Santi Francesi",
+     "membri": [
+      "Santi Francesi"
+     ],
+     "posizione_fanta": 24,
+     "punteggio": 269,
+     "posizione_festival": 18,
+     "brano": "L'amore in bocca",
+     "quotazione": 16
+    },
+    {
+     "nome": "Mahmood",
+     "membri": [
+      "Mahmood"
+     ],
+     "posizione_fanta": 25,
+     "punteggio": 259,
+     "posizione_festival": 6,
+     "brano": "Tuta gold",
+     "quotazione": 21
+    },
+    {
+     "nome": "Fiorella Mannoia",
+     "membri": [
+      "Fiorella Mannoia"
+     ],
+     "posizione_fanta": 26,
+     "punteggio": 250,
+     "posizione_festival": 15,
+     "brano": "Mariposa",
+     "quotazione": 20
+    },
+    {
+     "nome": "Gazzelle",
+     "membri": [
+      "Gazzelle"
+     ],
+     "posizione_fanta": 27,
+     "punteggio": 196,
+     "posizione_festival": 11,
+     "brano": "Tutto qui",
+     "quotazione": 19
+    },
+    {
+     "nome": "Irama",
+     "membri": [
+      "Irama"
+     ],
+     "posizione_fanta": 28,
+     "punteggio": 195,
+     "posizione_festival": 5,
+     "brano": "Tu no",
+     "quotazione": 19
+    },
+    {
+     "nome": "Alessandra Amoroso",
+     "membri": [
+      "Alessandra Amoroso"
+     ],
+     "posizione_fanta": 29,
+     "punteggio": 174,
+     "posizione_festival": 9,
+     "brano": "Fino a qui",
+     "quotazione": 23
+    },
+    {
+     "nome": "Clara",
+     "membri": [
+      "Clara"
+     ],
+     "posizione_fanta": 30,
+     "punteggio": 147,
+     "posizione_festival": 24,
+     "brano": "Diamanti grezzi",
+     "quotazione": 16
+    }
+   ]
+  },
+  "2025": {
+   "fonti": [
+    "https://www.ilfattoquotidiano.it/2025/02/17/fantasanremo-2025-classifica-finale-ufficiale/7880892/",
+    "https://www.open.online/2024/12/26/fantasanremo-2025-big-quotazioni-baudi/"
+   ],
+   "squadre": 5096123,
+   "artisti": [
+    {
+     "nome": "Olly",
+     "membri": [
+      "Olly"
+     ],
+     "posizione_fanta": 1,
+     "punteggio": 475,
+     "posizione_festival": 1,
+     "brano": "Balorda nostalgia",
+     "quotazione": 17
+    },
+    {
+     "nome": "Lucio Corsi",
+     "membri": [
+      "Lucio Corsi"
+     ],
+     "posizione_fanta": 2,
+     "punteggio": 440,
+     "posizione_festival": 2,
+     "brano": "Volevo essere un duro",
+     "quotazione": 12
+    },
+    {
+     "nome": "Sarah Toscano",
+     "membri": [
+      "Sarah Toscano"
+     ],
+     "posizione_fanta": 3,
+     "punteggio": 437,
+     "posizione_festival": 16,
+     "brano": "Amarcord",
+     "quotazione": 12
+    },
+    {
+     "nome": "Brunori Sas",
+     "membri": [
+      "Brunori Sas"
+     ],
+     "posizione_fanta": 4,
+     "punteggio": 375,
+     "posizione_festival": 3,
+     "brano": "L'albero delle noci",
+     "quotazione": 14
+    },
+    {
+     "nome": "Marcella Bella",
+     "membri": [
+      "Marcella Bella"
+     ],
+     "posizione_fanta": 5,
+     "punteggio": 345,
+     "posizione_festival": 29,
+     "brano": "Pelle diamante",
+     "quotazione": 12
+    },
+    {
+     "nome": "Shablo con Guè, Joshua e Tormento",
+     "membri": [
+      "Shablo",
+      "Guè",
+      "Joshua",
+      "Tormento"
+     ],
+     "posizione_fanta": 5,
+     "punteggio": 345,
+     "posizione_festival": 18,
+     "brano": "La mia parola",
+     "quotazione": 13
+    },
+    {
+     "nome": "The Kolors",
+     "membri": [
+      "The Kolors"
+     ],
+     "posizione_fanta": 7,
+     "punteggio": 303,
+     "posizione_festival": 14,
+     "brano": "Tu con chi fai l'amore",
+     "quotazione": 15
+    },
+    {
+     "nome": "Coma_Cose",
+     "membri": [
+      "Coma_Cose"
+     ],
+     "posizione_fanta": 8,
+     "punteggio": 298,
+     "posizione_festival": 10,
+     "brano": "Cuoricini",
+     "quotazione": 16
+    },
+    {
+     "nome": "Francesco Gabbani",
+     "membri": [
+      "Francesco Gabbani"
+     ],
+     "posizione_fanta": 9,
+     "punteggio": 289,
+     "posizione_festival": 8,
+     "brano": "Viva la vita",
+     "quotazione": 17
+    },
+    {
+     "nome": "Giorgia",
+     "membri": [
+      "Giorgia"
+     ],
+     "posizione_fanta": 10,
+     "punteggio": 280,
+     "posizione_festival": 6,
+     "brano": "La cura per me",
+     "quotazione": 18
+    },
+    {
+     "nome": "Achille Lauro",
+     "membri": [
+      "Achille Lauro"
+     ],
+     "posizione_fanta": 11,
+     "punteggio": 257,
+     "posizione_festival": 7,
+     "brano": "Incoscienti giovani",
+     "quotazione": 18
+    },
+    {
+     "nome": "Simone Cristicchi",
+     "membri": [
+      "Simone Cristicchi"
+     ],
+     "posizione_fanta": 12,
+     "punteggio": 250,
+     "posizione_festival": 5,
+     "brano": "Quando sarai piccola",
+     "quotazione": 13
+    },
+    {
+     "nome": "Willie Peyote",
+     "membri": [
+      "Willie Peyote"
+     ],
+     "posizione_fanta": 13,
+     "punteggio": 249,
+     "posizione_festival": 19,
+     "brano": "Grazie ma no grazie",
+     "quotazione": 14
+    },
+    {
+     "nome": "Serena Brancale",
+     "membri": [
+      "Serena Brancale"
+     ],
+     "posizione_fanta": 14,
+     "punteggio": 228,
+     "posizione_festival": 21,
+     "brano": "Anema e core",
+     "quotazione": 13
+    },
+    {
+     "nome": "Modà",
+     "membri": [
+      "Modà"
+     ],
+     "posizione_fanta": 15,
+     "punteggio": 227,
+     "posizione_festival": 22,
+     "brano": "Non ti dimentico",
+     "quotazione": 12
+    },
+    {
+     "nome": "Rocco Hunt",
+     "membri": [
+      "Rocco Hunt"
+     ],
+     "posizione_fanta": 16,
+     "punteggio": 226,
+     "posizione_festival": 15,
+     "brano": "Mille vote ancora",
+     "quotazione": 13
+    },
+    {
+     "nome": "Gaia",
+     "membri": [
+      "Gaia"
+     ],
+     "posizione_fanta": 17,
+     "punteggio": 212,
+     "posizione_festival": 26,
+     "brano": "Chiamo io chiami tu",
+     "quotazione": 15
+    },
+    {
+     "nome": "Noemi",
+     "membri": [
+      "Noemi"
+     ],
+     "posizione_fanta": 18,
+     "punteggio": 210,
+     "posizione_festival": 13,
+     "brano": "Se t'innamori muori",
+     "quotazione": 16
+    },
+    {
+     "nome": "Tony Effe",
+     "membri": [
+      "Tony Effe"
+     ],
+     "posizione_fanta": 18,
+     "punteggio": 210,
+     "posizione_festival": 28,
+     "brano": "Damme 'na mano",
+     "quotazione": 15
+    },
+    {
+     "nome": "Bresh",
+     "membri": [
+      "Bresh"
+     ],
+     "posizione_fanta": 20,
+     "punteggio": 205,
+     "posizione_festival": 11,
+     "brano": "La tana del granchio",
+     "quotazione": 13
+    },
+    {
+     "nome": "Fedez",
+     "membri": [
+      "Fedez"
+     ],
+     "posizione_fanta": 21,
+     "punteggio": 195,
+     "posizione_festival": 4,
+     "brano": "Battito",
+     "quotazione": 17
+    },
+    {
+     "nome": "Irama",
+     "membri": [
+      "Irama"
+     ],
+     "posizione_fanta": 22,
+     "punteggio": 171,
+     "posizione_festival": 9,
+     "brano": "Lentamente",
+     "quotazione": 16
+    },
+    {
+     "nome": "Elodie",
+     "membri": [
+      "Elodie"
+     ],
+     "posizione_fanta": 23,
+     "punteggio": 152,
+     "posizione_festival": 12,
+     "brano": "Dimenticarsi alle 7",
+     "quotazione": 18
+    },
+    {
+     "nome": "Clara",
+     "membri": [
+      "Clara"
+     ],
+     "posizione_fanta": 24,
+     "punteggio": 149,
+     "posizione_festival": 24,
+     "brano": "Febbre",
+     "quotazione": 15
+    },
+    {
+     "nome": "Rkomi",
+     "membri": [
+      "Rkomi"
+     ],
+     "posizione_fanta": 25,
+     "punteggio": 146,
+     "posizione_festival": 25,
+     "brano": "Il ritmo delle cose",
+     "quotazione": 13
+    },
+    {
+     "nome": "Joan Thiele",
+     "membri": [
+      "Joan Thiele"
+     ],
+     "posizione_fanta": 26,
+     "punteggio": 136,
+     "posizione_festival": 20,
+     "brano": "Eco",
+     "quotazione": 12
+    },
+    {
+     "nome": "Massimo Ranieri",
+     "membri": [
+      "Massimo Ranieri"
+     ],
+     "posizione_fanta": 27,
+     "punteggio": 130,
+     "posizione_festival": 23,
+     "brano": "Tra le mani un cuore",
+     "quotazione": 13
+    },
+    {
+     "nome": "Rose Villain",
+     "membri": [
+      "Rose Villain"
+     ],
+     "posizione_fanta": 28,
+     "punteggio": 128,
+     "posizione_festival": 17,
+     "brano": "Fuorilegge",
+     "quotazione": 15
+    },
+    {
+     "nome": "Francesca Michielin",
+     "membri": [
+      "Francesca Michielin"
+     ],
+     "posizione_fanta": 29,
+     "punteggio": 109,
+     "posizione_festival": 27,
+     "brano": "Fango in paradiso",
+     "quotazione": 14
+    }
+   ]
+  },
+  "2026": {
+   "fonti": [
+    "https://www.greenme.it/?p=1363136",
+    "https://www.smartworld.it/guide/fantasanremo-2026.html",
+    "https://www.lapresse.it/spettacoli/2026/03/01/sanremo-2026-la-classifica-finale-tutte-le-posizioni/"
+   ],
+   "squadre": 4021544,
+   "artisti": [
+    {
+     "nome": "LDA & Aka 7even",
+     "membri": [
+      "LDA",
+      "Aka 7even"
+     ],
+     "posizione_fanta": 1,
+     "punteggio": 780,
+     "posizione_festival": 11,
+     "brano": "Poesie clandestine",
+     "quotazione": 15
+    },
+    {
+     "nome": "Bambole di Pezza",
+     "membri": [
+      "Bambole di Pezza"
+     ],
+     "posizione_fanta": 2,
+     "punteggio": 570,
+     "posizione_festival": 13,
+     "brano": "Resta con me",
+     "quotazione": 14
+    },
+    {
+     "nome": "Sal Da Vinci",
+     "membri": [
+      "Sal Da Vinci"
+     ],
+     "posizione_fanta": 3,
+     "punteggio": 520,
+     "posizione_festival": 1,
+     "brano": "Per sempre sì",
+     "quotazione": 13
+    },
+    {
+     "nome": "Samurai Jay",
+     "membri": [
+      "Samurai Jay"
+     ],
+     "posizione_fanta": 4,
+     "punteggio": 512,
+     "posizione_festival": 17,
+     "brano": "Ossessione",
+     "quotazione": 14
+    },
+    {
+     "nome": "Dargen D'Amico",
+     "membri": [
+      "Dargen D'Amico"
+     ],
+     "posizione_fanta": 5,
+     "punteggio": 484,
+     "posizione_festival": 27,
+     "brano": "Ai Ai",
+     "quotazione": 16
+    },
+    {
+     "nome": "Ditonellapiaga",
+     "membri": [
+      "Ditonellapiaga"
+     ],
+     "posizione_fanta": 6,
+     "punteggio": 460,
+     "posizione_festival": 3,
+     "brano": "Che fastidio!",
+     "quotazione": 13
+    },
+    {
+     "nome": "Elettra Lamborghini",
+     "membri": [
+      "Elettra Lamborghini"
+     ],
+     "posizione_fanta": 7,
+     "punteggio": 427,
+     "posizione_festival": 26,
+     "brano": "Voilà",
+     "quotazione": 14
+    },
+    {
+     "nome": "Eddie Brock",
+     "membri": [
+      "Eddie Brock"
+     ],
+     "posizione_fanta": 8,
+     "punteggio": 420,
+     "posizione_festival": 30,
+     "brano": "Avvoltoi",
+     "quotazione": 14
+    },
+    {
+     "nome": "J-Ax",
+     "membri": [
+      "J-Ax"
+     ],
+     "posizione_fanta": 9,
+     "punteggio": 411,
+     "posizione_festival": 15,
+     "brano": "Italia starter pack",
+     "quotazione": 13
+    },
+    {
+     "nome": "Sayf",
+     "membri": [
+      "Sayf"
+     ],
+     "posizione_fanta": 10,
+     "punteggio": 405,
+     "posizione_festival": 2,
+     "brano": "Tu mi piaci tanto",
+     "quotazione": 13
+    },
+    {
+     "nome": "Leo Gassmann",
+     "membri": [
+      "Leo Gassmann"
+     ],
+     "posizione_fanta": 11,
+     "punteggio": 366,
+     "posizione_festival": 28,
+     "brano": "Naturale",
+     "quotazione": 14
+    },
+    {
+     "nome": "Ermal Meta",
+     "membri": [
+      "Ermal Meta"
+     ],
+     "posizione_fanta": 12,
+     "punteggio": 344,
+     "posizione_festival": 8,
+     "brano": "Stella stellina",
+     "quotazione": 16
+    },
+    {
+     "nome": "Arisa",
+     "membri": [
+      "Arisa"
+     ],
+     "posizione_fanta": 13,
+     "punteggio": 325,
+     "posizione_festival": 4,
+     "brano": "Magica favola",
+     "quotazione": 16
+    },
+    {
+     "nome": "Malika Ayane",
+     "membri": [
+      "Malika Ayane"
+     ],
+     "posizione_fanta": 14,
+     "punteggio": 298,
+     "posizione_festival": 19,
+     "brano": "Animali notturni",
+     "quotazione": 15
+    },
+    {
+     "nome": "Fulminacci",
+     "membri": [
+      "Fulminacci"
+     ],
+     "posizione_fanta": 15,
+     "punteggio": 282,
+     "posizione_festival": 7,
+     "brano": "Stupida sfortuna",
+     "quotazione": 14
+    },
+    {
+     "nome": "Serena Brancale",
+     "membri": [
+      "Serena Brancale"
+     ],
+     "posizione_fanta": 16,
+     "punteggio": 266,
+     "posizione_festival": 9,
+     "brano": "Qui con me",
+     "quotazione": 15
+    },
+    {
+     "nome": "Fedez & Marco Masini",
+     "membri": [
+      "Fedez",
+      "Marco Masini"
+     ],
+     "posizione_fanta": 17,
+     "punteggio": 240,
+     "posizione_festival": 5,
+     "brano": "Male necessario",
+     "quotazione": 17
+    },
+    {
+     "nome": "Luchè",
+     "membri": [
+      "Luchè"
+     ],
+     "posizione_fanta": 18,
+     "punteggio": 237,
+     "posizione_festival": 12,
+     "brano": "Labirinto",
+     "quotazione": 15
+    },
+    {
+     "nome": "Levante",
+     "membri": [
+      "Levante"
+     ],
+     "posizione_fanta": 19,
+     "punteggio": 218,
+     "posizione_festival": 14,
+     "brano": "Sei tu",
+     "quotazione": 15
+    },
+    {
+     "nome": "Enrico Nigiotti",
+     "membri": [
+      "Enrico Nigiotti"
+     ],
+     "posizione_fanta": 20,
+     "punteggio": 211,
+     "posizione_festival": 20,
+     "brano": "Ogni volta che non so volare",
+     "quotazione": 13
+    },
+    {
+     "nome": "Tommaso Paradiso",
+     "membri": [
+      "Tommaso Paradiso"
+     ],
+     "posizione_fanta": 21,
+     "punteggio": 208,
+     "posizione_festival": 10,
+     "brano": "I romantici",
+     "quotazione": 17
+    },
+    {
+     "nome": "Michele Bravi",
+     "membri": [
+      "Michele Bravi"
+     ],
+     "posizione_fanta": 22,
+     "punteggio": 207,
+     "posizione_festival": 22,
+     "brano": "Prima o poi",
+     "quotazione": 15
+    },
+    {
+     "nome": "Maria Antonietta & Colombre",
+     "membri": [
+      "Maria Antonietta",
+      "Colombre"
+     ],
+     "posizione_fanta": 23,
+     "punteggio": 199,
+     "posizione_festival": 21,
+     "brano": "La felicità e basta",
+     "quotazione": 13
+    },
+    {
+     "nome": "Mara Sattei",
+     "membri": [
+      "Mara Sattei"
+     ],
+     "posizione_fanta": 24,
+     "punteggio": 198,
+     "posizione_festival": 29,
+     "brano": "Le cose che non sai di me",
+     "quotazione": 14
+    },
+    {
+     "nome": "Nayt",
+     "membri": [
+      "Nayt"
+     ],
+     "posizione_fanta": 25,
+     "punteggio": 175,
+     "posizione_festival": 6,
+     "brano": "Prima che",
+     "quotazione": 14
+    },
+    {
+     "nome": "Patty Pravo",
+     "membri": [
+      "Patty Pravo"
+     ],
+     "posizione_fanta": 26,
+     "punteggio": 173,
+     "posizione_festival": 24,
+     "brano": "Opera",
+     "quotazione": 13
+    },
+    {
+     "nome": "Tredici Pietro",
+     "membri": [
+      "Tredici Pietro"
+     ],
+     "posizione_fanta": 27,
+     "punteggio": 164,
+     "posizione_festival": 16,
+     "brano": "Uomo che cade",
+     "quotazione": 13
+    },
+    {
+     "nome": "Francesco Renga",
+     "membri": [
+      "Francesco Renga"
+     ],
+     "posizione_fanta": 28,
+     "punteggio": 135,
+     "posizione_festival": 23,
+     "brano": "Il meglio di me",
+     "quotazione": 13
+    },
+    {
+     "nome": "Raf",
+     "membri": [
+      "Raf"
+     ],
+     "posizione_fanta": 29,
+     "punteggio": 130,
+     "posizione_festival": 18,
+     "brano": "Ora e per sempre",
+     "quotazione": 13
+    },
+    {
+     "nome": "Chiello",
+     "membri": [
+      "Chiello"
+     ],
+     "posizione_fanta": 30,
+     "punteggio": 80,
+     "posizione_festival": 25,
+     "brano": "Ti penso sempre",
+     "quotazione": 13
+    }
+   ]
+  }
+ }
+}
