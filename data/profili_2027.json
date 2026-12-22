@@ -1,11 +1,12 @@
 {
- "nota": "Schede scritte per l'app. Foto da Wikimedia Commons, ritagliate in 4:5 e ridimensionate (Jalisse, Paola & Chiara: bordi sfocati aggiunti). foto null = nessuna foto con licenza libera trovata al 2026-12-22.",
+ "nota": "Schede scritte per l'app. Foto da Wikimedia Commons, ritagliate in 4:5 e ridimensionate (Jalisse, Paola & Chiara: bordi sfocati aggiunti). foto null = nessuna foto con licenza libera trovata al 2026-12-22. In quel caso spotify = pagina ufficiale, mostrata su clic con il riquadro di Spotify.",
  "artisti": {
   "1": {
    "nome": "22simba",
    "bio": "Rapper di Saronno, vero nome Andrea Meazza. Basi che pescano da jazz, soul e gospel, collaborazioni con Guè e Tedua; è la sua prima volta all'Ariston.",
    "genere": "Hip hop, trap",
-   "foto": null
+   "foto": null,
+   "spotify": "4Xsf5hhfIyhTgiVymlPLA7"
   },
   "2": {
    "nome": "Achille Lauro",
@@ -59,7 +60,8 @@
    "nome": "Centomilacarie",
    "bio": "Simone Colamussi, cantautore nato a Castellanza nel 2004. Ha cominciato dal violino a cinque anni, poi chitarra e pianoforte.",
    "genere": "Cantautorato",
-   "foto": null
+   "foto": null,
+   "spotify": "0SqAMjiB62nTuKn7DHctSa"
   },
   "7": {
    "nome": "Diodato",
@@ -101,7 +103,8 @@
    "nome": "Fresh Mula",
    "bio": "Omar Gueye, rapper bergamasco di origini senegalesi. Rap suonato, con jazz e funk nelle basi e un immaginario visivo molto curato.",
    "genere": "Rap, jazz",
-   "foto": null
+   "foto": null,
+   "spotify": "6IwmCDDOJfupZ9uDvSwfPe"
   },
   "11": {
    "nome": "Gaia",
@@ -155,7 +158,8 @@
    "nome": "Lumiero",
    "bio": "Luca Benetta, cantautore milanese del quartiere Barona. Ha pubblicato nel 2025 l'esordio \"Il primo grande disco di Lumiero\".",
    "genere": "Cantautorato",
-   "foto": null
+   "foto": null,
+   "spotify": "3LzPMUrVGBa352z5KZiubQ"
   },
   "16": {
    "nome": "Paola & Chiara",
@@ -173,7 +177,8 @@
    "nome": "Primogenito",
    "bio": "Gabriele Tosti, romano classe 2004. È arrivato tra i Big passando dalla finale di Sarà Sanremo.",
    "genere": null,
-   "foto": null
+   "foto": null,
+   "spotify": "5kFvZ6VFcWQehxrg2PI8Ce"
   },
   "18": {
    "nome": "Rose Villain",
@@ -203,7 +208,8 @@
    "nome": "Santamarea",
    "bio": "Trio di Carini, in provincia di Palermo: Stella e Michele Gelardi con Noemi Orlando. Sono tra i Big grazie a Sarà Sanremo.",
    "genere": null,
-   "foto": null
+   "foto": null,
+   "spotify": "016AD2neE2X7e0ChuREr4o"
   },
   "21": {
    "nome": "Sarah Toscano",
@@ -233,7 +239,8 @@
    "nome": "Tamango",
    "bio": "Progetto torinese nato tra i banchi di un liceo nel 2018 e cresciuto fino a diventare un collettivo di decine di persone.",
    "genere": null,
-   "foto": null
+   "foto": null,
+   "spotify": "79JhRQjYrn1UA8GY3SWVwI"
   },
   "24": {
    "nome": "Tananai",

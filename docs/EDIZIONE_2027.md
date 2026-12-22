@@ -39,6 +39,8 @@ Prezzi, filtri, controllo del budget e squadra suggerita entro il budget si atti
 - `data/popolarita.json`: visite mensili alle voci di it.wikipedia (`scripts/fetch_popolarita.py`).
 - `data/profili_2027.json`: biografia, genere e foto con autore e licenza. 18 foto da Wikimedia Commons;
   per 7 artisti non ne esiste una libera (`foto: null`) e il sito mostra un cartellone con il nome.
+  Il campo `spotify` apre su clic il riquadro ufficiale con la loro foto. Per usare una foto avuta da
+  chi ne ha i diritti: file 640x800 in `frontend/public/artisti/` e campo `foto` compilato.
 - `data/tratti.json`: generi e altri tratti, usati solo dall'analisi a ritroso.
 
 ## Modello

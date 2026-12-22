@@ -25,6 +25,7 @@ class ArtistaBase(BaseModel):
     genere: str | None = None
     bio: str | None = None
     foto: CreditoFoto | None = None
+    spotify: str | None = None
 
 
 class Artista(ArtistaBase):

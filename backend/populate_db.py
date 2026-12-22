@@ -46,6 +46,7 @@ def popola() -> dict[str, int]:
                     genere=scheda["genere"],
                     bio=scheda["bio"],
                     foto=foto or None,
+                    spotify=scheda.get("spotify"),
                 )
             )
             conteggi["artisti"] += 1

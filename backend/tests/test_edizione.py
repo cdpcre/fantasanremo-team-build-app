@@ -73,6 +73,7 @@ def test_profili_completi_e_foto_con_crediti():
         scheda = profili()[str(artista["id"])]
         assert scheda["nome"] == artista["nome"]
         assert scheda["bio"]
+        assert scheda["foto"] or scheda["spotify"]
         if scheda["foto"]:
             assert all(scheda["foto"][k] for k in ("autore", "licenza", "licenza_url", "fonte"))
             assert (pubblica / scheda["foto"]["url"].lstrip("/")).is_file()

@@ -17,6 +17,7 @@ class Artista(Base):
     image_url = Column(String, nullable=True)  # foto con licenza libera; NULL se non ne esiste una
     genere = Column(String, nullable=True)
     bio = Column(Text, nullable=True)
+    spotify = Column(String, nullable=True)  # id della pagina ufficiale, solo se manca la foto
     foto = Column(JSON, nullable=True)  # crediti: autore, licenza, licenza_url, fonte
 
     # Relationships

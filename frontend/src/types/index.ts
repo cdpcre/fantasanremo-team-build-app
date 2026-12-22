@@ -10,6 +10,8 @@ export interface Artista {
   image_url?: string | null
   genere?: string | null
   bio?: string | null
+  /** Id della pagina Spotify ufficiale, presente solo se manca una foto con licenza libera. */
+  spotify?: string | null
   foto?: { autore: string; licenza: string; licenza_url: string; fonte: string } | null
 }
 

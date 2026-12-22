@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getArtista } from '@/api'
 import BarreTratti from '@/components/BarreTratti'
+import FotoSpotify from '@/components/FotoSpotify'
 import Ritratto from '@/components/Ritratto'
 import Voto from '@/components/Voto'
 import type { ArtistaWithStorico, EdizioneFantaSanremo, Predizione } from '@/types'
@@ -83,6 +84,7 @@ export default function StoricoPage() {
                 <a href={foto.licenza_url} className="underline">{foto.licenza}</a>, ritagliata
               </p>
             )}
+            {!foto && artista.spotify && <FotoSpotify key={artista.id} id={artista.spotify} nome={artista.nome} />}
             {artista.bio && <p className="mt-4 text-lg leading-relaxed">{artista.bio}</p>}
             <dl className="mt-6 space-y-3">
               {dati.map(([nome, valore]) => (

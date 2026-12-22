@@ -70,6 +70,13 @@ describe('pagina artista', () => {
     expect(screen.getByText(/Nessuna edizione/)).toBeInTheDocument()
   })
 
+  it('senza foto libera carica il riquadro di Spotify solo su clic', async () => {
+    await apri({ image_url: null, foto: null, spotify: 'abc' })
+    expect(document.querySelector('iframe')).toBeNull()
+    await userEvent.click(screen.getByText('Mostra foto e brani'))
+    expect(screen.getByTitle('Artista & Amici su Spotify')).toHaveAttribute('src', 'https://open.spotify.com/embed/artist/abc')
+  })
+
   it('porta l\'artista nella squadra', async () => {
     await apri()
     await userEvent.click(screen.getByText('Aggiungi alla squadra'))
