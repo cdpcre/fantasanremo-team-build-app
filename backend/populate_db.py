@@ -9,7 +9,7 @@ Uso: cd backend && uv run python populate_db.py
 import re
 
 from database import Base, SessionLocal, engine
-from edizione import anagrafica, edizioni, previsioni, roster
+from edizione import anagrafica, edizioni, previsioni, profili, roster
 from models import Artista, EdizioneFantaSanremo, Predizione
 
 
@@ -31,6 +31,8 @@ def popola() -> dict[str, int]:
         for voce in roster()["artisti"]:
             membri = voce.get("membri") or [voce["nome"]]
             info = anagrafica().get(membri[0], {})
+            scheda = profili()[str(voce["id"])]
+            foto = dict(scheda["foto"] or {})
             db.add(
                 Artista(
                     id=voce["id"],
@@ -40,7 +42,10 @@ def popola() -> dict[str, int]:
                     profilo=profilo(info),
                     anno_nascita=info.get("anno_nascita"),
                     debuttante=voce["debuttante"],
-                    image_url=voce.get("image_url"),
+                    image_url=foto.pop("url", None),
+                    genere=scheda["genere"],
+                    bio=scheda["bio"],
+                    foto=foto or None,
                 )
             )
             conteggi["artisti"] += 1

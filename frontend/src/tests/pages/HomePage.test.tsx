@@ -1,63 +1,56 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import HomePage from '@/pages/HomePage'
 import * as api from '@/api'
-import { mockEdizione, mockEdizioneSenzaPrezzi } from '../mockData'
+import { gradini } from '@/utils/gradini'
+import { mockArtistiWithPred, mockEdizione, mockEdizioneSenzaPrezzi } from '../mockData'
 
 vi.mock('@/api')
 
-const mockGetEdizione = vi.mocked(api.getEdizione)
-
 const apri = async () => {
   render(<MemoryRouter><HomePage /></MemoryRouter>)
-  await screen.findByText('Edizione 2027')
+  await screen.findByRole('heading', { level: 1 })
+  await screen.findByText('Annalisa')
 }
 
 describe('HomePage', () => {
   beforeEach(() => {
-    mockGetEdizione.mockResolvedValue(mockEdizione)
+    vi.mocked(api.getEdizione).mockResolvedValue(mockEdizione)
+    vi.mocked(api.getArtisti).mockResolvedValue(mockArtistiWithPred)
   })
 
-  it('mostra i dati dell\'edizione', async () => {
+  it('mette sulla scala tutti gli artisti, dal punteggio più alto', async () => {
     await apri()
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Team Builder 2027!')
-    expect(screen.getByText('25')).toBeInTheDocument()
-    expect(screen.getByText('100')).toBeInTheDocument()
-    expect(screen.getByText('16-20')).toBeInTheDocument()
-    expect(screen.getByText('febbraio 2027')).toBeInTheDocument()
-    expect(screen.getByText('Regolamento 2027')).toBeInTheDocument()
+    const link = screen.getAllByRole('link').filter(a => a.getAttribute('href')?.startsWith('/storico/'))
+    expect(link).toHaveLength(mockArtistiWithPred.length)
+    expect(link[0]).toHaveAttribute('href', '/storico/1')
+    expect(link[1]).toHaveAttribute('href', '/storico/2')
+  })
+
+  it('25 artisti riempiono esattamente cinque gradini', () => {
+    const venticinque = Array.from({ length: 25 }, (_, i) => i)
+    expect(gradini(venticinque, [1, 3, 5, 7, 9]).map(r => r.length)).toEqual([1, 3, 5, 7, 9])
+    expect(gradini([...venticinque, 25], [1, 3, 5, 7, 9]).flat()).toHaveLength(26)
+  })
+
+  it('mostra regole e albo d\'oro', async () => {
+    await apri()
+    expect(screen.getByText('Baudi per tutta la squadra')).toBeInTheDocument()
+    const riga = within(screen.getByText('LDA & Aka 7even').closest('tr')!)
+    expect(riga.getByText('780')).toBeInTheDocument()
+    expect(riga.getByText('4.021.544')).toBeInTheDocument()
   })
 
   it('segnala il budget non ancora pubblicato', async () => {
-    mockGetEdizione.mockResolvedValue(mockEdizioneSenzaPrezzi)
+    vi.mocked(api.getEdizione).mockResolvedValue(mockEdizioneSenzaPrezzi)
     await apri()
-    expect(screen.getByText('n.d.')).toBeInTheDocument()
     expect(screen.getByText('Non ancora pubblicato')).toBeInTheDocument()
-  })
-
-  it('mostra l\'albo d\'oro con un solo record', async () => {
-    await apri()
-    expect(screen.getByText('LDA & Aka 7even').closest('tr')).toHaveTextContent('Record780')
-    expect(screen.getByText('4.021.544')).toBeInTheDocument()
-    expect(screen.getAllByText('Record')).toHaveLength(1)
-  })
-
-  it('dichiara quanto valgono le previsioni', async () => {
-    await apri()
-    expect(screen.getByText('168')).toBeInTheDocument()
-    expect(screen.getByText(/correlazione con la classifica reale è 0,21/)).toBeInTheDocument()
-  })
-
-  it('collega artisti e team builder', async () => {
-    await apri()
-    expect(screen.getByText('Lista Artisti').closest('a')).toHaveAttribute('href', '/artisti')
-    expect(screen.getByText('Team Builder').closest('a')).toHaveAttribute('href', '/team-builder')
   })
 
   it('avvisa se i dati non si caricano', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    mockGetEdizione.mockRejectedValue(new Error('giù'))
+    vi.mocked(api.getEdizione).mockRejectedValue(new Error('giù'))
     render(<MemoryRouter><HomePage /></MemoryRouter>)
     expect(await screen.findByText(/Impossibile caricare/)).toBeInTheDocument()
   })

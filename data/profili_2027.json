@@ -1,0 +1,263 @@
+{
+ "nota": "Schede scritte per l'app. Foto da Wikimedia Commons, ritagliate in 4:5 e ridimensionate (Jalisse, Paola & Chiara: bordi sfocati aggiunti). foto null = nessuna foto con licenza libera trovata al 2026-12-22.",
+ "artisti": {
+  "1": {
+   "nome": "22simba",
+   "bio": "Rapper di Saronno, vero nome Andrea Meazza. Basi che pescano da jazz, soul e gospel, collaborazioni con Guè e Tedua; è la sua prima volta all'Ariston.",
+   "genere": "Hip hop, trap",
+   "foto": null
+  },
+  "2": {
+   "nome": "Achille Lauro",
+   "bio": "Lauro De Marinis si è fatto conoscere a Sanremo nel 2019 con \"Rolls Royce\" e nel 2022 ha portato San Marino all'Eurovision. Passa dal rap al rock alla ballata senza chiedere permesso.",
+   "genere": "Pop, rock",
+   "foto": {
+    "url": "/artisti/achille-lauro.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Achille_Lauro_(Feb_2025).png"
+   }
+  },
+  "3": {
+   "nome": "Alfa",
+   "bio": "Andrea De Filippi, cantautore genovese classe 2000. Pop leggero e solare, spesso con venature folk e rap.",
+   "genere": "Pop, indie pop",
+   "foto": {
+    "url": "/artisti/alfa.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Alfa_Radio_Bruno_2024.jpg"
+   }
+  },
+  "4": {
+   "nome": "Annalisa",
+   "bio": "Annalisa Scarrone, da Savona. Lanciata da Amici, è diventata una delle voci di riferimento del pop da ballare italiano.",
+   "genere": "Pop, dance pop",
+   "foto": {
+    "url": "/artisti/annalisa.webp",
+    "autore": "TheOrangeRevenge",
+    "licenza": "CC BY-SA 4.0",
+    "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Annalisa_mentre_canta_Stelle_in_uno_showcase_di_RDS.jpg"
+   }
+  },
+  "5": {
+   "nome": "California",
+   "bio": "Francesca Mesiano, cantautrice e dj di Pordenone. Metà dei Coma_Cose, con cui è già stata in gara: qui arriva da sola.",
+   "genere": "Indie pop, pop rap",
+   "foto": {
+    "url": "/artisti/california.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:California_Radio_Bruno_2025.png"
+   }
+  },
+  "6": {
+   "nome": "Centomilacarie",
+   "bio": "Simone Colamussi, cantautore nato a Castellanza nel 2004. Ha cominciato dal violino a cinque anni, poi chitarra e pianoforte.",
+   "genere": "Cantautorato",
+   "foto": null
+  },
+  "7": {
+   "nome": "Diodato",
+   "bio": "Antonio Diodato ha vinto Sanremo nel 2020 con \"Fai rumore\". Cantautore di voce e di parole, con due David di Donatello in bacheca.",
+   "genere": "Pop, cantautorato",
+   "foto": {
+    "url": "/artisti/diodato.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Diodato_RadioBruno_Festival_di_Sanremo_2024.png"
+   }
+  },
+  "8": {
+   "nome": "Emma",
+   "bio": "Emma Marrone ha vinto Amici e poi Sanremo 2012 con \"Non è l'inferno\". Voce graffiata, palco pieno, e un rapporto felice con il FantaSanremo.",
+   "genere": "Pop, pop rock",
+   "foto": {
+    "url": "/artisti/emma.webp",
+    "autore": "Funweek.it",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Emma_(Oct_2023)_(cropped).png"
+   }
+  },
+  "9": {
+   "nome": "Emma Nolde",
+   "bio": "Emma Maestrelli, cantautrice, polistrumentista e produttrice toscana. Mescola folk, jazz e canzone d'autore; debutta all'Ariston.",
+   "genere": "Folk, cantautorato",
+   "foto": {
+    "url": "/artisti/emma-nolde.webp",
+    "autore": "EmmaNolde",
+    "licenza": "CC0",
+    "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fonte": "https://commons.wikimedia.org/wiki/File:L2090852_(cropped).jpg"
+   }
+  },
+  "10": {
+   "nome": "Fresh Mula",
+   "bio": "Omar Gueye, rapper bergamasco di origini senegalesi. Rap suonato, con jazz e funk nelle basi e un immaginario visivo molto curato.",
+   "genere": "Rap, jazz",
+   "foto": null
+  },
+  "11": {
+   "nome": "Gaia",
+   "bio": "Gaia Gozzi, italo-brasiliana, seconda a X Factor e vincitrice di Amici. Pop con ritmi latini.",
+   "genere": "Pop, latin",
+   "foto": {
+    "url": "/artisti/gaia.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Gaia_(Feb_2025).png"
+   }
+  },
+  "12": {
+   "nome": "Ghali",
+   "bio": "Ghali Amdouni, milanese di origini tunisine. Tra i nomi che hanno portato il rap in cima alle classifiche italiane.",
+   "genere": "Hip hop, pop rap",
+   "foto": {
+    "url": "/artisti/ghali.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Ghali_(Feb_2024)_(cropped).png"
+   }
+  },
+  "13": {
+   "nome": "Jalisse",
+   "bio": "Fabio Ricci e Alessandra Drusian, coppia sul palco e nella vita. Vinsero Sanremo nel 1997 con \"Fiumi di parole\".",
+   "genere": "Pop",
+   "foto": {
+    "url": "/artisti/jalisse.webp",
+    "autore": "B&D Production Cine & Photo",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Jalisse_B%26D_Production_Cine_%26_Photo_2023.png"
+   }
+  },
+  "14": {
+   "nome": "Loredana Bertè",
+   "bio": "Sul palco dagli anni Settanta, da \"Sei bellissima\" in avanti. Una delle personalità più riconoscibili della musica italiana.",
+   "genere": "Pop, rock",
+   "foto": {
+    "url": "/artisti/loredana-berte.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Loredana_Bert%C3%A8_Sanremo_2019.png"
+   }
+  },
+  "15": {
+   "nome": "Lumiero",
+   "bio": "Luca Benetta, cantautore milanese del quartiere Barona. Ha pubblicato nel 2025 l'esordio \"Il primo grande disco di Lumiero\".",
+   "genere": "Cantautorato",
+   "foto": null
+  },
+  "16": {
+   "nome": "Paola & Chiara",
+   "bio": "Le sorelle Iezzi, vincitrici delle Nuove proposte nel 1997. Si sono ritrovate proprio a Sanremo, nel 2023, dopo dieci anni di pausa.",
+   "genere": "Dance, pop",
+   "foto": {
+    "url": "/artisti/paola-e-chiara.webp",
+    "autore": "Rete8",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Paola_%26_Chiara_Rete8_2024.png"
+   }
+  },
+  "17": {
+   "nome": "Primogenito",
+   "bio": "Gabriele Tosti, romano classe 2004. È arrivato tra i Big passando dalla finale di Sarà Sanremo.",
+   "genere": null,
+   "foto": null
+  },
+  "18": {
+   "nome": "Rose Villain",
+   "bio": "Rosa Luini, milanese, tra rap e pop. È già stata in gara nel 2024 e nel 2025.",
+   "genere": "Pop rap, urban",
+   "foto": {
+    "url": "/artisti/rose-villain.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Rose_Villain_(Feb_2025).png"
+   }
+  },
+  "19": {
+   "nome": "Salmo",
+   "bio": "Maurizio Pisciottu, da Olbia. Rapper e produttore con un suono vicino a punk e metal; per lui è il primo Sanremo in gara.",
+   "genere": "Hip hop, rap rock",
+   "foto": {
+    "url": "/artisti/salmo.webp",
+    "autore": "Stefano",
+    "licenza": "CC BY-SA 2.0",
+    "licenza_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Salmo_(13267007173).jpg"
+   }
+  },
+  "20": {
+   "nome": "Santamarea",
+   "bio": "Trio di Carini, in provincia di Palermo: Stella e Michele Gelardi con Noemi Orlando. Sono tra i Big grazie a Sarà Sanremo.",
+   "genere": null,
+   "foto": null
+  },
+  "21": {
+   "nome": "Sarah Toscano",
+   "bio": "Di Vigevano, classe 2006. Ha vinto Amici nel 2024 e nel 2026 ha debuttato al cinema da protagonista.",
+   "genere": "Pop, dance pop",
+   "foto": {
+    "url": "/artisti/sarah-toscano.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Sarah_Toscano_(Feb_2025).png"
+   }
+  },
+  "22": {
+   "nome": "Settembre",
+   "bio": "Andrea Settembre, napoletano. Ha vinto le Nuove proposte nel 2025 con \"Vertebre\" e ora passa tra i Big.",
+   "genere": "Pop, indie pop",
+   "foto": {
+    "url": "/artisti/settembre.webp",
+    "autore": "Comune di Napoli",
+    "licenza": "CC BY 4.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Andrea_Settembre_Napoli_2025-02-20_(1).jpg"
+   }
+  },
+  "23": {
+   "nome": "Tamango",
+   "bio": "Progetto torinese nato tra i banchi di un liceo nel 2018 e cresciuto fino a diventare un collettivo di decine di persone.",
+   "genere": null,
+   "foto": null
+  },
+  "24": {
+   "nome": "Tananai",
+   "bio": "Alberto Cotta Ramusino, milanese. Ultimo a Sanremo 2022, poi in classifica con la stessa canzone: da allora non è più sceso.",
+   "genere": "Indie pop, dance",
+   "foto": {
+    "url": "/artisti/tananai.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Tananai_(Feb_2023)_(cropped).png"
+   }
+  },
+  "25": {
+   "nome": "The Kolors",
+   "bio": "Band nata a Napoli nel 2009, guidata da Stash. Pop rock e funk da ballare, vincitori di Amici nel 2015.",
+   "genere": "Pop rock, funk",
+   "foto": {
+    "url": "/artisti/the-kolors.webp",
+    "autore": "Radio Bruno",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:The_Kolors_(Feb_2025).png"
+   }
+  }
+ }
+}

@@ -132,6 +132,7 @@ Step by step: `docs/EDIZIONE_2027.md`.
 ## Documentation
 
 - `docs/EDIZIONE_2027.md`
+- `docs/ANALISI_TRATTI.md`
 - `docs/operations/DEPLOYMENT.md`
 - `docs/frontend/TESTING.md`
 - `docs/frontend/DESIGN_SYSTEM.md`

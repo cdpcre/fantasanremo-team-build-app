@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T15:23:25.340729+00:00",
+  "generated_at": "2026-12-23T16:07:34.943297+00:00",
   "source_db": "fantasanremo.db",
   "edizione": {
     "anno": 2027,
@@ -22,27 +22,275 @@
       "righe_training": 168,
       "variabili": [
         "storico",
-        "gruppo"
+        "gruppo",
+        "slancio"
       ],
       "validazione": {
         "metodo": "un'edizione esclusa alla volta",
         "metrica": "correlazione di rango (Spearman)",
         "modello": {
-          "2022": 0.162,
-          "2023": 0.01,
-          "2024": 0.367,
-          "2025": 0.226,
-          "2026": 0.281
+          "2022": 0.158,
+          "2023": 0.071,
+          "2024": 0.49,
+          "2025": 0.61,
+          "2026": 0.382
         },
-        "modello_media": 0.209,
+        "modello_media": 0.342,
         "quotazione": {
           "2024": 0.15,
           "2025": -0.062,
           "2026": 0.23
         },
         "quotazione_media": 0.106,
-        "modello_media_stessi_anni": 0.291
+        "modello_media_stessi_anni": 0.494
       }
+    },
+    "analisi": {
+      "righe": 168,
+      "correlazione_modello": 0.342,
+      "correlazione_scelta_alla_cieca": 0.314,
+      "tratti": [
+        {
+          "tratto": "gruppo o duo",
+          "effetto": 0.204,
+          "anni_a_favore": 6,
+          "anni": 6,
+          "p": 0.0116,
+          "p_corretto": 0.201,
+          "guadagno": null,
+          "nel_modello": true
+        },
+        {
+          "tratto": "slancio",
+          "effetto": 0.197,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.0124,
+          "p_corretto": 0.25,
+          "guadagno": null,
+          "nel_modello": true
+        },
+        {
+          "tratto": "resa passata sul palco",
+          "effetto": 0.189,
+          "anni_a_favore": 5,
+          "anni": 5,
+          "p": 0.0272,
+          "p_corretto": 0.318,
+          "guadagno": 0.012,
+          "nel_modello": false
+        },
+        {
+          "tratto": "risultati passati",
+          "effetto": 0.144,
+          "anni_a_favore": 5,
+          "anni": 5,
+          "p": 0.089,
+          "p_corretto": 0.786,
+          "guadagno": null,
+          "nel_modello": true
+        },
+        {
+          "tratto": "brano ballad e orchestrale",
+          "effetto": 0.111,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.1602,
+          "p_corretto": 0.977,
+          "guadagno": -0.034,
+          "nel_modello": false
+        },
+        {
+          "tratto": "suona uno strumento",
+          "effetto": 0.078,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.3252,
+          "p_corretto": 1.0,
+          "guadagno": 0.006,
+          "nel_modello": false
+        },
+        {
+          "tratto": "artista dance ed elettronica",
+          "effetto": 0.075,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.3474,
+          "p_corretto": 1.0,
+          "guadagno": -0.012,
+          "nel_modello": false
+        },
+        {
+          "tratto": "meno di 27 anni",
+          "effetto": 0.074,
+          "anni_a_favore": 2,
+          "anni": 6,
+          "p": 0.3478,
+          "p_corretto": 1.0,
+          "guadagno": -0.035,
+          "nel_modello": false
+        },
+        {
+          "tratto": "artista ballad e orchestrale",
+          "effetto": 0.07,
+          "anni_a_favore": 3,
+          "anni": 5,
+          "p": 0.4378,
+          "p_corretto": 1.0,
+          "guadagno": 0.017,
+          "nel_modello": false
+        },
+        {
+          "tratto": "brano rock e punk",
+          "effetto": 0.067,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.3926,
+          "p_corretto": 1.0,
+          "guadagno": -0.011,
+          "nel_modello": false
+        },
+        {
+          "tratto": "brano dance ed elettronica",
+          "effetto": 0.065,
+          "anni_a_favore": 5,
+          "anni": 6,
+          "p": 0.4118,
+          "p_corretto": 1.0,
+          "guadagno": 0.016,
+          "nel_modello": false
+        },
+        {
+          "tratto": "viene da un talent",
+          "effetto": 0.06,
+          "anni_a_favore": 3,
+          "anni": 6,
+          "p": 0.45,
+          "p_corretto": 1.0,
+          "guadagno": -0.032,
+          "nel_modello": false
+        },
+        {
+          "tratto": "artista indie e autorale",
+          "effetto": 0.047,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.5408,
+          "p_corretto": 1.0,
+          "guadagno": -0.042,
+          "nel_modello": false
+        },
+        {
+          "tratto": "artista rock e punk",
+          "effetto": 0.023,
+          "anni_a_favore": 3,
+          "anni": 6,
+          "p": 0.7724,
+          "p_corretto": 1.0,
+          "guadagno": -0.048,
+          "nel_modello": false
+        },
+        {
+          "tratto": "artista rap e urban",
+          "effetto": 0.02,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.8062,
+          "p_corretto": 1.0,
+          "guadagno": -0.014,
+          "nel_modello": false
+        },
+        {
+          "tratto": "brano indie e autorale",
+          "effetto": -0.021,
+          "anni_a_favore": 2,
+          "anni": 6,
+          "p": 0.792,
+          "p_corretto": 1.0,
+          "guadagno": -0.038,
+          "nel_modello": false
+        },
+        {
+          "tratto": "artista soul, r&b e jazz",
+          "effetto": -0.04,
+          "anni_a_favore": 2,
+          "anni": 6,
+          "p": 0.6072,
+          "p_corretto": 1.0,
+          "guadagno": -0.064,
+          "nel_modello": false
+        },
+        {
+          "tratto": "uomo solista",
+          "effetto": -0.045,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.5708,
+          "p_corretto": 1.0,
+          "guadagno": -0.067,
+          "nel_modello": false
+        },
+        {
+          "tratto": "popolarità",
+          "effetto": -0.072,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.3548,
+          "p_corretto": 1.0,
+          "guadagno": -0.037,
+          "nel_modello": false
+        },
+        {
+          "tratto": "brano rap e urban",
+          "effetto": -0.092,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.2394,
+          "p_corretto": 0.997,
+          "guadagno": -0.031,
+          "nel_modello": false
+        },
+        {
+          "tratto": "brano soul, r&b e jazz",
+          "effetto": -0.104,
+          "anni_a_favore": 5,
+          "anni": 6,
+          "p": 0.1852,
+          "p_corretto": 0.988,
+          "guadagno": -0.011,
+          "nel_modello": false
+        },
+        {
+          "tratto": "50 anni o più",
+          "effetto": -0.114,
+          "anni_a_favore": 5,
+          "anni": 6,
+          "p": 0.1516,
+          "p_corretto": 0.969,
+          "guadagno": -0.022,
+          "nel_modello": false
+        },
+        {
+          "tratto": "donna solista",
+          "effetto": -0.119,
+          "anni_a_favore": 4,
+          "anni": 6,
+          "p": 0.1334,
+          "p_corretto": 0.952,
+          "guadagno": -0.077,
+          "nel_modello": false
+        },
+        {
+          "tratto": "anche attore o volto tv",
+          "effetto": -0.121,
+          "anni_a_favore": 3,
+          "anni": 6,
+          "p": 0.119,
+          "p_corretto": 0.945,
+          "guadagno": -0.019,
+          "nel_modello": false
+        }
+      ]
     },
     "albo": [
       {
@@ -94,14 +342,33 @@
       "prima_partecipazione": null,
       "debuttante": true,
       "image_url": null,
+      "genere": "Hip hop, trap",
+      "bio": "Rapper di Saronno, vero nome Andrea Meazza. Basi che pescano da jazz, soul e gospel, collaborazioni con Guè e Tedua; è la sua prima volta all'Ariston.",
+      "foto": null,
       "predizione": {
         "id": 1,
         "artista_id": 1,
-        "punteggio_predetto": 287.5,
-        "interval_lower": 146.7,
-        "interval_upper": 435.1,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 281.1,
+        "interval_lower": 141.2,
+        "interval_upper": 414.5,
+        "prob_top10": 0.33,
+        "livello_performer": "MEDIUM",
+        "voto": 5.9,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.9
+          }
+        ],
+        "senza_dati": true
       },
       "edizioni_fantasanremo": []
     },
@@ -114,15 +381,39 @@
       "anno_nascita": 1990,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/achille-lauro.webp",
+      "genere": "Pop, rock",
+      "bio": "Lauro De Marinis si è fatto conoscere a Sanremo nel 2019 con \"Rolls Royce\" e nel 2022 ha portato San Marino all'Eurovision. Passa dal rap al rock alla ballata senza chiedere permesso.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Achille_Lauro_(Feb_2025).png"
+      },
       "predizione": {
         "id": 2,
         "artista_id": 2,
-        "punteggio_predetto": 291.7,
-        "interval_lower": 150.9,
-        "interval_upper": 439.3,
-        "prob_top10": 0.4,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 277.3,
+        "interval_lower": 137.4,
+        "interval_upper": 410.7,
+        "prob_top10": 0.32,
+        "livello_performer": "LOW",
+        "voto": 5.8,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": 11.1
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": -18.1
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -152,15 +443,39 @@
       "anno_nascita": 2000,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/alfa.webp",
+      "genere": "Pop, indie pop",
+      "bio": "Andrea De Filippi, cantautore genovese classe 2000. Pop leggero e solare, spesso con venature folk e rap.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Alfa_Radio_Bruno_2024.jpg"
+      },
       "predizione": {
         "id": 3,
         "artista_id": 3,
-        "punteggio_predetto": 291.2,
-        "interval_lower": 150.4,
-        "interval_upper": 438.8,
-        "prob_top10": 0.4,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 301.5,
+        "interval_lower": 161.6,
+        "interval_upper": 434.9,
+        "prob_top10": 0.44,
+        "livello_performer": "MEDIUM",
+        "voto": 6.7,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": 8.9
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 8.3
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -182,15 +497,39 @@
       "anno_nascita": 1985,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/annalisa.webp",
+      "genere": "Pop, dance pop",
+      "bio": "Annalisa Scarrone, da Savona. Lanciata da Amici, è diventata una delle voci di riferimento del pop da ballare italiano.",
+      "foto": {
+        "autore": "TheOrangeRevenge",
+        "licenza": "CC BY-SA 4.0",
+        "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Annalisa_mentre_canta_Stelle_in_uno_showcase_di_RDS.jpg"
+      },
       "predizione": {
         "id": 4,
         "artista_id": 4,
-        "punteggio_predetto": 290.4,
-        "interval_lower": 149.6,
-        "interval_upper": 438.0,
-        "prob_top10": 0.4,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 269.9,
+        "interval_lower": 130.0,
+        "interval_upper": 403.3,
+        "prob_top10": 0.31,
+        "livello_performer": "LOW",
+        "voto": 5.4,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": 5.8
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": -20.3
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -220,15 +559,39 @@
       "anno_nascita": 1989,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/california.webp",
+      "genere": "Indie pop, pop rap",
+      "bio": "Francesca Mesiano, cantautrice e dj di Pordenone. Metà dei Coma_Cose, con cui è già stata in gara: qui arriva da sola.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:California_Radio_Bruno_2025.png"
+      },
       "predizione": {
         "id": 5,
         "artista_id": 5,
-        "punteggio_predetto": 288.2,
-        "interval_lower": 147.4,
-        "interval_upper": 435.8,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 283.9,
+        "interval_lower": 144.0,
+        "interval_upper": 417.3,
+        "prob_top10": 0.36,
+        "livello_performer": "MEDIUM",
+        "voto": 6.0,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -3.3
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.9
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -267,14 +630,33 @@
       "prima_partecipazione": null,
       "debuttante": true,
       "image_url": null,
+      "genere": "Cantautorato",
+      "bio": "Simone Colamussi, cantautore nato a Castellanza nel 2004. Ha cominciato dal violino a cinque anni, poi chitarra e pianoforte.",
+      "foto": null,
       "predizione": {
         "id": 6,
         "artista_id": 6,
-        "punteggio_predetto": 287.5,
-        "interval_lower": 146.7,
-        "interval_upper": 435.1,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 281.1,
+        "interval_lower": 141.2,
+        "interval_upper": 414.5,
+        "prob_top10": 0.33,
+        "livello_performer": "MEDIUM",
+        "voto": 5.9,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.9
+          }
+        ],
+        "senza_dati": true
       },
       "edizioni_fantasanremo": []
     },
@@ -287,15 +669,39 @@
       "anno_nascita": 1981,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/diodato.webp",
+      "genere": "Pop, cantautorato",
+      "bio": "Antonio Diodato ha vinto Sanremo nel 2020 con \"Fai rumore\". Cantautore di voce e di parole, con due David di Donatello in bacheca.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Diodato_RadioBruno_Festival_di_Sanremo_2024.png"
+      },
       "predizione": {
         "id": 7,
         "artista_id": 7,
-        "punteggio_predetto": 286.9,
-        "interval_lower": 146.1,
-        "interval_upper": 434.5,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 246.0,
+        "interval_lower": 106.1,
+        "interval_upper": 379.4,
+        "prob_top10": 0.2,
+        "livello_performer": "LOW",
+        "voto": 4.5,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -8.8
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": -29.5
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -317,15 +723,39 @@
       "anno_nascita": 1984,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/emma.webp",
+      "genere": "Pop, pop rock",
+      "bio": "Emma Marrone ha vinto Amici e poi Sanremo 2012 con \"Non è l'inferno\". Voce graffiata, palco pieno, e un rapporto felice con il FantaSanremo.",
+      "foto": {
+        "autore": "Funweek.it",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Emma_(Oct_2023)_(cropped).png"
+      },
       "predizione": {
         "id": 8,
         "artista_id": 8,
-        "punteggio_predetto": 303.7,
-        "interval_lower": 162.9,
-        "interval_upper": 451.3,
-        "prob_top10": 0.44,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 327.7,
+        "interval_lower": 187.8,
+        "interval_upper": 461.1,
+        "prob_top10": 0.54,
+        "livello_performer": "HIGH",
+        "voto": 7.8,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": 60.7
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": -17.3
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -355,15 +785,39 @@
       "anno_nascita": 2000,
       "prima_partecipazione": null,
       "debuttante": true,
-      "image_url": null,
+      "image_url": "/artisti/emma-nolde.webp",
+      "genere": "Folk, cantautorato",
+      "bio": "Emma Maestrelli, cantautrice, polistrumentista e produttrice toscana. Mescola folk, jazz e canzone d'autore; debutta all'Ariston.",
+      "foto": {
+        "autore": "EmmaNolde",
+        "licenza": "CC0",
+        "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "fonte": "https://commons.wikimedia.org/wiki/File:L2090852_(cropped).jpg"
+      },
       "predizione": {
         "id": 9,
         "artista_id": 9,
-        "punteggio_predetto": 287.5,
-        "interval_lower": 146.7,
-        "interval_upper": 435.1,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 308.1,
+        "interval_lower": 168.2,
+        "interval_upper": 441.5,
+        "prob_top10": 0.46,
+        "livello_performer": "MEDIUM",
+        "voto": 7.0,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 30.0
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": []
     },
@@ -377,14 +831,33 @@
       "prima_partecipazione": null,
       "debuttante": true,
       "image_url": null,
+      "genere": "Rap, jazz",
+      "bio": "Omar Gueye, rapper bergamasco di origini senegalesi. Rap suonato, con jazz e funk nelle basi e un immaginario visivo molto curato.",
+      "foto": null,
       "predizione": {
         "id": 10,
         "artista_id": 10,
-        "punteggio_predetto": 287.5,
-        "interval_lower": 146.7,
-        "interval_upper": 435.1,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 281.1,
+        "interval_lower": 141.2,
+        "interval_upper": 414.5,
+        "prob_top10": 0.33,
+        "livello_performer": "MEDIUM",
+        "voto": 5.9,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.9
+          }
+        ],
+        "senza_dati": true
       },
       "edizioni_fantasanremo": []
     },
@@ -397,15 +870,39 @@
       "anno_nascita": 1997,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/gaia.webp",
+      "genere": "Pop, latin",
+      "bio": "Gaia Gozzi, italo-brasiliana, seconda a X Factor e vincitrice di Amici. Pop con ritmi latini.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Gaia_(Feb_2025).png"
+      },
       "predizione": {
         "id": 11,
         "artista_id": 11,
-        "punteggio_predetto": 286.9,
-        "interval_lower": 146.0,
-        "interval_upper": 434.4,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 268.4,
+        "interval_lower": 128.5,
+        "interval_upper": 401.8,
+        "prob_top10": 0.3,
+        "livello_performer": "LOW",
+        "voto": 5.4,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -9.0
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": -6.9
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -435,15 +932,39 @@
       "anno_nascita": 1993,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/ghali.webp",
+      "genere": "Hip hop, pop rap",
+      "bio": "Ghali Amdouni, milanese di origini tunisine. Tra i nomi che hanno portato il rap in cima alle classifiche italiane.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Ghali_(Feb_2024)_(cropped).png"
+      },
       "predizione": {
         "id": 12,
         "artista_id": 12,
-        "punteggio_predetto": 285.3,
-        "interval_lower": 144.4,
-        "interval_upper": 432.9,
-        "prob_top10": 0.37,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 273.6,
+        "interval_lower": 133.6,
+        "interval_upper": 407.0,
+        "prob_top10": 0.31,
+        "livello_performer": "LOW",
+        "voto": 5.6,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -15.6
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 4.8
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -465,15 +986,39 @@
       "anno_nascita": null,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/jalisse.webp",
+      "genere": "Pop",
+      "bio": "Fabio Ricci e Alessandra Drusian, coppia sul palco e nella vita. Vinsero Sanremo nel 1997 con \"Fiumi di parole\".",
+      "foto": {
+        "autore": "B&D Production Cine & Photo",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Jalisse_B%26D_Production_Cine_%26_Photo_2023.png"
+      },
       "predizione": {
         "id": 13,
         "artista_id": 13,
-        "punteggio_predetto": 318.9,
-        "interval_lower": 178.1,
-        "interval_upper": 466.5,
-        "prob_top10": 0.49,
-        "livello_performer": "HIGH"
+        "punteggio_predetto": 325.5,
+        "interval_lower": 185.6,
+        "interval_upper": 458.9,
+        "prob_top10": 0.53,
+        "livello_performer": "HIGH",
+        "voto": 7.7,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": 45.2
+          },
+          {
+            "tratto": "slancio",
+            "punti": -9.2
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": []
     },
@@ -486,15 +1031,39 @@
       "anno_nascita": 1950,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/loredana-berte.webp",
+      "genere": "Pop, rock",
+      "bio": "Sul palco dagli anni Settanta, da \"Sei bellissima\" in avanti. Una delle personalità più riconoscibili della musica italiana.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Loredana_Bert%C3%A8_Sanremo_2019.png"
+      },
       "predizione": {
         "id": 14,
         "artista_id": 14,
-        "punteggio_predetto": 288.5,
-        "interval_lower": 147.7,
-        "interval_upper": 436.1,
-        "prob_top10": 0.39,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 284.8,
+        "interval_lower": 144.9,
+        "interval_upper": 418.2,
+        "prob_top10": 0.37,
+        "livello_performer": "MEDIUM",
+        "voto": 6.1,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -2.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.7
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -517,14 +1086,33 @@
       "prima_partecipazione": null,
       "debuttante": true,
       "image_url": null,
+      "genere": "Cantautorato",
+      "bio": "Luca Benetta, cantautore milanese del quartiere Barona. Ha pubblicato nel 2025 l'esordio \"Il primo grande disco di Lumiero\".",
+      "foto": null,
       "predizione": {
         "id": 15,
         "artista_id": 15,
-        "punteggio_predetto": 287.5,
-        "interval_lower": 146.7,
-        "interval_upper": 435.1,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 281.1,
+        "interval_lower": 141.2,
+        "interval_upper": 414.5,
+        "prob_top10": 0.33,
+        "livello_performer": "MEDIUM",
+        "voto": 5.9,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.9
+          }
+        ],
+        "senza_dati": true
       },
       "edizioni_fantasanremo": []
     },
@@ -537,15 +1125,39 @@
       "anno_nascita": null,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/paola-e-chiara.webp",
+      "genere": "Dance, pop",
+      "bio": "Le sorelle Iezzi, vincitrici delle Nuove proposte nel 1997. Si sono ritrovate proprio a Sanremo, nel 2023, dopo dieci anni di pausa.",
+      "foto": {
+        "autore": "Rete8",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Paola_%26_Chiara_Rete8_2024.png"
+      },
       "predizione": {
         "id": 16,
         "artista_id": 16,
-        "punteggio_predetto": 319.9,
-        "interval_lower": 179.1,
-        "interval_upper": 467.5,
-        "prob_top10": 0.49,
-        "livello_performer": "HIGH"
+        "punteggio_predetto": 399.3,
+        "interval_lower": 259.4,
+        "interval_upper": 532.7,
+        "prob_top10": 0.77,
+        "livello_performer": "HIGH",
+        "voto": 10.0,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -1.9
+          },
+          {
+            "tratto": "gruppo",
+            "punti": 45.2
+          },
+          {
+            "tratto": "slancio",
+            "punti": 60.3
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -568,14 +1180,33 @@
       "prima_partecipazione": null,
       "debuttante": true,
       "image_url": null,
+      "genere": null,
+      "bio": "Gabriele Tosti, romano classe 2004. È arrivato tra i Big passando dalla finale di Sarà Sanremo.",
+      "foto": null,
       "predizione": {
         "id": 17,
         "artista_id": 17,
-        "punteggio_predetto": 287.5,
-        "interval_lower": 146.7,
-        "interval_upper": 435.1,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 281.1,
+        "interval_lower": 141.2,
+        "interval_upper": 414.5,
+        "prob_top10": 0.33,
+        "livello_performer": "MEDIUM",
+        "voto": 5.9,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.9
+          }
+        ],
+        "senza_dati": true
       },
       "edizioni_fantasanremo": []
     },
@@ -588,15 +1219,39 @@
       "anno_nascita": 1989,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/rose-villain.webp",
+      "genere": "Pop rap, urban",
+      "bio": "Rosa Luini, milanese, tra rap e pop. È già stata in gara nel 2024 e nel 2025.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Rose_Villain_(Feb_2025).png"
+      },
       "predizione": {
         "id": 18,
         "artista_id": 18,
-        "punteggio_predetto": 276.0,
-        "interval_lower": 135.2,
-        "interval_upper": 423.6,
-        "prob_top10": 0.35,
-        "livello_performer": "LOW"
+        "punteggio_predetto": 206.0,
+        "interval_lower": 66.1,
+        "interval_upper": 339.4,
+        "prob_top10": 0.13,
+        "livello_performer": "LOW",
+        "voto": 3.0,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -53.8
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": -24.6
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -626,15 +1281,39 @@
       "anno_nascita": 1984,
       "prima_partecipazione": null,
       "debuttante": true,
-      "image_url": null,
+      "image_url": "/artisti/salmo.webp",
+      "genere": "Hip hop, rap rock",
+      "bio": "Maurizio Pisciottu, da Olbia. Rapper e produttore con un suono vicino a punk e metal; per lui è il primo Sanremo in gara.",
+      "foto": {
+        "autore": "Stefano",
+        "licenza": "CC BY-SA 2.0",
+        "licenza_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Salmo_(13267007173).jpg"
+      },
       "predizione": {
         "id": 19,
         "artista_id": 19,
-        "punteggio_predetto": 287.5,
-        "interval_lower": 146.7,
-        "interval_upper": 435.1,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 287.2,
+        "interval_lower": 147.3,
+        "interval_upper": 420.6,
+        "prob_top10": 0.37,
+        "livello_performer": "MEDIUM",
+        "voto": 6.2,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 9.1
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": []
     },
@@ -648,14 +1327,33 @@
       "prima_partecipazione": null,
       "debuttante": true,
       "image_url": null,
+      "genere": null,
+      "bio": "Trio di Carini, in provincia di Palermo: Stella e Michele Gelardi con Noemi Orlando. Sono tra i Big grazie a Sarà Sanremo.",
+      "foto": null,
       "predizione": {
         "id": 20,
         "artista_id": 20,
-        "punteggio_predetto": 318.9,
-        "interval_lower": 178.1,
-        "interval_upper": 466.5,
-        "prob_top10": 0.49,
-        "livello_performer": "HIGH"
+        "punteggio_predetto": 337.6,
+        "interval_lower": 197.7,
+        "interval_upper": 471.0,
+        "prob_top10": 0.59,
+        "livello_performer": "HIGH",
+        "voto": 8.2,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": 45.2
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.9
+          }
+        ],
+        "senza_dati": true
       },
       "edizioni_fantasanremo": []
     },
@@ -668,15 +1366,39 @@
       "anno_nascita": 2006,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/sarah-toscano.webp",
+      "genere": "Pop, dance pop",
+      "bio": "Di Vigevano, classe 2006. Ha vinto Amici nel 2024 e nel 2026 ha debuttato al cinema da protagonista.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Sarah_Toscano_(Feb_2025).png"
+      },
       "predizione": {
         "id": 21,
         "artista_id": 21,
-        "punteggio_predetto": 298.0,
-        "interval_lower": 157.1,
-        "interval_upper": 445.6,
-        "prob_top10": 0.42,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 322.5,
+        "interval_lower": 182.6,
+        "interval_upper": 455.9,
+        "prob_top10": 0.53,
+        "livello_performer": "HIGH",
+        "voto": 7.6,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": 37.0
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 1.2
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -698,15 +1420,39 @@
       "anno_nascita": 2001,
       "prima_partecipazione": null,
       "debuttante": true,
-      "image_url": null,
+      "image_url": "/artisti/settembre.webp",
+      "genere": "Pop, indie pop",
+      "bio": "Andrea Settembre, napoletano. Ha vinto le Nuove proposte nel 2025 con \"Vertebre\" e ora passa tra i Big.",
+      "foto": {
+        "autore": "Comune di Napoli",
+        "licenza": "CC BY 4.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Andrea_Settembre_Napoli_2025-02-20_(1).jpg"
+      },
       "predizione": {
         "id": 22,
         "artista_id": 22,
-        "punteggio_predetto": 287.5,
-        "interval_lower": 146.7,
-        "interval_upper": 435.1,
-        "prob_top10": 0.38,
-        "livello_performer": "MEDIUM"
+        "punteggio_predetto": 283.7,
+        "interval_lower": 143.8,
+        "interval_upper": 417.1,
+        "prob_top10": 0.36,
+        "livello_performer": "MEDIUM",
+        "voto": 6.0,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": 5.5
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": []
     },
@@ -720,14 +1466,33 @@
       "prima_partecipazione": null,
       "debuttante": true,
       "image_url": null,
+      "genere": null,
+      "bio": "Progetto torinese nato tra i banchi di un liceo nel 2018 e cresciuto fino a diventare un collettivo di decine di persone.",
+      "foto": null,
       "predizione": {
         "id": 23,
         "artista_id": 23,
-        "punteggio_predetto": 318.9,
-        "interval_lower": 178.1,
-        "interval_upper": 466.5,
-        "prob_top10": 0.49,
-        "livello_performer": "HIGH"
+        "punteggio_predetto": 337.6,
+        "interval_lower": 197.7,
+        "interval_upper": 471.0,
+        "prob_top10": 0.59,
+        "livello_performer": "HIGH",
+        "voto": 8.2,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": -6.2
+          },
+          {
+            "tratto": "gruppo",
+            "punti": 45.2
+          },
+          {
+            "tratto": "slancio",
+            "punti": 2.9
+          }
+        ],
+        "senza_dati": true
       },
       "edizioni_fantasanremo": []
     },
@@ -740,15 +1505,39 @@
       "anno_nascita": 1995,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/tananai.webp",
+      "genere": "Indie pop, dance",
+      "bio": "Alberto Cotta Ramusino, milanese. Ultimo a Sanremo 2022, poi in classifica con la stessa canzone: da allora non è più sceso.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Tananai_(Feb_2023)_(cropped).png"
+      },
       "predizione": {
         "id": 24,
         "artista_id": 24,
-        "punteggio_predetto": 296.3,
-        "interval_lower": 155.5,
-        "interval_upper": 443.9,
+        "punteggio_predetto": 300.0,
+        "interval_lower": 160.1,
+        "interval_upper": 433.4,
         "prob_top10": 0.42,
-        "livello_performer": "MEDIUM"
+        "livello_performer": "MEDIUM",
+        "voto": 6.7,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": 30.0
+          },
+          {
+            "tratto": "gruppo",
+            "punti": -11.3
+          },
+          {
+            "tratto": "slancio",
+            "punti": -14.3
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {
@@ -778,15 +1567,39 @@
       "anno_nascita": null,
       "prima_partecipazione": null,
       "debuttante": false,
-      "image_url": null,
+      "image_url": "/artisti/the-kolors.webp",
+      "genere": "Pop rock, funk",
+      "bio": "Band nata a Napoli nel 2009, guidata da Stash. Pop rock e funk da ballare, vincitori di Amici nel 2015.",
+      "foto": {
+        "autore": "Radio Bruno",
+        "licenza": "CC BY 3.0",
+        "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:The_Kolors_(Feb_2025).png"
+      },
       "predizione": {
         "id": 25,
         "artista_id": 25,
-        "punteggio_predetto": 322.6,
-        "interval_lower": 181.8,
-        "interval_upper": 470.2,
-        "prob_top10": 0.5,
-        "livello_performer": "HIGH"
+        "punteggio_predetto": 345.0,
+        "interval_lower": 205.1,
+        "interval_upper": 478.4,
+        "prob_top10": 0.61,
+        "livello_performer": "HIGH",
+        "voto": 8.5,
+        "motivi": [
+          {
+            "tratto": "storico",
+            "punti": 9.1
+          },
+          {
+            "tratto": "gruppo",
+            "punti": 45.2
+          },
+          {
+            "tratto": "slancio",
+            "punti": -4.9
+          }
+        ],
+        "senza_dati": false
       },
       "edizioni_fantasanremo": [
         {

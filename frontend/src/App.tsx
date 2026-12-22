@@ -1,24 +1,22 @@
-import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import Layout from '@/components/Layout'
-import HomePage from '@/pages/HomePage'
 import ArtistiPage from '@/pages/ArtistiPage'
+import CosaContaPage from '@/pages/CosaContaPage'
+import HomePage from '@/pages/HomePage'
+import StoricoPage from '@/pages/StoricoPage'
 import TeamBuilderPage from '@/pages/TeamBuilderPage'
-
-// Caricata a parte: porta con sé la libreria dei grafici
-const StoricoPage = lazy(() => import('@/pages/StoricoPage'))
 
 function App() {
   return (
     <Layout>
-      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/artisti" element={<ArtistiPage />} />
         <Route path="/storico/:artistaId" element={<StoricoPage />} />
         <Route path="/team-builder" element={<TeamBuilderPage />} />
+        <Route path="/cosa-conta" element={<CosaContaPage />} />
+        <Route path="*" element={<p className="pagina py-24 text-center">Questa pagina non esiste. Usa il menu in alto.</p>} />
       </Routes>
-      </Suspense>
     </Layout>
   )
 }

@@ -4,8 +4,9 @@
 
 The app runs on the 2027 edition. Read `docs/EDIZIONE_2027.md` first. In short:
 - Data: `data/edizioni.json` (verified results 2021-2026), `data/roster_2027.json`, `data/anagrafica.json`
-- Predictions: `backend/ml/modello.py`, a ridge regression on past results and group/duo, back-tested
-  by leaving one edition out. The old FeatureBuilder/ensemble code was removed: `docs/ml/`,
+- Predictions: `backend/ml/modello.py`, a ridge regression on past results, group/duo and autumn
+  momentum (Wikipedia views), back-tested by leaving one edition out. Traits tried and rejected:
+  `docs/ANALISI_TRATTI.md`. The old FeatureBuilder/ensemble code was removed: `docs/ml/`,
   `docs/ML_FEATURES.md` and `docs/VALIDATION_STRATEGY.md` describe it and are kept only as history
 - Edition year, rules, budget and prices come from the roster file: never hardcode them
 - After a data change: `uv run python -m backend.ml.modello`, then `populate_db.py`, then
@@ -80,7 +81,7 @@ When working with subagents or AI assistants on this project, provide them with 
 2. **Tech Stack:**
    - Backend: Python, FastAPI, SQLite
    - Frontend: React + Vite, TypeScript, Tailwind CSS
-   - ML: scikit-learn (ridge regression, 2 features)
+   - ML: scikit-learn (ridge regression, 3 features)
    - Package Manager: uv (NOT pip or npm for Python)
 3. **Data:** FantaSanremo results 2021-2026, predicting 2027
 

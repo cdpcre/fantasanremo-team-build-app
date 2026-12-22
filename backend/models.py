@@ -1,5 +1,5 @@
 from database import Base
-from sqlalchemy import Boolean, Column, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Column, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import relationship
 
 
@@ -14,7 +14,10 @@ class Artista(Base):
     anno_nascita = Column(Integer)
     prima_partecipazione = Column(Integer)  # Anno prima partecipazione a Sanremo
     debuttante = Column(Boolean, default=True)
-    image_url = Column(String, nullable=True)  # URL foto artista per avatar
+    image_url = Column(String, nullable=True)  # foto con licenza libera; NULL se non ne esiste una
+    genere = Column(String, nullable=True)
+    bio = Column(Text, nullable=True)
+    foto = Column(JSON, nullable=True)  # crediti: autore, licenza, licenza_url, fonte
 
     # Relationships
     edizioni_fantasanremo = relationship("EdizioneFantaSanremo", back_populates="artista")
@@ -63,5 +66,8 @@ class Predizione(Base):
     interval_upper = Column(Float)
     prob_top10 = Column(Float)  # 0-1
     livello_performer = Column(String)  # "HIGH", "MEDIUM", "LOW", "DEBUTTANTE"
+    voto = Column(Float)  # 3-10, relativo al cast
+    motivi = Column(JSON)  # [{"tratto", "punti"}]: scostamento dalla media del cast
+    senza_dati = Column(Boolean)  # ne' edizioni passate ne' visite: vale come un debuttante medio
 
     artista = relationship("Artista", back_populates="predizione")

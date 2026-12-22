@@ -1,87 +1,77 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/schibsted-grotesk/index.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  button, a, input, select, textarea, [role="button"] {
-    @apply transition-colors duration-300;
+  :root {
+    --fondo: 238 243 255;
+    --carta: 255 255 255;
+    --testo: 11 27 90;
+    --tenue: 74 88 150;
+    --linea: 201 213 247;
+    --blu: 18 56 214;
+    color-scheme: light;
+  }
+
+  .dark {
+    --fondo: 8 18 69;
+    --carta: 17 32 104;
+    --testo: 241 245 255;
+    --tenue: 176 189 238;
+    --linea: 45 63 155;
+    --blu: 112 145 255;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-gray-50 dark:bg-navy-950 text-gray-900 dark:text-gray-100 antialiased;
+    @apply bg-fondo font-sans text-testo antialiased;
   }
 
-  html {
-    @apply scroll-smooth;
+  /* Anybody va da stretto a larghissimo: i titoli sono compatti, i voti stretti */
+  h1,
+  h2,
+  h3 {
+    @apply font-titolo font-extrabold leading-[0.98] [text-wrap:balance];
+    font-stretch: 88%;
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-garofano;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply px-4 py-2 bg-amber-500 hover:bg-amber-600 text-navy-950 font-semibold rounded-lg transition-colors duration-200;
+  .pagina {
+    @apply mx-auto w-full max-w-pagina px-4 sm:px-6;
   }
 
-  .btn-secondary {
-    @apply px-4 py-2 bg-gray-200 dark:bg-navy-700 hover:bg-gray-300 dark:hover:bg-navy-600 text-gray-900 dark:text-gray-100 font-semibold rounded-lg transition-colors duration-200;
+  .bottone {
+    @apply inline-flex items-center justify-center rounded-full bg-mimosa px-5 py-2.5 font-bold text-notte transition-colors hover:bg-[#ffe266] disabled:opacity-50;
   }
 
-  .card {
-    @apply bg-white dark:bg-navy-800 rounded-xl p-6 border border-gray-200 dark:border-navy-700 shadow-lg shadow-gray-200/50 dark:shadow-lg;
+  .bottone-secondario {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-current px-5 py-2 font-bold transition-colors hover:bg-testo/10;
   }
 
-  .input-field {
-    @apply w-full px-4 py-2 bg-white dark:bg-navy-900 border border-gray-300 dark:border-navy-700 rounded-lg text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent;
+  .campo {
+    @apply rounded-full border-2 border-linea bg-carta px-4 py-2 text-testo placeholder:text-tenue focus:border-blu;
   }
 }
 
-@layer utilities {
-  /* Custom animations */
-  .animate-fade-in {
-    animation: fade-in 0.5s ease-out;
+/* La discesa: i gradini compaiono dall'alto in basso, una volta sola */
+@media (prefers-reduced-motion: no-preference) {
+  .gradino {
+    animation: scendi 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    animation-delay: calc(var(--n) * 110ms);
   }
 
-  .animate-slide-up {
-    animation: slide-up 0.6s ease-out;
-  }
-
-  .animation-delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .animation-delay-400 {
-    animation-delay: 400ms;
-  }
-
-  @keyframes fade-in {
+  @keyframes scendi {
     from {
       opacity: 0;
+      transform: translateY(-28px);
     }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Smooth transitions for interactive elements */
-  .transition-smooth {
-    transition-property: color, background-color, border-color, transform, box-shadow;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 200ms;
-  }
-
-  .transition-smooth-slow {
-    transition-property: color, background-color, border-color, transform, box-shadow;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 300ms;
   }
 }

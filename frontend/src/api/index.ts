@@ -90,6 +90,7 @@ export const getArtisti = async (params?: { min_quotazione?: number; max_quotazi
         prima_partecipazione: artista.prima_partecipazione,
         debuttante: artista.debuttante,
         image_url: artista.image_url,
+        genere: artista.genere,
         predizione: artista.predizione
       }))
   }

@@ -8,6 +8,9 @@ export interface Artista {
   prima_partecipazione?: number | null
   debuttante: boolean
   image_url?: string | null
+  genere?: string | null
+  bio?: string | null
+  foto?: { autore: string; licenza: string; licenza_url: string; fonte: string } | null
 }
 
 export interface EdizioneFantaSanremo {
@@ -27,6 +30,9 @@ export interface Predizione {
   livello_performer: 'HIGH' | 'MEDIUM' | 'LOW' | 'DEBUTTANTE'
   interval_lower?: number
   interval_upper?: number
+  voto?: number | null
+  motivi?: Array<{ tratto: string; punti: number }> | null
+  senza_dati?: boolean | null
 }
 
 export interface ArtistaWithPredizione extends Artista {
@@ -36,6 +42,16 @@ export interface ArtistaWithPredizione extends Artista {
 export interface ArtistaWithStorico extends Artista {
   edizioni_fantasanremo: EdizioneFantaSanremo[]
   predizione?: Predizione
+}
+
+export interface Tratto {
+  tratto: string
+  effetto: number
+  anni_a_favore: number
+  anni: number
+  p_corretto: number
+  guadagno: number | null
+  nel_modello: boolean
 }
 
 export interface Edizione {
@@ -54,7 +70,18 @@ export interface Edizione {
   modello: {
     righe_training: number
     variabili: string[]
-    validazione: { modello_media: number; quotazione_media: number }
+    validazione: {
+      modello: Record<string, number>
+      modello_media: number
+      quotazione: Record<string, number>
+      quotazione_media: number
+    }
+  }
+  analisi: {
+    righe: number
+    correlazione_modello: number
+    correlazione_scelta_alla_cieca: number
+    tratti: Tratto[]
   }
   albo: Array<{ anno: number; squadre: number | null; vincitore: string; punteggio: number | null }>
 }

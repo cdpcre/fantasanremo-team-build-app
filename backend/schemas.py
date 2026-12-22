@@ -1,6 +1,18 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class CreditoFoto(BaseModel):
+    autore: str
+    licenza: str
+    licenza_url: str
+    fonte: str
+
+
+class Motivo(BaseModel):
+    tratto: str
+    punti: float
+
+
 class ArtistaBase(BaseModel):
     nome: str
     quotazione: int | None = Field(default=None, ge=1, le=100)
@@ -10,6 +22,9 @@ class ArtistaBase(BaseModel):
     prima_partecipazione: int | None = None
     debuttante: bool = True
     image_url: str | None = None
+    genere: str | None = None
+    bio: str | None = None
+    foto: CreditoFoto | None = None
 
 
 class Artista(ArtistaBase):
@@ -55,6 +70,9 @@ class PredizioneBase(BaseModel):
     interval_upper: float | None = None
     prob_top10: float | None = None
     livello_performer: str = Field(pattern="^(HIGH|MEDIUM|LOW|DEBUTTANTE)$")
+    voto: float | None = None
+    motivi: list[Motivo] | None = None
+    senza_dati: bool | None = None
 
 
 class Predizione(PredizioneBase):

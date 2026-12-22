@@ -35,6 +35,17 @@ def anagrafica() -> dict[str, Any]:
     return _leggi(DATA / "anagrafica.json")
 
 
+@lru_cache
+def profili() -> dict[str, Any]:
+    """Biografie, generi e foto degli artisti in gara, per id."""
+    return _leggi(DATA / f"profili_{roster()['edizione']}.json")["artisti"]
+
+
+@lru_cache
+def analisi_tratti() -> dict[str, Any]:
+    return _leggi(DATA / "analisi_tratti.json")
+
+
 def metadati() -> dict[str, Any]:
     """Informazioni sull'edizione mostrate dal frontend."""
     r, p = roster(), previsioni()
@@ -62,5 +73,6 @@ def metadati() -> dict[str, Any]:
             "variabili": p["variabili"],
             "validazione": p["validazione"],
         },
+        "analisi": analisi_tratti(),
         "albo": albo,
     }

@@ -1,279 +1,85 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { describe, expect, it, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import StoricoPage from '@/pages/StoricoPage'
+import * as api from '@/api'
 import type { ArtistaWithStorico } from '@/types'
 
-// Mock the API module
-vi.mock('@/api', async () => ({
-  getArtista: vi.fn(),
-  getEdizione: vi.fn().mockResolvedValue((await import('../mockData')).mockEdizione)
-}))
+vi.mock('@/api')
 
-// Import mocked function
-import { getArtista } from '@/api'
+const artista: ArtistaWithStorico = {
+  id: 2,
+  nome: 'Artista & Amici',
+  brano: 'La canzone',
+  quotazione: null,
+  anno_nascita: 1997,
+  debuttante: false,
+  image_url: '/artisti/prova.webp',
+  genere: 'Pop',
+  bio: 'Una biografia.',
+  foto: { autore: 'Chi Fotografa', licenza: 'CC BY 3.0', licenza_url: 'https://l.example', fonte: 'https://f.example' },
+  predizione: {
+    id: 2, artista_id: 2, punteggio_predetto: 349.1, interval_lower: 200, interval_upper: 480, prob_top10: 0.75,
+    livello_performer: 'HIGH', voto: 8.8, senza_dati: false,
+    motivi: [{ tratto: 'storico', punti: 10.6 }, { tratto: 'gruppo', punti: -11.1 }, { tratto: 'slancio', punti: -3.9 }],
+  },
+  edizioni_fantasanremo: [{ id: 1, artista_id: 2, anno: 2025, punteggio_finale: 1200, posizione: 7 }],
+}
 
-const mockGetArtista = getArtista as vi.MockedFunction<typeof getArtista>
+const Arrivo = () => <p>squadra {JSON.stringify(useLocation().state)}</p>
 
-// Helper to render the page
-const renderStoricoPage = (artistaId: string) => {
-  return render(
-    <MemoryRouter initialEntries={[`/artisti/${artistaId}`]}>
+const apri = (dati: Partial<ArtistaWithStorico> = {}) => {
+  vi.mocked(api.getArtista).mockResolvedValue({ ...artista, ...dati })
+  render(
+    <MemoryRouter initialEntries={['/storico/2']}>
       <Routes>
-        <Route path="/artisti/:artistaId" element={<StoricoPage />} />
+        <Route path="/storico/:artistaId" element={<StoricoPage />} />
+        <Route path="/team-builder" element={<Arrivo />} />
       </Routes>
     </MemoryRouter>
   )
+  return screen.findByRole('heading', { level: 1 })
 }
 
-// Mock artist data with various confidence scenarios
-const createMockArtista = (confidence?: number): ArtistaWithStorico => ({
-  id: 2,
-  nome: 'Marco Masini & Fedez',
-  quotazione: 15,
-  profilo: 'Pop/Rap',
-  anno_nascita: 1970,
-  prima_partecipazione: 2026,
-  debuttante: false,
-  image_url: null,
-  edizioni_fantasanremo: [],
-  predizione: confidence !== undefined ? {
-    id: 2,
-    artista_id: 2,
-    punteggio_predetto: 349.1,
-    prob_top10: confidence,
-    livello_performer: 'MEDIUM',
-    interval_lower: 300,
-    interval_upper: 400
-  } : undefined
-})
-
-describe('StoricoPage Component - Confidence Meter Rendering', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
+describe('pagina artista', () => {
+  it('spiega il voto, la stima e il passato', async () => {
+    expect(await apri()).toHaveTextContent('Artista & Amici')
+    expect(screen.getByText('8,8')).toBeInTheDocument()
+    expect(screen.getByText('Risultati passati').closest('li')).toHaveTextContent('+11')
+    expect(screen.getByText('Solista, non gruppo')).toBeInTheDocument()
+    expect(screen.getByText('Slancio in autunno').closest('li')).toHaveTextContent('−4')
+    expect(screen.getByText(/Tra 200 e 480 punti/)).toHaveTextContent('75%')
+    expect(screen.getByText('7º')).toBeInTheDocument()
+    expect(screen.getByText('1997')).toBeInTheDocument()
   })
 
-  describe('Zero Confidence Scenario', () => {
-    it('should render ConfidenceMeter when confidence is exactly 0', async () => {
-      const mockArtista = createMockArtista(0)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('Marco Masini & Fedez')).toBeInTheDocument()
-      })
-
-      // ConfidenceMeter should be rendered
-      expect(screen.getByText('Probabilità top 10')).toBeInTheDocument()
-      expect(screen.getByText('N/A')).toBeInTheDocument()
-      expect(screen.getByText('Dati insufficienti')).toBeInTheDocument()
-    })
-
-    it('should display "Dati insufficienti" message for zero confidence', async () => {
-      const mockArtista = createMockArtista(0)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('Dati insufficienti')).toBeInTheDocument()
-      })
-    })
-
-    it('should display "N/A" instead of percentage for zero confidence', async () => {
-      const mockArtista = createMockArtista(0)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('N/A')).toBeInTheDocument()
-      })
-
-      // Should not show any percentage
-      expect(screen.queryByText('0%')).not.toBeInTheDocument()
-    })
+  it('riporta autore e licenza della foto', async () => {
+    await apri()
+    expect(screen.getByText('Chi Fotografa')).toHaveAttribute('href', 'https://f.example')
+    expect(screen.getByText('CC BY 3.0')).toHaveAttribute('href', 'https://l.example')
   })
 
-  describe('Undefined Confidence Scenario', () => {
-    it('should NOT render ConfidenceMeter when confidence is undefined', async () => {
-      const mockArtista = createMockArtista(undefined)
-      mockGetArtista.mockResolvedValueOnce(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('Marco Masini & Fedez')).toBeInTheDocument()
-      })
-
-      // ConfidenceMeter should NOT be rendered
-      expect(screen.queryByText('Probabilità top 10')).not.toBeInTheDocument()
-      expect(screen.queryByText('N/A')).not.toBeInTheDocument()
+  it('senza foto né dati mostra il cartellone e lo dice', async () => {
+    await apri({
+      image_url: null, foto: null, edizioni_fantasanremo: [],
+      predizione: { ...artista.predizione!, senza_dati: true },
     })
-
-    it('should not render ML prediction section when predizione is undefined', async () => {
-      const mockArtista = createMockArtista(undefined)
-      mockGetArtista.mockResolvedValueOnce(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('Marco Masini & Fedez')).toBeInTheDocument()
-      })
-
-      // ML Prediction section should not appear at all
-      expect(screen.queryByText('Livello previsto')).not.toBeInTheDocument()
-      expect(screen.queryByText('Punteggio Stimato')).not.toBeInTheDocument()
-      expect(screen.queryByText('Probabilità top 10')).not.toBeInTheDocument()
-    })
+    expect(document.querySelector('img')).toBeNull()
+    expect(screen.getByText(/voto di partenza di chi debutta/)).toBeInTheDocument()
+    expect(screen.getByText(/Nessuna edizione/)).toBeInTheDocument()
   })
 
-  describe('Normal Confidence Values', () => {
-    it('should render ConfidenceMeter with percentage for confidence > 0', async () => {
-      const mockArtista = createMockArtista(0.75)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('Probabilità top 10')).toBeInTheDocument()
-      })
-
-      expect(screen.getByText('75%')).toBeInTheDocument()
-    })
-
-    it('should render high confidence correctly', async () => {
-      const mockArtista = createMockArtista(0.85)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('85%')).toBeInTheDocument()
-      })
-    })
-
-    it('should render low confidence correctly', async () => {
-      const mockArtista = createMockArtista(0.35)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('35%')).toBeInTheDocument()
-      })
-    })
-
-    it('should render very low confidence (0.01) correctly', async () => {
-      const mockArtista = createMockArtista(0.01)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('1%')).toBeInTheDocument()
-      })
-
-      // Should NOT show "Dati insufficienti" for confidence > 0
-      expect(screen.queryByText('Dati insufficienti')).not.toBeInTheDocument()
-    })
+  it('porta l\'artista nella squadra', async () => {
+    await apri()
+    await userEvent.click(screen.getByText('Aggiungi alla squadra'))
+    expect(screen.getByText('squadra {"aggiungi":2}')).toBeInTheDocument()
   })
 
-  describe('ML Prediction Section Layout', () => {
-    it('should render all ML prediction elements together', async () => {
-      const mockArtista = createMockArtista(0)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('Livello previsto')).toBeInTheDocument()
-        expect(screen.getByText('Punteggio Stimato')).toBeInTheDocument()
-        expect(screen.getByText('Probabilità top 10')).toBeInTheDocument()
-      })
-    })
-
-    it('should render uncertainty interval when available', async () => {
-      const mockArtista = createMockArtista(0)
-      mockGetArtista.mockResolvedValue(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        // Uncertainty interval component should be present
-        const container = screen.getByText('Punteggio Stimato').closest('div')
-        expect(container).toBeInTheDocument()
-      })
-    })
-  })
-
-  describe('Error Handling', () => {
-    it('should show error message when API fails', async () => {
-      mockGetArtista.mockRejectedValueOnce(new Error('Network error'))
-
-      renderStoricoPage('999')
-
-      await waitFor(() => {
-        expect(screen.getByText('Network error')).toBeInTheDocument()
-      })
-    })
-
-    it('should show default error message for non-Error failures', async () => {
-      mockGetArtista.mockRejectedValueOnce('Some string error')
-
-      renderStoricoPage('999')
-
-      await waitFor(() => {
-        expect(screen.getByText(/Impossibile caricare i dati/i)).toBeInTheDocument()
-      })
-    })
-  })
-
-  describe('Loading State', () => {
-    it('should show loading spinner while fetching data', () => {
-      mockGetArtista.mockImplementation(() => new Promise(() => {})) // Never resolves
-
-      renderStoricoPage('2')
-
-      const loader = document.querySelector('.border-4.border-amber-500')
-      expect(loader).toBeInTheDocument()
-    })
-  })
-
-  describe('Type Safety - typeof Check', () => {
-    it('should treat confidence: 0 as a valid number (not falsy)', async () => {
-      const mockArtista = createMockArtista(0)
-      mockGetArtista.mockResolvedValueOnce(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        // If typeof check is working, ConfidenceMeter should render
-        expect(screen.getByText('Probabilità top 10')).toBeInTheDocument()
-      })
-    })
-
-    it('should not render when predizione is undefined', async () => {
-      const mockArtista: ArtistaWithStorico = {
-        id: 2,
-        nome: 'Test Artist',
-        quotazione: 15,
-        debuttante: false,
-        edizioni_fantasanremo: []
-      }
-      mockGetArtista.mockResolvedValueOnce(mockArtista)
-
-      renderStoricoPage('2')
-
-      await waitFor(() => {
-        expect(screen.getByText('Test Artist')).toBeInTheDocument()
-      })
-
-      // ML Prediction section should not appear at all
-      expect(screen.queryByText('Livello previsto')).not.toBeInTheDocument()
-      expect(screen.queryByText('Punteggio Stimato')).not.toBeInTheDocument()
-      expect(screen.queryByText('Probabilità top 10')).not.toBeInTheDocument()
-    })
+  it('segnala un artista che non esiste', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.mocked(api.getArtista).mockRejectedValue(new Error('404'))
+    render(<MemoryRouter><StoricoPage /></MemoryRouter>)
+    expect(await screen.findByRole('alert')).toHaveTextContent('Artista non trovato')
   })
 })

@@ -40,7 +40,11 @@ def parse_args() -> argparse.Namespace:
 
 
 def row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
-    return {key: row[key] for key in row.keys()}
+    # le colonne JSON arrivano da sqlite come testo
+    return {
+        key: json.loads(row[key]) if key in ("foto", "motivi") and row[key] else row[key]
+        for key in row.keys()
+    }
 
 
 def main() -> int:
@@ -86,7 +90,12 @@ def main() -> int:
         {
             **row_to_dict(row),
             "debuttante": bool(row["debuttante"]),
-            "predizione": predizioni.get(row["id"]),
+            "predizione": {
+                **predizioni[row["id"]],
+                "senza_dati": bool(predizioni[row["id"]]["senza_dati"]),
+            }
+            if row["id"] in predizioni
+            else None,
             "edizioni_fantasanremo": history_by_artist.get(row["id"], []),
         }
         for row in artists_rows

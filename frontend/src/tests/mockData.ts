@@ -1,4 +1,4 @@
-import type { Artista, Edizione, Predizione, EdizioneFantaSanremo, ArtistaWithStorico } from '@/types'
+import type { Artista, Edizione, Predizione, EdizioneFantaSanremo } from '@/types'
 
 export const mockArtisti: Artista[] = [
   {
@@ -136,27 +136,6 @@ export const mockStorico: EdizioneFantaSanremo[] = [
   },
 ]
 
-export const mockArtistaWithZeroConfidence: ArtistaWithStorico = {
-  id: 2,
-  nome: 'Marco Masini & Fedez',
-  quotazione: 15,
-  profilo: 'Pop/Rap',
-  anno_nascita: 1970,
-  prima_partecipazione: 2026,
-  debuttante: false,
-  image_url: null,
-  predizione: {
-    id: 2,
-    artista_id: 2,
-    punteggio_predetto: 349.1,
-    prob_top10: 0,
-    livello_performer: 'MEDIUM',
-    interval_lower: 300,
-    interval_upper: 400
-  },
-  edizioni_fantasanremo: []
-}
-
 export const mockArtistiWithPred = mockArtisti.map((artista) => ({
   ...artista,
   predizione: mockPredizioni.find((p) => p.artista_id === artista.id),
@@ -172,8 +151,22 @@ export const mockEdizione: Edizione = {
   squadra: { titolari: 5, riserve: 2, cambi_giornalieri: true, moltiplicatore_capitano: 2 },
   modello: {
     righe_training: 168,
-    variabili: ['storico', 'gruppo'],
-    validazione: { modello_media: 0.209, quotazione_media: 0.106 },
+    variabili: ['storico', 'gruppo', 'slancio'],
+    validazione: {
+      modello: { '2025': 0.61, '2026': 0.38 },
+      modello_media: 0.342,
+      quotazione: { '2026': 0.23 },
+      quotazione_media: 0.106,
+    },
+  },
+  analisi: {
+    righe: 168,
+    correlazione_modello: 0.342,
+    correlazione_scelta_alla_cieca: 0.314,
+    tratti: [
+      { tratto: 'gruppo o duo', effetto: 0.2, anni_a_favore: 6, anni: 6, p_corretto: 0.2, guadagno: null, nel_modello: true },
+      { tratto: 'donna solista', effetto: -0.12, anni_a_favore: 4, anni: 6, p_corretto: 0.95, guadagno: -0.1, nel_modello: false },
+    ],
   },
   albo: [
     { anno: 2026, squadre: 4021544, vincitore: 'LDA & Aka 7even', punteggio: 780 },

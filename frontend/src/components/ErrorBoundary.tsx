@@ -74,58 +74,17 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
       // Default fallback UI
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-          <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
-            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-red-100 mx-auto mb-4">
-              <svg
-                className="w-10 h-10 text-red-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                />
-              </svg>
-            </div>
-            <h1 className="text-2xl font-bold text-gray-900 text-center mb-2">
-              Something went wrong
-            </h1>
-            <p className="text-gray-600 text-center mb-6">
-              We're sorry for the inconvenience. An unexpected error has occurred.
-            </p>
-
-            {this.state.error && import.meta.env.DEV && (
-              <div className="bg-red-50 border border-red-200 rounded-md p-4 mb-6">
-                <p className="text-sm font-semibold text-red-800 mb-2">Error Details:</p>
-                <p className="text-sm text-red-700 font-mono break-all">
-                  {this.state.error.toString()}
-                </p>
-              </div>
-            )}
-
-            <div className="space-y-3">
-              <button
-                onClick={this.handleReset}
-                className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
-              >
-                Try Again
-              </button>
-              <button
-                onClick={() => window.location.href = '/'}
-                className="w-full bg-gray-200 text-gray-800 py-2 px-4 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors"
-              >
-                Go to Home
-              </button>
-            </div>
-
-            <p className="text-xs text-gray-500 text-center mt-6">
-              If this problem persists, please contact support.
-            </p>
+        <div className="pagina grid min-h-screen place-content-center justify-items-start gap-4">
+          <h1 className="text-4xl">La pagina si è bloccata</h1>
+          <p className="max-w-prose">Riprova; se succede ancora, torna alla home. La squadra salvata non si perde.</p>
+          {this.state.error && import.meta.env.DEV && (
+            <pre className="whitespace-pre-wrap text-sm">{this.state.error.toString()}</pre>
+          )}
+          <div className="flex gap-3">
+            <button type="button" className="bottone" onClick={this.handleReset}>Riprova</button>
+            <button type="button" className="bottone-secondario" onClick={() => (window.location.href = '/')}>
+              Vai alla home
+            </button>
           </div>
         </div>
       )
